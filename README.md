@@ -11,6 +11,7 @@ Har bir video ~3 daqiqa. Tili: oddiy, kundalik amerikacha ingliz tili (kitobiy e
 | 3 | What If You Were ALONE on an Island? | [videos/03-island.md](videos/03-island.md) |
 | 4 | What If ZOMBIES Took Over Earth? (qo'rqinchli) | [videos/04-zombies.md](videos/04-zombies.md) |
 | 5 | What If UFOs Landed Tonight? (sirli) | [videos/05-ufo.md](videos/05-ufo.md) |
+| ★ | Kanal brendingi (nom, avatar, banner, opisaniya) | [channel.md](channel.md) |
 | + | Keyingi videolar uchun 20 ta g'oya | [videos/ideas.md](videos/ideas.md) |
 
 ## Har bir faylda nima bor
