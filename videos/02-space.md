@@ -107,5 +107,5 @@ And how long can a person stay in space? Well, a guy named Valeri Polyakov staye
 - Kosmosda havo yo'q → tovush tarqalmaydi. ✔
 - ISS Yer atrofini ~90 daqiqada aylanadi → kuniga ~16 quyosh chiqishi. ✔
 - ISS'da siydik va ter qayta ishlanib ichimlik suviga aylanadi (~98% qayta tiklash). ✔
-- Kosmosda umurtqa cho'ziladi, bo'y ~5 sm gacha (2 dyuym) oshadi. ✔
+- Kosmosda umurtqa cho'ziladi, bo'y 2 inches gacha oshadi. ✔
 - Valeriy Polyakov — 437 kun uzluksiz (1994–1995), hozirgacha rekord. ✔

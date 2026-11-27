@@ -4,13 +4,13 @@ Har biriga haqiqiy fakt/rekord qo'shing — bu videoga ishonch va "wow" beradi.
 
 | # | G'oya | "Wow" fakt / haqiqiy misol |
 |---|-------|---------------------------|
-| 1 | What if you became a GIANT? | Eng baland odam Robert Uodlou — 2.72 m |
+| 1 | What if you became a GIANT? | Eng baland odam Robert Uodlou — 8 feet 11 inches |
 | 2 | What if you got lost in the jungle? | Juliane Koepcke — 1971 yil samolyotdan tushib, Amazonda 11 kun yolg'iz yurib qutulgan |
 | 3 | What if you were stuck in the desert? | Tuya suvsiz 1–2 hafta yashay oladi |
-| 4 | What if you lived at the bottom of the ocean? | Mariana cho'kmasi ~11 km chuqur — Everestdan ham chuqur |
+| 4 | What if you lived at the bottom of the ocean? | Mariana cho'kmasi ~36,000 feet (~7 miles) chuqur — Everestdan ham chuqur |
 | 5 | What if you got stuck on the Moon? | Oyda og'irligingiz 6 barobar kam — 6 barobar baland sakraysiz |
 | 6 | What if dinosaurs came back? | T-rex tishi banandek katta |
-| 7 | What if you were lost in Antarctica? | Eng sovuq harorat −89 °C (Vostok stansiyasi) |
+| 7 | What if you were lost in Antarctica? | Eng sovuq harorat −128 °F (Vostok stansiyasi) |
 | 8 | What if you never slept? | Rendi Gardner — 11 kun uxlamagan (1964) |
 | 9 | What if you were invisible? | Shisha qurbaqa — ichki a'zolari ko'rinadi |
 | 10 | What if you fell into a black hole? | "Spagettifikatsiya" 🍝 |

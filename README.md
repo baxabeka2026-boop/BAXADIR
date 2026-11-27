@@ -2,6 +2,8 @@
 
 Har bir video ~3 daqiqa. Tili: oddiy, kundalik amerikacha ingliz tili (kitobiy emas), 4 yoshli bola ham tushunadigan darajada.
 
+> **Qoida:** hamma o'lchovlar faqat amerikancha (inches, feet, miles, pounds, °F). Batafsil: [CLAUDE.md](CLAUDE.md)
+
 | # | Video | Fayl |
 |---|-------|------|
 | 1 | What If You Became TINY? | [videos/01-tiny.md](videos/01-tiny.md) |
