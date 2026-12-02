@@ -31,3 +31,20 @@ yasaydigan ochiq framework. Node.js 22.19+ va ffmpeg kerak; CLI: `npx hyperframe
   `oversized-cursor`, `seam-craft`.
 - `registry/blocks/` dagi 7 ta blok-skill: `wireframe-portal-title`, `canopy-part-title`,
   `frost-sequence-camera-orbit`, `orbit-card`, `glass-shard-title`, `cuboid-carousel`, `code-slice-hero`.
+
+## Community skillar - 8 ta (heygen-com/hyperframes-community-skills, Apache 2.0)
+
+| Skill | Nima qiladi |
+|---|---|
+| `camera-3d-captions` | Gapirayotgan odam atrofida 3D fazoda aylanuvchi subtitrlar |
+| `vox-explainer` | Vox uslubidagi kollaj tushuntirish videolari |
+| `p5-paint-animation` | Qo'lda yozish va bo'yoq bilan chizilish animatsiyasi |
+| `prod-by-claude` | Kod bilan jonli yoziladigan musiqa videolari |
+| `session-story` | Bitta Claude sessiyangizni film qiladi |
+| `day-in-my-life` | Claude Code tarixingizdan "bir kunim" filmi |
+| `duo` | Yonma-yon ikki telefon mem-videosi |
+| `x-posting-license` | Istalgan X profili uchun ID-karta video |
+
+Diqqat: `session-story` va `day-in-my-life` sizning lokal Claude suhbatlaringizni (`~/.claude/projects`) o'qiydi -
+hech narsa yuklanmaydi, lekin natijadagi fayllarda sizning so'zlaringiz bo'ladi, ularni ehtiyot bilan ulashing.
+Ba'zilari birinchi ishlatishda `npm ci` (p5, puppeteer va Chrome) o'rnatadi.
