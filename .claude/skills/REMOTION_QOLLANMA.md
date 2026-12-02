@@ -29,3 +29,12 @@ ma'lum hajmdagi kompaniyalarga pullik Company License kerak.
   o'qiydi/yozadi. Hook yo'q.
 - Ba'zi skillar ishlatilganda npm paket o'rnatishni taklif qiladi (`npx create-video`, `npm i mapbox-gl` va h.k.).
 - Xarita texnikalari uchun o'z kalitingiz kerak (MapTiler, Mapbox, Google 3D Tiles) - `YOUR_API_KEY` o'rnida.
+
+## Ichki (dasturchi) skillar - 69 ta
+
+Foydalanuvchi so'roviga ko'ra Remotion repozitoriyasining `.agents/skills/` papkasidagi barcha ichki skillar ham
+o'rnatilgan (masalan: `add-effect`, `add-sfx`, `studio`, `visual-mode`, `video-report`, `writing-docs`, `merge`,
+`pr`, `release`, `gh-stack`, `vercel`, `upload-r2`). Ular Remotion jamoasining o'z repozitoriyasi uchun yozilgan:
+ba'zilari `git push`, PR merge, release va npm publish qadamlarini o'z ichiga oladi. Umumiy nomli skillar
+("merge", "checkout", "issue", "formatting") oddiy so'rovda ham ishga tushib qolishi mumkin - bunday paytda
+Claude'ga aniq ayting: "Remotion skilli emas, oddiy ... qil".

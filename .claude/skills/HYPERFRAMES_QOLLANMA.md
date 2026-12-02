@@ -24,3 +24,10 @@ yasaydigan ochiq framework. Node.js 22.19+ va ffmpeg kerak; CLI: `npx hyperframe
   Freesound musiqa/effekt qidiruvi, xarita plitkalari, `npx hyperframes` paketini yuklash.
 - Anonim foydalanish statistikasi (PostHog) yuboriladi; o'chirish: `npx hyperframes telemetry disable`.
 - `~/.hyperframes/` papkasida sozlama fayli yaratadi.
+
+## Qo'shimcha 13 ta skill
+
+- Repo ichidagi 6 ta skill: `captions-overlay`, `changelog-video`, `cut-the-curve`, `motion-doctrine`,
+  `oversized-cursor`, `seam-craft`.
+- `registry/blocks/` dagi 7 ta blok-skill: `wireframe-portal-title`, `canopy-part-title`,
+  `frost-sequence-camera-orbit`, `orbit-card`, `glass-shard-title`, `cuboid-carousel`, `code-slice-hero`.
