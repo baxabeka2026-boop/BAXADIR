@@ -2,3 +2,4 @@ node_modules/
 remotion-tmp/
 out/
 audio/*.wav
+deliver/
