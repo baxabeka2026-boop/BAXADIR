@@ -1,0 +1,188 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Magic Malika - Magic Numbers. Deterministic painter: draw(t) paints frame at time t (seconds).
+const C = document.getElementById('c'), g = C.getContext('2d');
+const W = 1080, H = 1920, FONT = '"Inter Display", Inter, "Noto Color Emoji", sans-serif';
+const img = new Image(); img.src = 'malika.png';
+// image placement: 1220x1627 -> width 1080 (s = .885), top at Y0
+const S = 1080 / 1220, Y0 = 300;
+const P = (x, y) => [x * S, Y0 + y * S];             // image px -> canvas px
+const LOGOS = [[436, 1217, 44], [1180, 617, 36], [157, 608, 26]];
+const BUBBLE = { x: 955, y: 243, rx: 200, ry: 112 };   // image px
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const back = (u) => { u = clamp(u); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+// ---- timeline ----
+const T_APPLE = [6.6, 9.8, 13.0, 16.2, 19.4];          // apple n appears
+const WORDS = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'];
+const APPLES = [[170, 1270], [1010, 1250], [250, 1470], [960, 1470], [95, 1060]]; // image px (on the ground)
+const LINES = [
+  [0.5, 3.4, "Hi friends!\nI'm Malika ✨"],
+  [3.6, 6.3, "Let's count\nwith MAGIC! 🪄"],
+  [6.6, 9.6, 'ONE apple!'], [9.8, 12.8, 'TWO apples!'], [13.0, 16.0, 'THREE apples!'],
+  [16.2, 19.2, 'FOUR apples!'], [19.4, 22.6, 'FIVE apples!'],
+  [22.9, 28.4, 'How many\napples? 🤔'],
+  [28.6, 31.4, 'FIVE!\nGreat job! 🎉'],
+  [31.6, 35.0, 'See you\ntomorrow! 💖'],
+];
+const DUR = 35;
+
+let bgCanvas = null;
+function makeBg() {
+  bgCanvas = document.createElement('canvas'); bgCanvas.width = W; bgCanvas.height = H;
+  const b = bgCanvas.getContext('2d');
+  b.filter = 'blur(40px) brightness(0.75) saturate(1.2)';
+  const s = H / 1627 * 1.1, w = 1220 * s; b.drawImage(img, (W - w) / 2, -0.05 * H, w, 1627 * s);
+  b.filter = 'none';
+  // the picture itself, logos blurred
+  b.drawImage(img, 0, Y0, W, 1627 * S);
+  for (const [x, y, r] of LOGOS) {
+    const [cx, cy] = P(x, y), R = r * S;
+    b.save(); b.beginPath(); b.arc(cx, cy, R, 0, Math.PI * 2); b.clip();
+    b.filter = 'blur(10px)'; b.drawImage(img, x - r * 2, y - r * 2, r * 4, r * 4, cx - R * 2, cy - R * 2, R * 4, R * 4);
+    b.filter = 'blur(6px)'; b.drawImage(b.canvas, cx - R, cy - R, R * 2, R * 2, cx - R, cy - R, R * 2, R * 2);
+    b.restore();
+  }
+  // soft edges where the picture meets the blurred fill
+  for (const [y0, y1, a0, a1] of [[Y0 - 2, Y0 + 60, 1, 0], [Y0 + 1627 * S - 60, Y0 + 1627 * S + 2, 0, 1]]) {
+    const gr = b.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, `rgba(30,20,40,${a0 * 0.55})`); gr.addColorStop(1, `rgba(30,20,40,${a1 * 0.55})`);
+    b.fillStyle = gr; b.fillRect(0, y0, W, y1 - y0);
+  }
+}
+
+function star(x, y, r, rot, col, a = 1) {
+  g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot); g.beginPath();
+  for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * 0.42 : r, an = (i * Math.PI) / 5 - Math.PI / 2; g.lineTo(rr * Math.cos(an), rr * Math.sin(an)); }
+  g.closePath(); g.fillStyle = col; g.shadowColor = col; g.shadowBlur = r * 1.2; g.fill(); g.restore();
+}
+function apple(x, y, r, wob = 0) {
+  g.save(); g.translate(x, y); g.rotate(wob);
+  g.fillStyle = 'rgba(40,20,20,0.25)'; g.beginPath(); g.ellipse(0, r * 0.95, r * 0.9, r * 0.22, 0, 0, Math.PI * 2); g.fill();
+  g.lineWidth = r * 0.09; g.strokeStyle = '#3a1418';
+  g.beginPath(); g.moveTo(0, -r * 0.55);
+  g.bezierCurveTo(r * 0.55, -r * 1.05, r * 1.15, -r * 0.45, r * 0.95, r * 0.25);
+  g.bezierCurveTo(r * 0.8, r * 0.95, r * 0.25, r * 1.05, 0, r * 0.82);
+  g.bezierCurveTo(-r * 0.25, r * 1.05, -r * 0.8, r * 0.95, -r * 0.95, r * 0.25);
+  g.bezierCurveTo(-r * 1.15, -r * 0.45, -r * 0.55, -r * 1.05, 0, -r * 0.55); g.closePath();
+  const gr = g.createRadialGradient(-r * 0.35, -r * 0.3, r * 0.1, 0, 0, r * 1.1); gr.addColorStop(0, '#ff6a5c'); gr.addColorStop(0.6, '#e2262f'); gr.addColorStop(1, '#a3121d');
+  g.fillStyle = gr; g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.ellipse(-r * 0.42, -r * 0.2, r * 0.13, r * 0.24, -0.4, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#5a3418'; g.lineWidth = r * 0.12; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, -r * 0.5); g.quadraticCurveTo(r * 0.05, -r * 0.85, r * 0.18, -r * 1.0); g.stroke();
+  g.fillStyle = '#4caf3a'; g.strokeStyle = '#2a5a1e'; g.lineWidth = r * 0.06; g.beginPath(); g.ellipse(r * 0.42, -r * 0.82, r * 0.32, r * 0.14, -0.5, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.restore();
+}
+function burst(x, y, u, seed, n = 14) {
+  if (u <= 0 || u >= 1) return;
+  for (let i = 0; i < n; i++) {
+    const an = (i / n) * Math.PI * 2 + rnd(seed + i) * 0.5, d = 30 + 170 * ease(u) * (0.6 + 0.6 * rnd(seed * 3 + i));
+    const cols = ['#fff6a8', '#ffd84a', '#ff9de2', '#9be7ff', '#ffffff'];
+    star(x + Math.cos(an) * d, y + Math.sin(an) * d, 16 * (1 - u) + 5, u * 4 + i, cols[i % 5], 1 - u);
+  }
+  g.save(); g.globalAlpha = (1 - u) * 0.7; const gr = g.createRadialGradient(x, y, 0, x, y, 160 * ease(u) + 20);
+  gr.addColorStop(0, 'rgba(255,250,210,1)'); gr.addColorStop(1, 'rgba(255,250,210,0)'); g.fillStyle = gr; g.fillRect(x - 200, y - 200, 400, 400); g.restore();
+}
+function wand(x, y, rot, t) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  g.lineCap = 'round'; g.strokeStyle = '#2a1a30'; g.lineWidth = 22; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -230); g.stroke();
+  g.strokeStyle = '#3d2a6e'; g.lineWidth = 14; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -230); g.stroke();
+  g.strokeStyle = '#ffd84a'; g.lineWidth = 14; g.beginPath(); g.moveTo(0, -10); g.lineTo(0, -40); g.stroke();
+  g.restore();
+  const tip = [x + Math.sin(rot) * 250, y - Math.cos(rot) * 250];
+  star(tip[0], tip[1], 34 + 4 * Math.sin(t * 8), t * 1.5, '#ffe14a');
+  return tip;
+}
+function text(s, x, y, size, fill, stroke = '#2a1440', sw = 0.16, align = 'center') {
+  g.save(); g.font = `900 ${size}px ${FONT}`; g.textAlign = align; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.lineWidth = size * sw; g.strokeStyle = stroke; g.strokeText(s, x, y); g.fillStyle = fill; g.fillText(s, x, y); g.restore();
+}
+
+function draw(t) {
+  if (!bgCanvas) makeBg();
+  // gentle camera: slow push toward Malika, tiny drift
+  const z = 1 + 0.06 * (t / DUR) + 0.012 * Math.sin(t * 0.6), fx = 520, fy = 1000;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  g.setTransform(z, 0, 0, z, fx * (1 - z), fy * (1 - z));
+  g.drawImage(bgCanvas, 0, 0);
+  // ambient floating sparkles
+  for (let i = 0; i < 26; i++) {
+    const sx = rnd(i) * W, sy = Y0 + ((rnd(i + 50) * 1500 - t * (30 + 40 * rnd(i + 9))) % 1500 + 1500) % 1500;
+    star(sx, sy, 5 + 6 * rnd(i + 3), t + i, i % 2 ? '#fff6c0' : '#ffd0f0', 0.35 + 0.35 * Math.sin(t * 2 + i));
+  }
+  // wand floats beside her (her right hand side), waves on each spell
+  const spell = [3.6, ...T_APPLE, 28.6].reduce((m, s) => (t >= s && t < s + 0.6 ? (t - s) / 0.6 : m), -1);
+  const wrot = -0.35 + (spell >= 0 ? 0.55 * Math.sin(spell * Math.PI) : 0.06 * Math.sin(t * 2));
+  const [wx, wy] = P(760, 1060);
+  const tip = wand(wx, wy + 10 * Math.sin(t * 1.7), wrot, t);
+  // trail from the tip
+  for (let k = 1; k < 8; k++) star(tip[0] - k * 14 * Math.cos(t * 3 + k), tip[1] + k * 16, 10 - k, t * 3 + k, '#fff1a0', 0.5 - k * 0.06);
+  // apples
+  T_APPLE.forEach((ta, i) => {
+    const u = (t - ta) / 0.55, [ax, ay] = P(...APPLES[i]);
+    if (t >= ta - 0.3) {
+      // magic streak from wand tip to the apple
+      const v = clamp((t - (ta - 0.3)) / 0.3);
+      if (v < 1) star(tip[0] + (ax - tip[0]) * v, tip[1] + (ay - tip[1]) * v, 22, t * 6, '#fff3a0');
+    }
+    if (u > 0) {
+      const sc = back(u), wob = t > 22.9 && t < 28.4 ? 0.12 * Math.sin(t * 9 + i) : 0.04 * Math.sin(t * 2 + i);
+      apple(ax, ay - 30 * Math.sin(clamp(u) * Math.PI), 62 * sc, wob);
+      burst(ax, ay, (t - ta) / 0.9, i * 17 + 3);
+      if (t > 22.9 && t < 28.4) { const k = Math.floor((t - 22.9) / 1.0); if (k === i) burst(ax, ay - 60, ((t - 22.9) % 1.0) / 0.8, 90 + i, 8); }
+    }
+  });
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  // title
+  const ti = ease(t / 0.8);
+  text('MAGIC MALIKA', W / 2, 130 - 40 * (1 - ti), 104, '#ffe14a', '#3a1258', 0.18);
+  text('✨ Magic Numbers ✨', W / 2, 232, 56, '#ffffff', '#3a1258', 0.16);
+  // big number for the current apple
+  T_APPLE.forEach((ta, i) => {
+    const end = i < 4 ? T_APPLE[i + 1] - 0.1 : 22.7;
+    if (t >= ta && t < end) {
+      const u = back((t - ta) / 0.45), out = clamp((end - t) / 0.25);
+      g.save(); g.globalAlpha = out; g.translate(W / 2, 1640); g.scale(u, u);
+      text(String(i + 1), 0, -70, 230, ['#ff5a5a', '#ffb02e', '#ffe14a', '#5ad16a', '#4fb4ff'][i], '#2a1440', 0.12);
+      text(WORDS[i], 0, 85, 92, '#ffffff', '#2a1440', 0.16); g.restore();
+    }
+  });
+  // countdown during the question
+  if (t >= 24.6 && t < 28.4) {
+    const k = 3 - Math.floor((t - 24.6) / 1.25), u = ((t - 24.6) % 1.25) / 1.25;
+    if (k >= 1) { g.save(); g.globalAlpha = 1 - u * 0.6; g.translate(W / 2, 1640); g.scale(back(u * 2.5), back(u * 2.5)); text(String(k), 0, 0, 220, '#ffffff', '#2a1440', 0.12); g.restore(); }
+  }
+  // speech bubble text (in the picture's own bubble, follows the camera)
+  const L = LINES.find(([a, b]) => t >= a && t < b);
+  if (L) {
+    const [a, b, s] = L, u = back((t - a) / 0.35), out = clamp((b - t) / 0.2);
+    let [bx, by] = P(BUBBLE.x, BUBBLE.y); bx = fx + (bx - fx) * z; by = fy + (by - fy) * z;
+    g.save(); g.globalAlpha = out; g.translate(bx, by); g.scale(u, u);
+    const lines = s.split('\n'), size = lines.length > 1 ? 50 : 58;
+    lines.forEach((ln, i) => {
+      g.font = `900 ${size}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#3a1258';
+      g.fillText(ln, 0, (i - (lines.length - 1) / 2) * size * 1.12);
+    });
+    g.restore();
+  }
+  // confetti at the answer
+  if (t >= 28.6 && t < 32) {
+    const u = t - 28.6;
+    for (let i = 0; i < 90; i++) {
+      const x = rnd(i) * W + 60 * Math.sin(u * 3 + i), y = -40 + (u * (420 + 300 * rnd(i + 7))) - rnd(i + 3) * 300;
+      g.save(); g.translate(x, y); g.rotate(u * 6 + i); g.fillStyle = ['#ff5a5a', '#ffe14a', '#5ad16a', '#4fb4ff', '#ff9de2'][i % 5];
+      g.fillRect(-9, -5, 18, 10); g.restore();
+    }
+  }
+  // end card
+  if (t >= 31.6) {
+    const u = ease((t - 31.6) / 0.6);
+    g.save(); g.globalAlpha = u; text('Follow for more magic! ✨', W / 2, 1700, 64, '#ffe14a', '#3a1258', 0.16); g.restore();
+  }
+}
+window.draw = draw; window.DUR = DUR;
+window.ready = new Promise((r) => { img.onload = () => { makeBg(); r(true); }; });
+</script></body></html>
