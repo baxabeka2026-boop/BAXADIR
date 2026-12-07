@@ -1,0 +1,5 @@
+out/
+audio/*.wav
+post/cards/
+post/captions.filter
+*.blend

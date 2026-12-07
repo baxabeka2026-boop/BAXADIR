@@ -1,0 +1,101 @@
+{
+ "fps": 30,
+ "frames": 1200,
+ "width": 540,
+ "height": 960,
+ "engine": "eevee",
+ "samples": 4,
+ "impact": 556,
+ "shots": [
+  {
+   "id": 1,
+   "a": 1,
+   "b": 96,
+   "scene": "space_wide"
+  },
+  {
+   "id": 2,
+   "a": 97,
+   "b": 255,
+   "scene": "space_chase"
+  },
+  {
+   "id": 3,
+   "a": 256,
+   "b": 420,
+   "scene": "space_entry"
+  },
+  {
+   "id": 4,
+   "a": 421,
+   "b": 540,
+   "scene": "ground_look_up"
+  },
+  {
+   "id": 5,
+   "a": 541,
+   "b": 690,
+   "scene": "impact_wide"
+  },
+  {
+   "id": 6,
+   "a": 691,
+   "b": 885,
+   "scene": "crater_orbit"
+  },
+  {
+   "id": 7,
+   "a": 886,
+   "b": 1050,
+   "scene": "dust_pullback"
+  },
+  {
+   "id": 8,
+   "a": 1051,
+   "b": 1200,
+   "scene": "space_end"
+  }
+ ],
+ "captions": [
+  [
+   0.2,
+   3.2,
+   "What if an asteroid one kilometre wide hit Earth?"
+  ],
+  [
+   3.3,
+   8.4,
+   "It arrives at twenty kilometres per second. It crosses the whole atmosphere in five seconds."
+  ],
+  [
+   8.5,
+   13.9,
+   "The air in front of it can't escape. It's crushed and heated, hotter than the surface of the Sun."
+  ],
+  [
+   14.0,
+   17.9,
+   "From the ground, it looks like a second sun."
+  ],
+  [
+   18.4,
+   22.9,
+   "Impact. Seventy-five thousand megatons. More than every nuclear weapon on Earth."
+  ],
+  [
+   23.1,
+   29.3,
+   "In seconds, a crater fifteen kilometres wide."
+  ],
+  [
+   29.5,
+   34.8,
+   "Dust rises high into the sky and could dim the sunlight for months."
+  ],
+  [
+   35.0,
+   39.8,
+   "It happens roughly once every half a million years. So we keep watching the sky."
+  ]
+ ]
+}
