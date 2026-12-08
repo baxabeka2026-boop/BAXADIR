@@ -15,3 +15,11 @@ Skill: `.claude/skills/history-reels-3d/SKILL.md`. Kod: `football-short/` (deni-
 ## Til
 
 Foydalanuvchi bilan o'zbekcha gaplashing. Video ichidagi matn va ovoz - inglizcha (boshqacha so'ralmasa).
+
+## Motion vositalari (PDF: 7 ta GitHub repo, 2026-12-08)
+
+Yangi sessiyada bir marta: `sh scripts/setup-motion-tools.sh` (kutubxonalar `~/` ga, konteyner vaqtinchalik).
+Skillar `.claude/skills/` da: `lemo-opuscar`, `video-shotcraft`, `blender-mcp` (+ `.mcp.json`), `manim-video`,
+`pixelfx`, `librosa-beats`, `r3f-rapier-physics`. Ular **standart uslubni almashtirmaydi**: video baribir
+`history-reels-3d` bilan qilinadi; lemo-opuscar / shotcraft faqat foydalanuvchi aniq nomini aytganda.
+Manim, librosa, rapier va pixelfx esa history-reels ichida yordamchi sifatida ishlatilishi mumkin.
