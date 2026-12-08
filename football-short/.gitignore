@@ -3,3 +3,8 @@ remotion-tmp/
 out/
 audio/*.wav
 deliver/
+public/trautmann/
+trautmann/manim/media/
+trautmann/voice/lines/
+trautmann/audio/*.wav
+__pycache__/

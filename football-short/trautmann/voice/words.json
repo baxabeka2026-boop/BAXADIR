@@ -1,0 +1,974 @@
+[
+{
+"text": "In",
+"start": 0.37,
+"end": 0.672,
+"line": "01"
+},
+{
+"text": "1956,",
+"start": 0.672,
+"end": 1.92,
+"line": "01"
+},
+{
+"text": "a",
+"start": 2.14,
+"end": 2.361,
+"line": "01"
+},
+{
+"text": "goalkeeper",
+"start": 2.361,
+"end": 2.858,
+"line": "01"
+},
+{
+"text": "won",
+"start": 2.858,
+"end": 3.078,
+"line": "01"
+},
+{
+"text": "the",
+"start": 3.078,
+"end": 3.299,
+"line": "01"
+},
+{
+"text": "F.A.",
+"start": 3.299,
+"end": 3.52,
+"line": "01"
+},
+{
+"text": "Cup",
+"start": 3.92,
+"end": 4.199,
+"line": "01"
+},
+{
+"text": "final",
+"start": 4.199,
+"end": 4.651,
+"line": "01"
+},
+{
+"text": "with",
+"start": 4.651,
+"end": 4.93,
+"line": "01"
+},
+{
+"text": "a",
+"start": 4.93,
+"end": 5.209,
+"line": "01"
+},
+{
+"text": "broken",
+"start": 5.209,
+"end": 5.661,
+"line": "01"
+},
+{
+"text": "neck.",
+"start": 5.661,
+"end": 5.94,
+"line": "01"
+},
+{
+"text": "And",
+"start": 6.43,
+"end": 6.63,
+"line": "01"
+},
+{
+"text": "nobody",
+"start": 6.63,
+"end": 7.08,
+"line": "01"
+},
+{
+"text": "noticed.",
+"start": 7.08,
+"end": 7.53,
+"line": "01"
+},
+{
+"text": "Wembley.",
+"start": 8.081,
+"end": 8.581,
+"line": "02"
+},
+{
+"text": "Manchester",
+"start": 8.711,
+"end": 9.304,
+"line": "02"
+},
+{
+"text": "City",
+"start": 9.304,
+"end": 9.733,
+"line": "02"
+},
+{
+"text": "lead",
+"start": 9.733,
+"end": 9.997,
+"line": "02"
+},
+{
+"text": "Birmingham,",
+"start": 9.997,
+"end": 10.591,
+"line": "02"
+},
+{
+"text": "three-one.",
+"start": 10.751,
+"end": 11.291,
+"line": "02"
+},
+{
+"text": "Fifteen",
+"start": 11.591,
+"end": 11.964,
+"line": "02"
+},
+{
+"text": "minutes",
+"start": 11.964,
+"end": 12.481,
+"line": "02"
+},
+{
+"text": "left.",
+"start": 12.481,
+"end": 12.711,
+"line": "02"
+},
+{
+"text": "In",
+"start": 13.115,
+"end": 13.389,
+"line": "03"
+},
+{
+"text": "goal:",
+"start": 13.389,
+"end": 13.663,
+"line": "03"
+},
+{
+"text": "Bert",
+"start": 13.663,
+"end": 14.018,
+"line": "03"
+},
+{
+"text": "Trautmann.",
+"start": 14.018,
+"end": 14.595,
+"line": "03"
+},
+{
+"text": "A",
+"start": 14.945,
+"end": 15.159,
+"line": "03"
+},
+{
+"text": "former",
+"start": 15.159,
+"end": 15.506,
+"line": "03"
+},
+{
+"text": "prisoner",
+"start": 15.506,
+"end": 15.987,
+"line": "03"
+},
+{
+"text": "of",
+"start": 15.987,
+"end": 16.201,
+"line": "03"
+},
+{
+"text": "war,",
+"start": 16.201,
+"end": 16.415,
+"line": "03"
+},
+{
+"text": "just",
+"start": 16.685,
+"end": 16.906,
+"line": "03"
+},
+{
+"text": "named",
+"start": 16.906,
+"end": 17.265,
+"line": "03"
+},
+{
+"text": "Footballer",
+"start": 17.265,
+"end": 17.762,
+"line": "03"
+},
+{
+"text": "of",
+"start": 17.762,
+"end": 17.983,
+"line": "03"
+},
+{
+"text": "the",
+"start": 17.983,
+"end": 18.204,
+"line": "03"
+},
+{
+"text": "Year.",
+"start": 18.204,
+"end": 18.425,
+"line": "03"
+},
+{
+"text": "Birmingham",
+"start": 18.957,
+"end": 19.587,
+"line": "04"
+},
+{
+"text": "break",
+"start": 19.587,
+"end": 19.867,
+"line": "04"
+},
+{
+"text": "through.",
+"start": 19.867,
+"end": 20.147,
+"line": "04"
+},
+{
+"text": "Trautmann",
+"start": 20.417,
+"end": 20.815,
+"line": "04"
+},
+{
+"text": "dives",
+"start": 20.815,
+"end": 21.214,
+"line": "04"
+},
+{
+"text": "at",
+"start": 21.214,
+"end": 21.459,
+"line": "04"
+},
+{
+"text": "the",
+"start": 21.459,
+"end": 21.704,
+"line": "04"
+},
+{
+"text": "striker's",
+"start": 21.704,
+"end": 22.102,
+"line": "04"
+},
+{
+"text": "feet.",
+"start": 22.102,
+"end": 22.347,
+"line": "04"
+},
+{
+"text": "Crack.",
+"start": 22.657,
+"end": 22.947,
+"line": "04"
+},
+{
+"text": "The",
+"start": 23.447,
+"end": 23.685,
+"line": "04"
+},
+{
+"text": "striker's",
+"start": 23.685,
+"end": 24.071,
+"line": "04"
+},
+{
+"text": "knee",
+"start": 24.071,
+"end": 24.308,
+"line": "04"
+},
+{
+"text": "slams",
+"start": 24.308,
+"end": 24.546,
+"line": "04"
+},
+{
+"text": "into",
+"start": 24.546,
+"end": 24.932,
+"line": "04"
+},
+{
+"text": "his",
+"start": 24.932,
+"end": 25.17,
+"line": "04"
+},
+{
+"text": "neck.",
+"start": 25.17,
+"end": 25.407,
+"line": "04"
+},
+{
+"text": "No",
+"start": 26.091,
+"end": 26.414,
+"line": "05"
+},
+{
+"text": "substitutes",
+"start": 26.414,
+"end": 27.344,
+"line": "05"
+},
+{
+"text": "in",
+"start": 27.344,
+"end": 27.667,
+"line": "05"
+},
+{
+"text": "1956.",
+"start": 27.667,
+"end": 29.001,
+"line": "05"
+},
+{
+"text": "So",
+"start": 29.331,
+"end": 29.541,
+"line": "05"
+},
+{
+"text": "he",
+"start": 29.541,
+"end": 29.751,
+"line": "05"
+},
+{
+"text": "gets",
+"start": 29.751,
+"end": 29.961,
+"line": "05"
+},
+{
+"text": "up.",
+"start": 29.961,
+"end": 30.171,
+"line": "05"
+},
+{
+"text": "You",
+"start": 30.791,
+"end": 31.052,
+"line": "06"
+},
+{
+"text": "see,",
+"start": 31.052,
+"end": 31.313,
+"line": "06"
+},
+{
+"text": "your",
+"start": 31.313,
+"end": 31.559,
+"line": "06"
+},
+{
+"text": "neck",
+"start": 31.559,
+"end": 31.804,
+"line": "06"
+},
+{
+"text": "is",
+"start": 31.804,
+"end": 32.05,
+"line": "06"
+},
+{
+"text": "a",
+"start": 32.05,
+"end": 32.296,
+"line": "06"
+},
+{
+"text": "stack",
+"start": 32.296,
+"end": 32.541,
+"line": "06"
+},
+{
+"text": "of",
+"start": 32.541,
+"end": 32.787,
+"line": "06"
+},
+{
+"text": "seven",
+"start": 32.787,
+"end": 33.186,
+"line": "06"
+},
+{
+"text": "small",
+"start": 33.186,
+"end": 33.432,
+"line": "06"
+},
+{
+"text": "bones.",
+"start": 33.432,
+"end": 33.831,
+"line": "06"
+},
+{
+"text": "Trautmann",
+"start": 34.191,
+"end": 34.563,
+"line": "06"
+},
+{
+"text": "has",
+"start": 34.563,
+"end": 34.793,
+"line": "06"
+},
+{
+"text": "just",
+"start": 34.793,
+"end": 35.022,
+"line": "06"
+},
+{
+"text": "knocked",
+"start": 35.022,
+"end": 35.395,
+"line": "06"
+},
+{
+"text": "five",
+"start": 35.395,
+"end": 35.624,
+"line": "06"
+},
+{
+"text": "of",
+"start": 35.624,
+"end": 35.853,
+"line": "06"
+},
+{
+"text": "them",
+"start": 35.853,
+"end": 36.083,
+"line": "06"
+},
+{
+"text": "out",
+"start": 36.083,
+"end": 36.312,
+"line": "06"
+},
+{
+"text": "of",
+"start": 36.312,
+"end": 36.541,
+"line": "06"
+},
+{
+"text": "line.",
+"start": 36.541,
+"end": 36.771,
+"line": "06"
+},
+{
+"text": "One",
+"start": 37.211,
+"end": 37.538,
+"line": "06"
+},
+{
+"text": "is",
+"start": 37.538,
+"end": 37.74,
+"line": "06"
+},
+{
+"text": "cracked",
+"start": 37.74,
+"end": 38.067,
+"line": "06"
+},
+{
+"text": "in",
+"start": 38.067,
+"end": 38.269,
+"line": "06"
+},
+{
+"text": "two.",
+"start": 38.269,
+"end": 38.471,
+"line": "06"
+},
+{
+"text": "One",
+"start": 38.791,
+"end": 39.159,
+"line": "06"
+},
+{
+"text": "more",
+"start": 39.159,
+"end": 39.385,
+"line": "06"
+},
+{
+"text": "knock",
+"start": 39.385,
+"end": 39.611,
+"line": "06"
+},
+{
+"text": "could",
+"start": 39.611,
+"end": 39.838,
+"line": "06"
+},
+{
+"text": "kill",
+"start": 39.838,
+"end": 40.064,
+"line": "06"
+},
+{
+"text": "him.",
+"start": 40.064,
+"end": 40.291,
+"line": "06"
+},
+{
+"text": "He",
+"start": 40.852,
+"end": 41.085,
+"line": "07"
+},
+{
+"text": "doesn't",
+"start": 41.085,
+"end": 41.317,
+"line": "07"
+},
+{
+"text": "know",
+"start": 41.317,
+"end": 41.55,
+"line": "07"
+},
+{
+"text": "that.",
+"start": 41.55,
+"end": 41.782,
+"line": "07"
+},
+{
+"text": "He",
+"start": 42.112,
+"end": 42.369,
+"line": "07"
+},
+{
+"text": "keeps",
+"start": 42.369,
+"end": 42.626,
+"line": "07"
+},
+{
+"text": "diving.",
+"start": 42.626,
+"end": 43.042,
+"line": "07"
+},
+{
+"text": "He",
+"start": 43.422,
+"end": 43.634,
+"line": "07"
+},
+{
+"text": "makes",
+"start": 43.634,
+"end": 43.977,
+"line": "07"
+},
+{
+"text": "more",
+"start": 43.977,
+"end": 44.189,
+"line": "07"
+},
+{
+"text": "saves,",
+"start": 44.189,
+"end": 44.532,
+"line": "07"
+},
+{
+"text": "holding",
+"start": 44.702,
+"end": 45.094,
+"line": "07"
+},
+{
+"text": "his",
+"start": 45.094,
+"end": 45.336,
+"line": "07"
+},
+{
+"text": "head",
+"start": 45.336,
+"end": 45.577,
+"line": "07"
+},
+{
+"text": "like",
+"start": 45.577,
+"end": 45.818,
+"line": "07"
+},
+{
+"text": "a",
+"start": 45.818,
+"end": 46.059,
+"line": "07"
+},
+{
+"text": "wobbly",
+"start": 46.059,
+"end": 46.451,
+"line": "07"
+},
+{
+"text": "vase.",
+"start": 46.451,
+"end": 46.692,
+"line": "07"
+},
+{
+"text": "Ever",
+"start": 47.341,
+"end": 47.78,
+"line": "08"
+},
+{
+"text": "called",
+"start": 47.78,
+"end": 48.219,
+"line": "08"
+},
+{
+"text": "in",
+"start": 48.219,
+"end": 48.489,
+"line": "08"
+},
+{
+"text": "sick",
+"start": 48.489,
+"end": 48.76,
+"line": "08"
+},
+{
+"text": "with",
+"start": 48.76,
+"end": 49.03,
+"line": "08"
+},
+{
+"text": "a",
+"start": 49.03,
+"end": 49.3,
+"line": "08"
+},
+{
+"text": "stiff",
+"start": 49.3,
+"end": 49.57,
+"line": "08"
+},
+{
+"text": "neck?",
+"start": 49.57,
+"end": 49.841,
+"line": "08"
+},
+{
+"text": "City",
+"start": 50.453,
+"end": 50.918,
+"line": "09"
+},
+{
+"text": "win.",
+"start": 50.918,
+"end": 51.203,
+"line": "09"
+},
+{
+"text": "He",
+"start": 51.453,
+"end": 51.686,
+"line": "09"
+},
+{
+"text": "collects",
+"start": 51.686,
+"end": 52.064,
+"line": "09"
+},
+{
+"text": "his",
+"start": 52.064,
+"end": 52.296,
+"line": "09"
+},
+{
+"text": "medal",
+"start": 52.296,
+"end": 52.674,
+"line": "09"
+},
+{
+"text": "with",
+"start": 52.674,
+"end": 52.907,
+"line": "09"
+},
+{
+"text": "his",
+"start": 52.907,
+"end": 53.14,
+"line": "09"
+},
+{
+"text": "head",
+"start": 53.14,
+"end": 53.372,
+"line": "09"
+},
+{
+"text": "tilted",
+"start": 53.372,
+"end": 53.75,
+"line": "09"
+},
+{
+"text": "sideways.",
+"start": 53.75,
+"end": 54.273,
+"line": "09"
+},
+{
+"text": "The",
+"start": 54.693,
+"end": 54.955,
+"line": "09"
+},
+{
+"text": "doctors",
+"start": 54.955,
+"end": 55.381,
+"line": "09"
+},
+{
+"text": "say:",
+"start": 55.381,
+"end": 55.643,
+"line": "09"
+},
+{
+"text": "just",
+"start": 55.823,
+"end": 56.011,
+"line": "09"
+},
+{
+"text": "a",
+"start": 56.011,
+"end": 56.2,
+"line": "09"
+},
+{
+"text": "cricked",
+"start": 56.2,
+"end": 56.505,
+"line": "09"
+},
+{
+"text": "neck.",
+"start": 56.505,
+"end": 56.693,
+"line": "09"
+},
+{
+"text": "Have",
+"start": 57.093,
+"end": 57.317,
+"line": "09"
+},
+{
+"text": "a",
+"start": 57.317,
+"end": 57.54,
+"line": "09"
+},
+{
+"text": "rest.",
+"start": 57.54,
+"end": 57.763,
+"line": "09"
+},
+{
+"text": "Three",
+"start": 58.398,
+"end": 58.75,
+"line": "10"
+},
+{
+"text": "days",
+"start": 58.75,
+"end": 59.101,
+"line": "10"
+},
+{
+"text": "later,",
+"start": 59.101,
+"end": 59.673,
+"line": "10"
+},
+{
+"text": "an",
+"start": 59.673,
+"end": 59.975,
+"line": "10"
+},
+{
+"text": "X-ray.",
+"start": 59.975,
+"end": 60.278,
+"line": "10"
+},
+{
+"text": "Broken",
+"start": 60.538,
+"end": 61.009,
+"line": "10"
+},
+{
+"text": "neck.",
+"start": 61.009,
+"end": 61.298,
+"line": "10"
+},
+{
+"text": "Seven",
+"start": 62.03,
+"end": 62.451,
+"line": "11"
+},
+{
+"text": "months",
+"start": 62.451,
+"end": 62.71,
+"line": "11"
+},
+{
+"text": "later?",
+"start": 62.71,
+"end": 63.13,
+"line": "11"
+},
+{
+"text": "Back",
+"start": 63.36,
+"end": 63.627,
+"line": "11"
+},
+{
+"text": "in",
+"start": 63.627,
+"end": 63.894,
+"line": "11"
+},
+{
+"text": "goal.",
+"start": 63.894,
+"end": 64.16,
+"line": "11"
+},
+{
+"text": "Still",
+"start": 64.42,
+"end": 64.705,
+"line": "11"
+},
+{
+"text": "diving",
+"start": 64.705,
+"end": 65.168,
+"line": "11"
+},
+{
+"text": "at",
+"start": 65.168,
+"end": 65.453,
+"line": "11"
+},
+{
+"text": "strikers'",
+"start": 65.453,
+"end": 65.916,
+"line": "11"
+},
+{
+"text": "feet.",
+"start": 65.916,
+"end": 66.2,
+"line": "11"
+}
+]
