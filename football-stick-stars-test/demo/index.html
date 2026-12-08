@@ -1,0 +1,446 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Football Stick Stars — Messi vs Ronaldo</title>
+<style>
+@font-face{font-family:Jost;src:url(fonts/Jost.ttf) format('truetype');font-weight:100 900}
+html,body{margin:0;background:#F3F0EA;overflow:hidden}canvas{display:block}
+</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Football Stick Stars (my style, based on Stick-figure Explainer from Lemo-Opuscar; skeleton, IK, springs and paper
+// adapted from styles/stick-explainer/demo/index.html, MIT). Changes: caricature faces with each player's hair and beard,
+// kits in team colours (shirt, sleeves, shorts, number), one gold accent for the record, vertical 1080x1920.
+// ?scene=full (default) | frame (the style frame) | base (the same frame drawn the base style's way)
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const C = { paper:'#F3F0EA', ink:'#24242C', mute:'#9C978C', tint:'#E2DDD2', sig:'#E8A317', base:'#EB4A2A' };
+const EN = 'Jost';
+const Q = new URLSearchParams(location.search), SCENE = Q.get('scene') || 'full';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t;
+const seg=(t,a,b)=>clamp((t-a)/(b-a)), ss=t=>{t=clamp(t);return t*t*(3-2*t)};
+const back=u=>{u=clamp(u);const c1=2.0,c3=c1+1;return 1+c3*(u-1)**3+c1*(u-1)**2};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+// ---------------- timeline (voice line starts, s) ----------------
+const L = { l01:.8, l02:6.0, l03:10.6, l04:14.2, l05:17.2, l06:22.2, l07:27.8, l08:32.4, l09:35.2 };
+const DUR = 42.5;
+const LINES = [
+  [L.l01,4.455,"One is one metre seventy. The other, one metre eighty-seven."],
+  [L.l02,3.71,"For almost twenty years, these two split football in half."],
+  [L.l03,2.922,"Ballon d'Or. Ronaldo stacks up five."],
+  [L.l04,1.758,"Messi stacks up eight."],
+  [L.l05,3.886,"Champions League. Messi, four. Ronaldo, five."],
+  [L.l06,4.602,"Ronaldo scores more goals for his country than any man in history."],
+  [L.l07,3.494,"Messi lifts the World Cup, in twenty twenty-two."],
+  [L.l08,1.809,"So, who is the greatest?"],
+  [L.l09,3.946,"Maybe the answer is this. Twenty years. One handshake."],
+];
+const K = { // key moments
+  popM:.55, popR:1.0, h170:2.0, h187:4.0, crowd:6.3, split:8.0, crowdOut:10.0,
+  bdR:12.0, bdM:14.75, dropBalls:16.6, clM:18.55, clR:20.05, dropCups:21.5,
+  jump:23.4, cup:28.5, turn:32.5, walk:35.4, reach:36.4, clasp:37.0, lift:38.35, pulse:38.35,
+};
+
+// ---------------- paper ----------------
+let paperC=null;
+function paper(){
+  if(!paperC){ paperC=document.createElement('canvas');paperC.width=W;paperC.height=H;
+    const x=paperC.getContext('2d');x.fillStyle=C.paper;x.fillRect(0,0,W,H);
+    const id=x.getImageData(0,0,W,H),d=id.data,r=mulberry(11);
+    for(let i=0;i<d.length;i+=4){const n=(r()+r()-1)*3.2;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}
+    x.putImageData(id,0,0); }
+  g.setTransform(1,0,0,1,0,0); g.drawImage(paperC,0,0);
+}
+
+// ---------------- skeleton (from the base, head a little larger to carry a face) ----------------
+const GEO = { thigh:.205, shin:.205, hipH:.40, spine:.27, sh:.065, upper:.17, fore:.15, headR:.135, stance:.09, armOff:.07 };
+function rest(){ return { hx:0, hy:0, lean:0, bend:0, head:0, la:-.42, lb:.2, ra:.42, rb:-.2, lfx:0, lfy:0, rfx:0, rfy:0, hdx:0, hdy:0 }; }
+const KEYS = Object.keys(rest());
+const dirv=a=>[Math.sin(a),Math.cos(a)];
+function ik(Hh,F,L1,L2,side){
+  let dx=F[0]-Hh[0],dy=F[1]-Hh[1],d=Math.hypot(dx,dy);const m=(L1+L2)*.9995;
+  if(d>m){F=[Hh[0]+dx/d*m,Hh[1]+dy/d*m];dx=F[0]-Hh[0];dy=F[1]-Hh[1];d=m;}
+  const a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a));
+  const px=Hh[0]+a*dx/d,py=Hh[1]+a*dy/d;let nx=-dy/d,ny=dx/d;
+  if(nx*side<0){nx=-nx;ny=-ny}
+  return [[px+nx*h,py+ny*h],F];
+}
+function joints(f,p){
+  const S=f.S, bx=f.x, gy=f.gy;
+  const Hp=[bx+p.hx*S, gy-(GEO.hipH-p.hy)*S];
+  const sd=dirv(Math.PI-p.lean);
+  const N=[Hp[0]+sd[0]*GEO.spine*S, Hp[1]+sd[1]*GEO.spine*S];
+  const mid=[(Hp[0]+N[0])/2,(Hp[1]+N[1])/2], perp=[-sd[1],sd[0]];
+  const Cc=[mid[0]+perp[0]*p.bend*S, mid[1]+perp[1]*p.bend*S];
+  const u=1-GEO.sh/GEO.spine;
+  const Sh=[(1-u)*(1-u)*Hp[0]+2*(1-u)*u*Cc[0]+u*u*N[0],(1-u)*(1-u)*Hp[1]+2*(1-u)*u*Cc[1]+u*u*N[1]];
+  const ShL=[Sh[0]-perp[0]*GEO.armOff*S,Sh[1]-perp[1]*GEO.armOff*S], ShR=[Sh[0]+perp[0]*GEO.armOff*S,Sh[1]+perp[1]*GEO.armOff*S];
+  const lag=clamp(p.hdx/GEO.headR*.9,-.35,.35);
+  const hd=dirv(Math.PI-(p.lean+p.head+lag)), hr=GEO.headR*S;
+  const Hd=[N[0]+hd[0]*hr*.92, N[1]+hd[1]*hr*.92];
+  const arm=(R0,a,b)=>{const e=dirv(a),E=[R0[0]+e[0]*GEO.upper*S,R0[1]+e[1]*GEO.upper*S];const w=dirv(a+b);return [R0,E,[E[0]+w[0]*GEO.fore*S,E[1]+w[1]*GEO.fore*S]]};
+  const st=GEO.stance;
+  const footL=[bx+(-st+p.lfx)*S, gy-p.lfy*S], footR=[bx+(st+p.rfx)*S, gy-p.rfy*S];
+  return { Hp,N,Cc,Sh,ShL,ShR,Hd,perp,tilt:p.lean+p.head+lag, aL:arm(ShL,p.la,p.lb), aR:arm(ShR,p.ra,p.rb),
+    lL:ik(Hp,footL,GEO.thigh*S,GEO.shin*S,-1), lR:ik(Hp,footR,GEO.thigh*S,GEO.shin*S,1) };
+}
+function ctrl(A,B,E,k){ const m=[(A[0]+E[0])/2,(A[1]+E[1])/2]; return [B[0]+(B[0]-m[0])*k, B[1]+(B[1]-m[1])*k]; }
+
+// ---------------- springs (from the base) ----------------
+const SPR = { hx:[20,.8], hy:[24,.62], lean:[13,.6], bend:[12,.55], head:[9,.42],
+  la:[13,.58], ra:[13,.58], lb:[9.5,.46], rb:[9.5,.46], lfx:[30,.85], lfy:[30,.85], rfx:[30,.85], rfy:[30,.85] };
+const HEADSPR=[16,.38];
+function simulate(n,target,t0,t1){
+  const dt=1/1200, every=5, out=[];
+  const st=[];for(let i=0;i<n;i++){const p=target(i,t0),v={};for(const k in p)v[k]=0;st.push({p:{...p},v,hp:null,hv:[0,0]});}
+  const rigidHead=p=>{const hy=GEO.hipH-p.hy,s=GEO.spine,r=GEO.headR;return [p.hx+Math.sin(p.lean)*s+Math.sin(p.lean+p.head)*r, hy+Math.cos(p.lean)*s+Math.cos(p.lean+p.head)*r]};
+  let step=0;
+  for(let t=t0;t<=t1+1e-9;t+=dt,step++){
+    if(step%every===0) out.push(st.map(s=>({...s.p})));
+    for(let i=0;i<n;i++){
+      const s=st[i],tg=target(i,t);
+      for(const k in SPR){const [w,z]=SPR[k];const a=w*w*(tg[k]-s.p[k])-2*z*w*s.v[k];s.v[k]+=a*dt;s.p[k]+=s.v[k]*dt;}
+      const R=rigidHead(s.p); if(!s.hp)s.hp=[...R];
+      const [w,z]=HEADSPR;
+      for(let q=0;q<2;q++){const a=w*w*(R[q]-s.hp[q])-2*z*w*s.hv[q];s.hv[q]+=a*dt;s.hp[q]+=s.hv[q]*dt;}
+      s.p.hdx=clamp(s.hp[0]-R[0],-.03,.03); s.p.hdy=clamp(s.hp[1]-R[1],-.03,.03);
+    }
+  }
+  return {t0,rate:240,frames:out,at(t){const f=(t-this.t0)*this.rate,i=clamp(Math.floor(f),0,this.frames.length-2),u=clamp(f-i);
+    const A=this.frames[i],B=this.frames[i+1];return A.map((p,k)=>{const q={};for(const key of KEYS)q[key]=lerp(p[key],B[k][key],u);return q})}};
+}
+
+// ---------------- the cast ----------------
+const GY = 1250;
+const MESSI = { name:'messi', x0:380, S:600*1.70/1.87, shirt:'#75AADB', stripe:'#FFFFFF', shorts:'#1E1E28', num:'10', numCol:'#24242C',
+  skin:'#EFC3A0', hair:'#5B3A22', beard:'#5B3A22', style:'swept', face0:.2 };
+const RONALDO = { name:'ronaldo', x0:700, S:600, shirt:'#B5122E', stripe:null, shorts:'#1F6E43', num:'7', numCol:'#FFFFFF',
+  skin:'#D9A47E', hair:'#1B1B1F', beard:null, style:'quiff', face0:-.2 };
+const CAST=[MESSI,RONALDO];
+const UP = { la:-2.55, lb:-.25, ra:2.55, rb:.25 };
+// world x over time: a few steps toward each other before the handshake
+const xAt=(i,t)=>{ const k=ss(seg(t,K.walk,K.walk+1.2)); return i===0? lerp(380,410,k) : lerp(700,670,k); };
+const shoulderAt=(i,t)=>{ const f=CAST[i]; return [xAt(i,t), GY-(GEO.hipH+GEO.spine-GEO.sh)*f.S]; };
+const claspAt=t=>{ const a=shoulderAt(0,t),b=shoulderAt(1,t); const lift=ss(seg(t,K.lift,K.lift+.35));
+  return [(a[0]+b[0])/2+8, lerp((a[1]+b[1])/2+0.17*560, Math.min(a[1],b[1])-0.22*560, lift)]; };
+const aim=(from,to)=>Math.atan2(to[0]-from[0],to[1]-from[1]);
+function target(i,t){
+  const p=rest(), ph=i*1.93+.4;
+  p.hx+=.005*Math.sin(t*1.25+ph); p.lean+=.012*Math.sin(t*1.05+ph*1.3);
+  p.hy+=.004*(.5+.5*Math.sin(t*2.1+ph)); p.la-=.03*Math.sin(t*1.5+ph); p.ra+=.03*Math.sin(t*1.5+ph+.7);
+  const dirOut = i===0?-1:1;
+  const stackArm = (a,b)=>{ if(t>a&&t<b){ if(i===0){p.la=-1.35;p.lb=-.35;} else {p.ra=1.35;p.rb=.35;} } };
+  if(i===1){ stackArm(K.bdR-.25,K.bdR+1.3); stackArm(K.clR-.25,K.clR+1.0); }
+  else { stackArm(K.bdM-.25,K.bdM+1.35); stackArm(K.clM-.25,K.clM+.8); }
+  // Ronaldo's jump: crouch, take-off, land wide with arms out and down
+  if(i===1){
+    const c=ss(seg(t,K.jump-.4,K.jump-.12))*(1-ss(seg(t,K.jump-.1,K.jump-.02)));
+    p.hy+=.045*c; p.la-=.1*c; p.ra+=.1*c;
+    if(t>=K.jump-.05&&t<K.jump+.45){ Object.assign(p,{la:-2.4,lb:-.2,ra:2.4,rb:.2}); }
+    if(t>=K.jump+.45&&t<L.l07-.3){ Object.assign(p,{la:-1.85,lb:.35,ra:1.85,rb:-.35,lfx:-.07,rfx:.07}); p.hy+=.03; }
+  }
+  // Messi lifts the cup
+  if(i===0){
+    const c=ss(seg(t,K.cup-.35,K.cup-.1))*(1-ss(seg(t,K.cup-.08,K.cup)));
+    p.hy+=.035*c;
+    if(t>=K.cup&&t<K.turn){ Object.assign(p,UP); p.head-=.12; }
+  }
+  // turn to face each other
+  const turn=ss(seg(t,K.turn,K.turn+.6));
+  p.lean+=turn*(i===0?.05:-.05); p.head+=turn*(i===0?.08:-.08);
+  // a few steps: alternate small foot lifts while walking
+  if(t>K.walk&&t<K.walk+1.2){ const s=Math.sin((t-K.walk)*Math.PI*4); p.lfy=Math.max(0,s)*.04; p.rfy=Math.max(0,-s)*.04; }
+  // reach and clasp: the inside arm aims at the clasp point
+  if(t>=K.reach){
+    const Sh=shoulderAt(i,t); Sh[0]+=(i===0?1:-1)*GEO.armOff*CAST[i].S;
+    const a=aim(Sh,claspAt(t));
+    if(i===0){p.ra=a;p.rb=-.15;} else {p.la=a;p.lb=.15;}
+    if(t>=K.lift){ if(i===0){p.la=-2.4;p.lb=-.3;} else {p.ra=2.4;p.rb=.3;} }
+  }
+  // tug on contact
+  const tug=Math.sin(Math.PI*seg(t,K.clasp,K.clasp+.35));
+  p.lean+=tug*.04*(i===0?1:-1);
+  return p;
+}
+let SIM=null;
+const simAt=t=>{ if(!SIM) SIM=simulate(2,target,-1,DUR+.5); return SIM.at(t); };
+
+// ---------------- drawing ----------------
+let TX=[];   // texts drawn this frame (for readcheck)
+function stroke(w,col){ g.lineWidth=w; g.strokeStyle=col; g.lineCap='round'; g.lineJoin='round'; }
+function shirtPath(j,S){
+  const top=.085*S, bot=.072*S, P=j.perp, N=j.N, Hp=j.Hp, Cc=j.Cc;
+  const n0=[N[0]-P[0]*top, N[1]-P[1]*top+.012*S], n1=[N[0]+P[0]*top, N[1]+P[1]*top+.012*S];
+  const h0=[Hp[0]-P[0]*bot, Hp[1]-P[1]*bot], h1=[Hp[0]+P[0]*bot, Hp[1]+P[1]*bot];
+  g.beginPath(); g.moveTo(n0[0],n0[1]);
+  g.quadraticCurveTo(Cc[0]-P[0]*(top+bot)*.55, Cc[1]-P[1]*(top+bot)*.55, h0[0],h0[1]);
+  g.lineTo(h1[0],h1[1]);
+  g.quadraticCurveTo(Cc[0]+P[0]*(top+bot)*.55, Cc[1]+P[1]*(top+bot)*.55, n1[0],n1[1]);
+  g.quadraticCurveTo(N[0], N[1]+.035*S, n0[0],n0[1]); g.closePath();
+}
+function face(f,j,S,o){
+  const r=GEO.headR*S, Hd=j.Hd;
+  g.save(); g.translate(Hd[0],Hd[1]); g.rotate(-j.tilt*.6);
+  const fx=(o.face??f.face0)*.32*r;
+  // head disc
+  g.beginPath(); g.arc(0,0,r,0,Math.PI*2); g.fillStyle=f.skin; g.fill();
+  g.save(); g.beginPath(); g.arc(0,0,r,0,Math.PI*2); g.clip();
+  // hair
+  g.fillStyle=f.hair; g.beginPath();
+  if(f.style==='swept'){ // Messi: side-swept fringe, longer at the back
+    g.moveTo(-r*1.1,-r*.05); g.quadraticCurveTo(-r*1.05,-r*1.2,0,-r*1.15); g.quadraticCurveTo(r*1.15,-r*1.1,r*1.1,0);
+    g.lineTo(r*.78+fx*.2,-r*.18); g.quadraticCurveTo(r*.2+fx,-r*.62,-r*.55+fx,-r*.3); g.quadraticCurveTo(-r*.8,-r*.2,-r*.88,r*.15); g.closePath();
+  } else { // Ronaldo: short dark top, faded sides
+    g.moveTo(-r*1.1,-r*.25); g.quadraticCurveTo(-r*1.0,-r*1.2,0,-r*1.15); g.quadraticCurveTo(r*1.0,-r*1.2,r*1.1,-r*.25);
+    g.lineTo(r*.86,-r*.42); g.quadraticCurveTo(fx,-r*.66,-r*.86,-r*.42); g.closePath();
+  }
+  g.fill();
+  if(f.beard){ // full short beard round the jaw, mouth left open
+    g.beginPath(); g.moveTo(-r*1.1,r*.02); g.quadraticCurveTo(-r*.85,r*.32,-r*.45+fx*.5,r*.3);
+    g.quadraticCurveTo(fx,r*.24,r*.45+fx*.5,r*.3); g.quadraticCurveTo(r*.85,r*.32,r*1.1,r*.02); g.lineTo(r*1.1,r*1.2); g.lineTo(-r*1.1,r*1.2); g.closePath();
+    g.fill(); g.beginPath(); g.ellipse(fx*.8,r*.52,r*.24,r*.12,0,0,Math.PI*2); g.fillStyle=f.skin; g.fill();
+  }
+  g.restore();
+  // quiff above the crown (drawn outside the head disc)
+  if(f.style==='quiff'){ g.fillStyle=f.hair; g.beginPath(); g.moveTo(-r*.55,-r*.8); g.quadraticCurveTo(-r*.3,-r*1.42,r*.35,-r*1.35);
+    g.quadraticCurveTo(r*.15,-r*1.18,r*.62,-r*.76); g.closePath(); g.fill(); }
+  // eyes, brows, mouth
+  const ink=C.ink, ey=-r*.06, ex=r*.34;
+  g.fillStyle=ink;
+  const lid=o.blink?1:0;
+  for(const s of [-1,1]){ const x=s*ex+fx;
+    if(lid){ stroke(r*.08,ink); g.beginPath(); g.moveTo(x-r*.1,ey); g.lineTo(x+r*.1,ey); g.stroke(); }
+    else { g.beginPath(); g.ellipse(x,ey,r*.085,r*.11,0,0,Math.PI*2); g.fill(); }
+    stroke(r*.075,f.style==='swept'?f.hair:ink); g.beginPath();
+    const up=o.expr==='joy'?-.08:o.expr==='focus'?.05:0;
+    g.moveTo(x-r*.15,ey-r*(.25+up)+(o.expr==='focus'?s*r*.04:0)); g.lineTo(x+r*.15,ey-r*(.27-up)-(o.expr==='focus'?s*r*.04:0)); g.stroke(); }
+  stroke(r*.08,ink); g.beginPath();
+  if(o.expr==='joy'){ g.ellipse(fx,r*.46,r*.2,r*.15,0,0,Math.PI*2); g.fillStyle='#5a1e28'; g.fill(); g.stroke(); }
+  else if(o.expr==='focus'){ g.moveTo(fx-r*.16,r*.48); g.lineTo(fx+r*.16,r*.48); g.stroke(); }
+  else { g.arc(fx,r*.3,r*.24,Math.PI*.2,Math.PI*.8); g.stroke(); }
+  // ink ring
+  stroke(o.w*.95,ink); g.beginPath(); g.arc(0,0,r,0,Math.PI*2); g.stroke();
+  g.restore();
+}
+function player(f,p,o){
+  const S=f.S*o.scale; if(S<4) return null;
+  const ff={x:o.x,gy:o.gy,S}, j=joints(ff,p), w=Math.max(3,7.5*Math.sqrt(S/380)), ink=C.ink;
+  // legs (ink hose) and shorts
+  stroke(w,ink); g.beginPath();
+  for(const [Kn,F] of [j.lL,j.lR]){ const Qc=ctrl(j.Hp,Kn,F,.8); g.moveTo(j.Hp[0],j.Hp[1]); g.quadraticCurveTo(Qc[0],Qc[1],F[0],F[1]); } g.stroke();
+  const th=(leg,k)=>{const Qc=ctrl(j.Hp,leg[0],leg[1],.8),s=1-k;return [s*s*j.Hp[0]+2*s*k*Qc[0]+k*k*leg[1][0], s*s*j.Hp[1]+2*s*k*Qc[1]+k*k*leg[1][1]]};
+  const a=th(j.lL,.4), b=th(j.lR,.4), P=j.perp, hw=.075*S;
+  g.beginPath(); g.moveTo(j.Hp[0]-P[0]*hw, j.Hp[1]-P[1]*hw-.03*S); g.lineTo(j.Hp[0]+P[0]*hw, j.Hp[1]+P[1]*hw-.03*S);
+  g.lineTo(b[0]+.045*S,b[1]); g.lineTo(b[0]-.03*S,b[1]+.01*S); g.lineTo(j.Hp[0],j.Hp[1]+.03*S); g.lineTo(a[0]+.03*S,a[1]+.01*S); g.lineTo(a[0]-.045*S,a[1]); g.closePath();
+  g.fillStyle=f.shorts; g.fill(); stroke(w*.7,ink); g.stroke();
+  // arms (ink hose) with kit sleeves
+  const arms=[j.aL,j.aR];
+  arms.forEach(([R0,El,Hn],k)=>{ if(k===1&&o.noR||k===0&&o.noL) return; const Qc=ctrl(R0,El,Hn,.8); stroke(w,ink); g.beginPath(); g.moveTo(R0[0],R0[1]); g.quadraticCurveTo(Qc[0],Qc[1],Hn[0],Hn[1]); g.stroke(); });
+  arms.forEach(([R0,El],k)=>{ const s=[lerp(R0[0],El[0],.62),lerp(R0[1],El[1],.62)];
+    stroke(w*3.3,ink); g.beginPath(); g.moveTo(R0[0],R0[1]); g.lineTo(s[0],s[1]); g.stroke();
+    stroke(w*2.1,f.shirt); g.beginPath(); g.moveTo(R0[0],R0[1]); g.lineTo(s[0],s[1]); g.stroke(); });
+  // shirt (stripes clipped inside), number
+  shirtPath(j,S); g.fillStyle=f.shirt; g.fill();
+  if(f.stripe){ g.save(); shirtPath(j,S); g.clip(); g.fillStyle=f.stripe;
+    for(let k=-2;k<=2;k++){ const cx=j.Cc[0]+k*.048*S; g.fillRect(cx-.012*S, j.N[1]-.05*S, .024*S, GEO.spine*S*1.3); } g.restore(); }
+  shirtPath(j,S); stroke(w*.75,ink); g.stroke();
+  g.save(); g.translate(j.Cc[0],j.Cc[1]-.01*S); g.rotate(-j.tilt*.3); g.font=`600 ${Math.round(.085*S)}px ${EN}`; g.textAlign='center'; g.textBaseline='middle';
+  if(f.numCol==='#24242C'){ g.lineWidth=.016*S; g.strokeStyle='#ffffff'; g.strokeText(f.num,0,0); }
+  g.fillStyle=f.numCol; g.fillText(f.num,0,0); g.restore();
+  // neck + head
+  stroke(w,ink); g.beginPath(); g.moveTo(j.N[0],j.N[1]+.02*S); g.lineTo(j.N[0],j.N[1]-.01*S); g.stroke();
+  face(f,j,S,{...o,w});
+  return j;
+}
+/** the base style's figure (for the side-by-side style frame): faceless even hose, paper head */
+function plain(f,p,o){
+  const S=f.S*o.scale, j=joints({x:o.x,gy:o.gy,S},p), w=Math.max(3,7.5*Math.sqrt(S/380));
+  stroke(w,o.col||C.ink); g.beginPath();
+  for(const [Kn,F] of [j.lL,j.lR]){ const Qc=ctrl(j.Hp,Kn,F,.8); g.moveTo(j.Hp[0],j.Hp[1]); g.quadraticCurveTo(Qc[0],Qc[1],F[0],F[1]); }
+  g.moveTo(j.Hp[0],j.Hp[1]); g.quadraticCurveTo(j.Cc[0],j.Cc[1],j.N[0],j.N[1]);
+  for(const [R0,El,Hn] of [j.aL,j.aR]){ const Qc=ctrl(j.Sh,El,Hn,.8); g.moveTo(j.Sh[0],j.Sh[1]); g.quadraticCurveTo(Qc[0],Qc[1],Hn[0],Hn[1]); }
+  g.stroke(); g.beginPath(); g.arc(j.Hd[0],j.Hd[1],GEO.headR*S*.85,0,Math.PI*2); g.fillStyle=o.fill||C.paper; g.fill(); g.stroke();
+  return j;
+}
+function fan(x,gy,S,ph,t,arms){
+  const p=rest(); p.hx=.01*Math.sin(t*1.3+ph); p.lean=.02*Math.sin(t*1.1+ph);
+  if(arms>0){ const k=arms*(.7+.3*Math.sin(t*5+ph)); p.la=lerp(p.la,-2.5,k); p.ra=lerp(p.ra,2.5,k); }
+  plain({S:1},p,{x,gy,scale:S,col:C.mute,fill:C.paper});
+}
+function ballIcon(x,y,r,col=C.ink){
+  g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fillStyle=C.paper; g.fill();
+  stroke(Math.max(2,r*.16),col); g.stroke();
+  g.beginPath(); for(let k=0;k<5;k++){ const a=-Math.PI/2+k*2*Math.PI/5; const px=x+Math.cos(a)*r*.36,py=y+Math.sin(a)*r*.36; k?g.lineTo(px,py):g.moveTo(px,py);} g.closePath(); g.fillStyle=col; g.fill();
+  stroke(Math.max(1.5,r*.08),col); g.beginPath();
+  for(let k=0;k<5;k++){ const a=-Math.PI/2+k*2*Math.PI/5; g.moveTo(x+Math.cos(a)*r*.36,y+Math.sin(a)*r*.36); g.lineTo(x+Math.cos(a)*r*.98,y+Math.sin(a)*r*.98);} g.stroke();
+}
+function cupIcon(x,y,s,col=C.ink,fill=C.paper){ // a big-eared cup, base at y
+  g.beginPath(); g.moveTo(x-s*.5,y-s*1.3); g.quadraticCurveTo(x-s*.45,y-s*.55,x-s*.1,y-s*.45); g.lineTo(x-s*.12,y-s*.2); g.lineTo(x-s*.38,y-s*.12); g.lineTo(x-s*.38,y);
+  g.lineTo(x+s*.38,y); g.lineTo(x+s*.38,y-s*.12); g.lineTo(x+s*.12,y-s*.2); g.lineTo(x+s*.1,y-s*.45); g.quadraticCurveTo(x+s*.45,y-s*.55,x+s*.5,y-s*1.3); g.closePath();
+  g.fillStyle=fill; g.fill(); stroke(Math.max(2,s*.09),col); g.stroke();
+  g.beginPath(); g.ellipse(x-s*.55,y-s*.95,s*.18,s*.25,0,0,Math.PI*2); g.ellipse(x+s*.55,y-s*.95,s*.18,s*.25,0,0,Math.PI*2); g.stroke();
+}
+function worldCup(x,y,s){ // the World Cup trophy, simplified: globe on a spiral stem
+  g.beginPath(); g.moveTo(x-s*.32,y); g.lineTo(x+s*.32,y); g.lineTo(x+s*.26,y-s*.2); g.lineTo(x-s*.26,y-s*.2); g.closePath(); g.fillStyle=C.ink; g.fill();
+  g.beginPath(); g.moveTo(x-s*.24,y-s*.2); g.quadraticCurveTo(x-s*.05,y-s*.6,x-s*.32,y-s*.95); g.lineTo(x+s*.32,y-s*.95); g.quadraticCurveTo(x+s*.05,y-s*.6,x+s*.24,y-s*.2); g.closePath();
+  g.fillStyle=C.paper; g.fill(); stroke(s*.06,C.ink); g.stroke();
+  g.beginPath(); g.arc(x,y-s*1.18,s*.32,0,Math.PI*2); g.fillStyle=C.paper; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(x,y-s*1.18,s*.32,s*.11,0,0,Math.PI*2); g.moveTo(x,y-s*1.5); g.lineTo(x,y-s*.86); g.stroke();
+}
+const pop=(t,t0,d=.42)=>t<t0?0:back(seg(t,t0,t0+d));
+
+// ---------------- camera ----------------
+const CAM=[ [0,540,1000,1.0],[5.6,540,995,1.05],[6.4,540,980,1.0],[8.0,540,940,.55],[9.9,540,940,.56],[10.7,540,1000,1.0],
+  [21.2,540,1000,1.03],[22.3,770,900,1.3],[27.1,770,900,1.36],[28.0,330,900,1.3],[31.8,330,900,1.35],[32.7,540,1000,1.0],[42.5,540,1010,1.1] ];
+function cam(t){
+  let i=0; while(i+1<CAM.length&&t>=CAM[i+1][0]) i++;
+  const A=CAM[i], B=CAM[Math.min(i+1,CAM.length-1)];
+  const u=B===A?0:ss(seg(t,A[0],B[0]));
+  return { cx:lerp(A[1],B[1],u), cy:lerp(A[2],B[2],u), z:Math.exp(lerp(Math.log(A[3]),Math.log(B[3]),u)) };
+}
+let CM=null;
+function world(c){ CM=c; g.setTransform(c.z,0,0,c.z,W/2-c.cx*c.z,H/2-c.cy*c.z); }
+function screen(){ g.setTransform(1,0,0,1,0,0); }
+
+// ---------------- type ----------------
+function txt(id,s,x,y,size,col,{weight=600,track=0,alpha=1,align='left',rise=0,pass=false}={}){
+  if(alpha<=0.01) return;
+  g.save(); g.globalAlpha=alpha; g.font=`${weight} ${size}px ${EN}`; g.textAlign=align; g.textBaseline='alphabetic';
+  if(g.letterSpacing!==undefined) g.letterSpacing=track+'px';
+  g.fillStyle=col; g.fillText(s,x,y+rise);
+  const m=g.measureText(s), T=g.getTransform(), x0=align==='center'?x-m.width/2:align==='right'?x-m.width:x;
+  if(alpha>.98) TX.push({id,text:s,x0:T.a*x0+T.e,y0:T.d*(y-size*.8)+T.f,x1:T.a*(x0+m.width)+T.e,y1:T.d*(y+size*.2)+T.f,pass});
+  g.restore();
+}
+const arrive=(t,a,b=1e9)=>{ const k=ss(seg(t,a,a+.4))*(1-ss(seg(t,b-.3,b))); return {alpha:k,rise:(1-ss(seg(t,a,a+.4)))*18}; };
+function label(id,s,t,a,b,y){ const r=arrive(t,a,b); txt(id,s,90,y,28,C.mute,{weight:500,track:3,...r}); }
+function subtitles(t){
+  for(const [t0,d,line] of LINES){
+    const parts=line.split(/(?<=[.,?])\s+/), n=line.replace(/\s/g,'').length; let acc=0;
+    for(const p of parts){ const a=t0+d*acc/n; acc+=p.replace(/\s/g,'').length; const b=t0+d*acc/n;
+      const hold=Math.max(b,a+1.0)+.15;
+      if(t>=a-.05&&t<hold){ screen(); g.font=`500 44px ${EN}`;
+        let rows=[p]; if(g.measureText(p).width>900){ const w=p.split(' '), h=Math.ceil(w.length/2); rows=[w.slice(0,h).join(' '),w.slice(h).join(' ')]; }
+        g.fillStyle=C.sig; g.fillRect(70,1655,6,60+(rows.length-1)*56);
+        rows.forEach((r,k)=>txt('sub'+k,r,96,1700+k*56,44,C.ink,{weight:500})); return; } }
+  }
+}
+
+// ---------------- the film ----------------
+function dashed(x0,y0,x1,y1,col,w,k=1){ g.save(); g.setLineDash([14,12]); stroke(w,col); g.beginPath(); g.moveTo(x0,y0); g.lineTo(lerp(x0,x1,k),lerp(y0,y1,k)); g.stroke(); g.restore(); }
+function heightMark(id,f,x,t,a,b,lab){
+  const k=ss(seg(t,a,a+.5))*(1-ss(seg(t,b-.3,b))); if(k<=0) return;
+  const top=GY-(GEO.hipH+GEO.spine+GEO.headR*1.92)*f.S - (f.style==='quiff'?GEO.headR*f.S*.35:0);
+  g.save(); g.globalAlpha=k; dashed(60,top,x,top,C.mute,3,ss(seg(t,a,a+.5))); g.restore();
+  txt(id,lab,60,top-18,46,C.ink,{...arrive(t,a+.15,b)});
+}
+function stack(n,x,t,t0,dt,kind,{grey=0,accent=false,label:lab=null}={}){
+  let shown=0;
+  for(let k=0;k<n;k++){
+    const s=pop(t,t0+k*dt,.32); if(s<=0) continue; shown=k+1;
+    const fall=grey*k*14, y=GY-30-k*62+fall*grey;
+    g.save(); g.globalAlpha=1-grey*.65; g.translate(x,y); g.scale(s,s);
+    if(kind==='ball') ballIcon(0,0,28,C.ink); else cupIcon(0,30,52,C.ink);
+    g.restore();
+  }
+  if(shown&&lab!==null&&grey<.05){ const y=GY-30-(shown-1)*62-80; g.save(); const s=pop(t,t0+(shown-1)*dt,.32);
+    txt('count'+x+kind, String(shown), x, y, 92*Math.max(.01,s), accent&&shown===n?C.sig:C.ink, {align:'center'}); g.restore(); }
+}
+function film(t){
+  paper(); TX=[];
+  const c=cam(t); world(c);
+  const P=simAt(t);
+  // ground line
+  stroke(3,C.tint); g.beginPath(); g.moveTo(-1200,GY+2); g.lineTo(2300,GY+2); g.stroke();
+  // crowds: pop in, wave on "half", sink out
+  const cin=t>=K.crowd&&t<K.crowdOut+.6;
+  if(cin){ const r=mulberry(5);
+    for(let k=0;k<26;k++){ const side=k%2?1:-1, row=Math.floor(k/2)%3, x=540+side*(560+Math.floor(k/6)*130+row*55+r()*20), S=190+row*14;
+      const s=pop(t,K.crowd+k*.05,.35)*(1-ss(seg(t,K.crowdOut,K.crowdOut+.5)));
+      fan(x,GY-row*40,S*s,k*1.7,t,ss(seg(t,K.split+.6,K.split+1.0))); } }
+  // the split line
+  const sk=ss(seg(t,K.split,K.split+.6))*(1-ss(seg(t,K.crowdOut,K.crowdOut+.4)));
+  if(sk>0) dashed(540,GY-1000,540,GY+80,C.ink,5,sk);
+  // stacks
+  if(t>=K.bdR-.2&&t<K.dropBalls+1){ const gr=ss(seg(t,K.dropBalls,K.dropBalls+.5));
+    stack(5,920,t,K.bdR,.22,'ball',{grey:gr,label:true}); stack(8,160,t,K.bdM,.15,'ball',{grey:gr,accent:true,label:true}); }
+  if(t>=K.clM-.2&&t<K.dropCups+1){ const gr=ss(seg(t,K.dropCups,K.dropCups+.5));
+    stack(4,160,t,K.clM,.18,'cup',{grey:gr,label:true}); stack(5,920,t,K.clR,.18,'cup',{grey:gr,accent:true,label:true}); }
+  // the players
+  const jY=i=>i===1&&t>K.jump-.05&&t<K.jump+.5? Math.sin(Math.PI*seg(t,K.jump-.05,K.jump+.45))*.22*RONALDO.S : 0;
+  const blink=(i)=>{ const f=Math.floor(t*30)+i*37; return (f%97)<3; };
+  const exprOf=i=>{ if(i===1&&t>K.jump-.1&&t<L.l07-.2) return 'joy'; if(i===0&&t>K.cup&&t<K.turn) return 'joy';
+    if(t>K.lift) return 'joy'; if(t>K.turn&&t<K.reach) return 'focus'; return 'smile'; };
+  const faceOf=i=>{ const k=ss(seg(t,K.turn,K.turn+.5)); return lerp(CAST[i].face0, i===0?.85:-.85, k); };
+  const after=t>=K.clasp;
+  const J=CAST.map((f,i)=>player(f,P[i],{x:xAt(i,t),gy:GY-jY(i),scale:pop(t,i?K.popR:K.popM),expr:exprOf(i),blink:blink(i),face:faceOf(i),noR:i===0&&after,noL:i===1&&after}));
+  // the World Cup above Messi's head
+  if(t>=K.cup&&t<K.turn+.2&&J[0]){ const k=ss(seg(t,K.cup,K.cup+.25))*(1-ss(seg(t,K.turn,K.turn+.2))); const hL=J[0].aL[2],hR=J[0].aR[2];
+    g.save(); g.globalAlpha=k; worldCup((hL[0]+hR[0])/2,(hL[1]+hR[1])/2+8,120); g.restore(); }
+  // joined hands: one curve from Messi's right shoulder to Ronaldo's left shoulder through the clasp, gold pulse along it
+  if(after&&J[0]&&J[1]){
+    const A=J[0].aR[0], B=J[1].aL[0], Cp=claspAt(t); const reb=Math.sin(Math.PI*2*seg(t,K.clasp,K.clasp+.4))*(1-seg(t,K.clasp,K.clasp+.4))*10; Cp[1]+=reb;
+    const P1=[lerp(A[0],Cp[0],.7),lerp(A[1],Cp[1],.7)+ (Cp[1]>A[1]?30:-30)], P2=[lerp(B[0],Cp[0],.7),lerp(B[1],Cp[1],.7)+(Cp[1]>B[1]?30:-30)];
+    // tangent continuity at the clasp: P1, Cp, P2 on one line
+    const mid=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2]; const dx=Cp[0]-mid[0], dy=Cp[1]-mid[1]; P1[0]+=dx;P1[1]+=dy;P2[0]+=dx;P2[1]+=dy;
+    const w=Math.max(3,7.5*Math.sqrt(MESSI.S/380));
+    stroke(w,C.ink); g.beginPath(); g.moveTo(A[0],A[1]); g.quadraticCurveTo(P1[0],P1[1],Cp[0],Cp[1]); g.quadraticCurveTo(P2[0],P2[1],B[0],B[1]); g.stroke();
+    // sleeves over the joined arms
+    for(const [R0,Pc,f] of [[A,P1,MESSI],[B,P2,RONALDO]]){ const s=[lerp(R0[0],Pc[0],.45),lerp(R0[1],Pc[1],.45)];
+      stroke(w*3.3,C.ink); g.beginPath(); g.moveTo(R0[0],R0[1]); g.lineTo(s[0],s[1]); g.stroke(); stroke(w*2.1,f.shirt); g.beginPath(); g.moveTo(R0[0],R0[1]); g.lineTo(s[0],s[1]); g.stroke(); }
+    const pk=ss(seg(t,K.pulse,K.pulse+.8));
+    if(pk>0){ const pts=[]; for(let i=0;i<=40;i++){ const u=i/40; const q=u<.5?[A,P1,Cp,u*2]:[Cp,P2,B,u*2-1]; const s=1-q[3];
+        pts.push([s*s*q[0][0]+2*s*q[3]*q[1][0]+q[3]*q[3]*q[2][0], s*s*q[0][1]+2*s*q[3]*q[1][1]+q[3]*q[3]*q[2][1]]); }
+      stroke(w*.75,C.sig); g.beginPath(); const n=Math.max(1,Math.round(40*pk)); g.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<=n;i++) g.lineTo(pts[i][0],pts[i][1]); g.stroke(); }
+  }
+  // world-space height marks (hook)
+  heightMark('h170',MESSI,380,t,K.h170,L.l02+.4,'1.70 m');
+  heightMark('h187',RONALDO,700,t,K.h187,L.l02+.4,'1.87 m');
+  // ---------- screen type ----------
+  screen();
+  label('t1','TWO PLAYERS · ONE ERA',t,.4,L.l02+.2,250);
+  label('t2','BALLON D’OR',t,K.bdR-.6,K.dropBalls+.3,250);
+  label('t3','CHAMPIONS LEAGUE',t,L.l05-.1,K.dropCups+.3,250);
+  { const r=arrive(t,L.l06+.9,L.l07-.2); txt('r1','No. 1',90,400,150,C.sig,r); txt('r2','men’s international goals, all time',92,460,34,C.mute,{weight:500,...arrive(t,L.l06+1.2,L.l07-.2)}); }
+  { const r=arrive(t,K.cup+.1,K.turn-.1); txt('m1','2022',90,400,150,C.sig,r); txt('m2','World Cup winner',92,460,34,C.mute,{weight:500,...arrive(t,K.cup+.4,K.turn-.1)}); }
+  { const r=arrive(t,L.l08+.2,K.reach); txt('q1','The greatest?',90,330,92,C.ink,r); }
+  { const r=arrive(t,L.l09+2.0); txt('e1','20 years.',90,300,92,C.ink,r); const r2=arrive(t,K.lift); txt('e2','1 handshake.',90,410,92,C.sig,r2); }
+  subtitles(t);
+}
+
+// style frames: ours (scene=frame) and the base style's way (scene=base) at the same moment
+function styleFrame(base){
+  const t=15.95; paper(); TX=[]; world({cx:540,cy:1000,z:1});
+  const P=simAt(t);
+  stroke(3,C.tint); g.beginPath(); g.moveTo(-100,GY+2); g.lineTo(1200,GY+2); g.stroke();
+  if(base){ CAST.forEach((f,i)=>plain(f,P[i],{x:f.x0,gy:GY,scale:1,col:C.ink,fill:i===0?C.base:C.paper}));
+    for(let k=0;k<5;k++){ g.beginPath(); g.arc(920,GY-30-k*62,28,0,Math.PI*2); stroke(5,C.ink); g.stroke(); }
+    for(let k=0;k<8;k++){ g.beginPath(); g.arc(160,GY-30-k*62,28,0,Math.PI*2); g.fillStyle=C.base; g.fill(); }
+  } else {
+    stack(5,920,t,0,0,'ball',{label:true}); stack(8,160,t,0,0,'ball',{accent:true,label:true});
+    CAST.forEach((f,i)=>player(f,P[i],{x:f.x0,gy:GY,scale:1,expr:'smile',face:f.face0}));
+  }
+  screen(); txt('t2','BALLON D’OR',90,250,28,C.mute,{weight:500,track:3});
+  g.fillStyle=base?C.base:C.sig; g.fillRect(70,1655,6,60); txt('sub','Messi stacks up eight.',96,1700,44,C.ink,{weight:500});
+}
+
+window.DUR=DUR;
+window.render=t=>{ if(SCENE==='frame') styleFrame(false); else if(SCENE==='base') styleFrame(true); else film(t); };
+window.TEXTS=t=>{ window.render(t); return TX; };
+// sound events (exported by core/render/events.mjs)
+const EV=[]; EV.push({t:K.popM,type:'pop'},{t:K.popR,type:'pop'},{t:K.h170+.1,type:'tick'},{t:K.h187+.1,type:'tick'});
+for(let k=0;k<26;k++) EV.push({t:K.crowd+k*.05,type:'popsmall',i:k});
+EV.push({t:K.split,type:'sweep'},{t:K.split+.6,type:'cheer'});
+for(let k=0;k<5;k++) EV.push({t:K.bdR+k*.22,type:'stack',i:k});
+for(let k=0;k<8;k++) EV.push({t:K.bdM+k*.15,type:'stack',i:k});
+EV.push({t:K.bdM+7*.15,type:'record'},{t:K.dropBalls,type:'drop'});
+for(let k=0;k<4;k++) EV.push({t:K.clM+k*.18,type:'stack2',i:k});
+for(let k=0;k<5;k++) EV.push({t:K.clR+k*.18,type:'stack2',i:k});
+EV.push({t:K.clR+4*.18,type:'record'},{t:K.dropCups,type:'drop'});
+EV.push({t:K.jump,type:'jump'},{t:K.jump+.45,type:'land'},{t:L.l06+.9,type:'record'});
+EV.push({t:K.cup,type:'lift'},{t:K.cup+.1,type:'record'},{t:K.turn,type:'turn'},{t:K.walk,type:'steps'},{t:K.clasp,type:'clasp'},{t:K.pulse,type:'pulse'},{t:K.lift+.8,type:'chord'});
+window.EV=EV;
+document.fonts.load(`600 40px ${EN}`).then(()=>document.fonts.ready).then(()=>{ simAt(0); window.READY=true; });
+</script>
+</body></html>

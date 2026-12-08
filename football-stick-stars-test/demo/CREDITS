@@ -1,0 +1,5 @@
+Engine techniques (skeleton, IK, springs, paper) adapted from Lemo-Opuscar "Stick-figure Explainer",
+MIT License, (c) Lemo-Opuscar contributors.
+Font: Jost, SIL Open Font License 1.1 (fonts/OFL.txt).
+Voice: Kokoro TTS (Apache-2.0), voice bm_george.
+Music and sound: synthesized in mix.py.

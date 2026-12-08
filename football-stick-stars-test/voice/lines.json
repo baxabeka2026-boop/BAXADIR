@@ -1,0 +1,11 @@
+[
+ {"id":"01","text":"One is one metre seventy. The other, one metre eighty-seven.","voice":"bm_george","speed":0.95},
+ {"id":"02","text":"For almost twenty years, these two split football in half.","voice":"bm_george","speed":0.95},
+ {"id":"03","text":"Ballon d'Or. Ronaldo stacks up five.","voice":"bm_george","speed":0.95,"asr":"Ballon d'Or Ronaldo stacks up five"},
+ {"id":"04","text":"Messi stacks up eight.","voice":"bm_george","speed":0.95},
+ {"id":"05","text":"Champions League. Messi, four. Ronaldo, five.","voice":"bm_george","speed":0.95},
+ {"id":"06","text":"Ronaldo scores more goals for his country than any man in history.","voice":"bm_george","speed":0.95},
+ {"id":"07","text":"Messi lifts the World Cup, in twenty twenty-two.","voice":"bm_george","speed":0.95},
+ {"id":"08","text":"So, who is the greatest?","voice":"bm_george","speed":0.95},
+ {"id":"09","text":"Maybe the answer is this. Twenty years. One handshake.","voice":"bm_george","speed":0.95}
+]

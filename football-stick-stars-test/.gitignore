@@ -1,0 +1,5 @@
+demo/out/
+demo/out_video.log
+demo/stills/
+voice/*.wav
+*.mp4
