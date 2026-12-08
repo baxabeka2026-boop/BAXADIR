@@ -1,0 +1,18 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root svg.stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    
+  </style>
+  <div id="root" data-composition-id="escort" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <svg class="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <g id="escort-cam"><g id="es-go"><rect x="336" y="380" width="407" height="90" rx="18" fill="#F2C230" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><text x="540" y="444" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#1F1A17">16:35  GO!</text></g></g>
+    </svg>
+    
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#es-go", { scale: 0 }, { scale: 1, duration: 0.3, transformOrigin: "50% 50%", ease: "back.out(2)" }, 0.6);
+    window.__timelines["escort"] = tl;
+  </script>
+</template>

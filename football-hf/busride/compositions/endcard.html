@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #root svg.stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    
+    #en-title { position: absolute; left: 90px; right: 90px; top: 340px; text-align: center; font-family: 'Archivo Black'; color: #FFFFFF;
+      -webkit-text-stroke: 12px #1F1A17; paint-order: stroke fill; line-height: 1.0; }
+    #en-title .l1, #en-title .l3 { font-size: 92px; }
+    #en-title .l2 { font-size: 150px; color: #F2C230; }
+    #en-title .sub { margin-top: 26px; font-size: 40px; -webkit-text-stroke: 8px #1F1A17; }
+    
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <svg class="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <g id="endcard-cam"></g>
+    </svg>
+    <div id="en-title"><div class="l1">THE LONGEST</div><div class="l2">BUS RIDE</div><div class="l3">IN FOOTBALL</div><div class="sub">Man Utd 3-1 Coventry · 5 Dec 2026</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#en-title .l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.2);
+    tl.fromTo("#en-title .l2", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0.4);
+    tl.fromTo("#en-title .l3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.65);
+    tl.fromTo("#en-title .sub", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.95);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
