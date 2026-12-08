@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #F1E4C8; }
+    #root .paper { position: absolute; inset: 0; background: url('assets/paper.png') center / cover; }
+    #root svg.stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .grain { position: absolute; inset: 0; background: url('assets/paper.png') center / cover; mix-blend-mode: multiply; opacity: 0.35; pointer-events: none; }
+
+    #en-title { position: absolute; left: 90px; right: 90px; top: 330px; text-align: center; font-family: 'Archivo Black'; color: #1F1A17; line-height: 1.02; }
+    #en-title .en-l1 { font-size: 100px; }
+    #en-title .en-l2 { font-size: 100px; }
+    #en-title .en-hero { color: #C8102E; }
+    
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="paper"></div>
+    <svg class="stage" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="endcard-boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="endcard-turb" type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+      <g id="endcard-cam"><g id="en-face"><g transform="translate(540,960) scale(1.0)" filter="url(#endcard-boil)"><g id="en-earL"><path pathLength="1" class="en-ln" d="M -200 -140 C -330 -150 -350 60 -280 130 C -235 60 -205 -20 -150 -150 Z" fill="#221F1D" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g><g id="en-earR"><path pathLength="1" class="en-ln" d="M 200 -140 C 330 -150 350 60 280 130 C 235 60 205 -20 150 -150 Z" fill="#221F1D" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g><path pathLength="1" class="en-ln" d="M 0 -215 C 150 -215 235 -120 235 10 C 235 150 140 215 0 215 C -140 215 -235 150 -235 10 C -235 -120 -150 -215 0 -215 Z" fill="#221F1D" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path pathLength="1" class="en-ln" d="M -24 -205 C -8 -212 8 -212 24 -205 L 52 20 C 150 60 165 175 0 200 C -165 175 -150 60 -52 20 Z" fill="#FBF7EE" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><g id="en-eyes"><g id="en-eyeL"><ellipse pathLength="1" class="en-ln" cx="-100" cy="-40" rx="36" ry="40" fill="#FBF7EE" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-94" cy="-36" r="21" fill="#1F1A17" class="en-fill"/><circle cx="-86" cy="-46" r="7" fill="#FBF7EE" class="en-fill"/></g><g id="en-eyeR"><ellipse pathLength="1" class="en-ln" cx="100" cy="-40" rx="36" ry="40" fill="#FBF7EE" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="106" cy="-36" r="21" fill="#1F1A17" class="en-fill"/><circle cx="114" cy="-46" r="7" fill="#FBF7EE" class="en-fill"/></g></g><path pathLength="1" class="en-ln" d="M -70 128 Q -30 170 0 122 Q 30 170 70 128" fill="none" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path pathLength="1" class="en-ln" id="en-tongue" d="M -26 150 C -30 200 30 200 26 150 Z" fill="#E77C8A" stroke="#1F1A17" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g id="en-nose"><ellipse pathLength="1" class="en-ln" cx="0" cy="72" rx="52" ry="36" fill="#1F1A17" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="-14" cy="60" rx="15" ry="8" fill="#FBF7EE" class="en-fill"/></g><g transform="translate(0,250)"><g id="en-medal"><path d="M -60 -90 L -20 20 M 60 -90 L 20 20" stroke="#C8102E" stroke-width="34"/><path d="M -60 -90 L -20 20 M 60 -90 L 20 20" stroke="#FBF7EE" stroke-width="10"/><circle cx="0" cy="60" r="62" fill="#E3B23C" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="82" text-anchor="middle" font-family="Archivo Black" font-size="56" fill="#1F1A17">1</text></g></g></g></g></g>
+    </svg>
+    <div id="en-title"><div class="en-l1">The real <span class="en-hero">hero</span></div><div class="en-l2">of 1966.</div></div>
+    <div class="grain"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    for (let i = 0; i < 36; i++) { tl.set("#endcard-turb", { attr: { seed: (i * 7) % 11 + 1 } }, i / 12); }
+
+    tl.fromTo("#en-face", { attr: { transform: "translate(216.0 384.0) scale(0.6)" } }, { attr: { transform: "translate(0.0 0.0) scale(1)" }, duration: 0.45, ease: "back.out(1.6)" }, 0);
+    tl.fromTo("#en-face", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0);
+    tl.fromTo("#en-medal", { y: -200, rotation: -30 }, { y: 0, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 0.25);
+    tl.fromTo("#en-title .en-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.2);
+    tl.fromTo("#en-title .en-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.4);
+    tl.fromTo("#en-eyeL, #en-eyeR", { scaleY: 1 }, { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "50% 50%" }, 1.8);
+    
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
