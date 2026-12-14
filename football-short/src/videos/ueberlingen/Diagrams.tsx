@@ -143,11 +143,11 @@ export const RadarScene: React.FC<{ t: number; d: number; variant: "setup" | "wr
         <PlaneIcon x={w10[0]} y={w10[1]} rot={-90} color={C.dhl} s={1.6} />
         <Label x={w10[0] - 50} y={w10[1] - 54} text="Tatsächlich: 10 Uhr, links" size={30} color={C.dhl} anchor="middle" />
       </g>
-      <g opacity={sRadio * (1 - 0.65 * lost)} transform={`translate(1180 ${880 + lost * 20})`}>
+      <g opacity={sRadio * (1 - 0.65 * lost)} transform={`translate(1180 ${800 + lost * 20})`}>
         <rect x={-20} y={-56} width={640} height={80} rx={40} fill="#1b1608" stroke={C.dhl} strokeWidth={3} />
         <Label x={20} y={-4} text="DHX611: „TCAS descent“" size={32} color={C.dhl} mono />
       </g>
-      <Label x={1500} y={990} text="… keine Reaktion" size={28} color={C.dim} anchor="middle" o={lost} />
+      <Label x={1500} y={880} text="… keine Reaktion" size={28} color={C.dim} anchor="middle" o={lost} />
     </Stage>
   );
 };
@@ -232,7 +232,7 @@ export const ProfileScene: React.FC<{ t: number; d: number }> = ({ t, d }) => {
       <PlaneIcon x={tx} y={ty} rot={k > 0.3 ? 12 : 0} color={C.tu} s={1.6} />
       <PlaneIcon x={bx} y={by} rot={180 - (k > 0.3 ? 12 : 0)} color={C.dhl} s={1.6} />
       <g opacity={tuDown}><Label x={300} y={820} text="Tupolew: folgt dem Lotsen ↓" size={34} color={C.tu} /></g>
-      <g opacity={bDown}><Label x={W - 300} y={900} text="↓ DHL: folgt TCAS" size={34} color={C.dhl} anchor="end" /></g>
+      <g opacity={bDown}><Label x={W - 300} y={860} text="↓ DHL: folgt TCAS" size={34} color={C.dhl} anchor="end" /></g>
       <circle cx={xc} cy={y350 - 40} r={30 + 10 * Math.sin(t * 6)} fill="none" stroke={C.red} strokeWidth={3} opacity={bDown} />
     </Stage>
   );

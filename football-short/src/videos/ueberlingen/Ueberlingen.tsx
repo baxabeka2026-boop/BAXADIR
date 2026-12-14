@@ -10,8 +10,8 @@ import { toCards } from "../../shared/WordCaptions";
 export { TOTAL_FRAMES as UEBERLINGEN_FRAMES } from "./timeline";
 
 const FONT = '"Inter Display", Inter, sans-serif';
-/** caption position: 0.5 = exact middle of the frame */
-export const CAPTION_Y = 0.5;
+/** caption position (0.5 = middle). Bottom band so the aircraft and diagrams stay clear. */
+export const CAPTION_Y = 0.885;
 
 const cards = toCards(WORDS, 8, 46, 0.5);
 
@@ -23,7 +23,7 @@ const Captions: React.FC<{ t: number; hidden: boolean }> = ({ t, hidden }) => {
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: 1080 * CAPTION_Y, transform: "translateY(-50%)", display: "flex", justifyContent: "center" }}>
       <div style={{ maxWidth: 1300, padding: "14px 34px", borderRadius: 14, background: "rgba(0,0,0,0.5)", color: "#fff", fontFamily: FONT, fontWeight: 750,
-        fontSize: 54, lineHeight: 1.18, textAlign: "center", textShadow: "0 2px 6px rgba(0,0,0,0.7)", opacity: k, transform: `scale(${0.97 + 0.03 * k})` }}>
+        fontSize: 50, lineHeight: 1.18, textAlign: "center", textShadow: "0 2px 6px rgba(0,0,0,0.7)", opacity: k, transform: `scale(${0.97 + 0.03 * k})` }}>
         {c.text}
       </div>
     </div>
