@@ -86,13 +86,13 @@ const Scene: React.FC<{ s: Placed; t: number }> = ({ s, t }) => {
     case "tcas": return <TcasScene t={lt} d={d} part={s.id === "07" ? 1 : 2} />;
     case "profile": return <ProfileScene t={lt} d={d} />;
     case "impact": {
-      const contact = d - 3.5 - 0.2;
+      const contact = s.speechEnd - s.start + 0.15;
       if (lt >= contact) return (
         <AbsoluteFill style={{ background: "#000", alignItems: "center", justifyContent: "center" }}>
           <div style={{ fontFamily: '"JetBrains Mono", monospace', fontSize: 40, color: "#6b7787", opacity: interpolate(lt - contact, [0.8, 1.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>23:35:32</div>
         </AbsoluteFill>
       );
-      return <Sky3D shot="impact" t={lt} d={d} />;
+      return <Sky3D shot="impact" t={lt} d={contact + 0.2 + 3.5} />;
     }
     case "memorial": return <MemorialScene t={lt} d={d} />;
     case "explain": return <ExplainScene t={lt} d={d} />;
@@ -119,7 +119,7 @@ export const Ueberlingen: React.FC<{ withVoice?: boolean }> = ({ withVoice = fal
   const { fps, width } = useVideoConfig();
   const t = f / fps;
   const s = segAt(t);
-  const black = s.scene === "impact" && t - s.start >= s.end - s.start - 3.7;
+  const black = s.scene === "impact" && t >= s.speechEnd + 0.15;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <AbsoluteFill>
