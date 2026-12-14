@@ -6,7 +6,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { makeB757, makeTu154, animateLights } from "./planes";
 
-export type Shot = "open" | "tu154" | "b757" | "impact";
+export type Shot = "open" | "tu154" | "b757" | "impact" | "thumb";
 
 const skyMaterial = () =>
   new THREE.ShaderMaterial({
@@ -70,7 +70,7 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number }> = ({ shot, t, d }) =
     root.add(makeGround());
     root.add(new THREE.HemisphereLight("#8fa6d8", "#0a0c12", 0.9));
     const moon = new THREE.DirectionalLight("#b9c8ff", 2.2); moon.position.set(-0.6, 0.35, -0.7).multiplyScalar(1000); root.add(moon);
-    const fill = new THREE.DirectionalLight("#ffb070", 0.25); fill.position.set(0.5, -1, 0.6); root.add(fill);
+    const fill = new THREE.DirectionalLight("#ffb070", 0.45); fill.position.set(0.5, -1, 0.6); root.add(fill);
     root.add(tu.group, b.group);
     return { root, tu, b };
   }, []);
@@ -103,6 +103,14 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number }> = ({ shot, t, d }) =
     cam.fov = 32;
     cam.position.set(p.x + Math.cos(a) * 95, p.y + 14 + k * 8, p.z + Math.sin(a) * 95);
     cam.lookAt(p.x - 4, p.y, p.z);
+  } else if (shot === "thumb") {
+    // nose to nose, both banking slightly, close to camera
+    const tu = world.tu.group, b = world.b.group;
+    tu.position.set(34, 4, 0); tu.rotation.order = "YXZ"; tu.rotation.set(0.0, Math.PI + 0.38, -0.06);
+    b.position.set(-34, -5, 6); b.rotation.order = "YXZ"; b.rotation.set(0.0, -0.38, -0.08);
+    cam.fov = 40;
+    cam.position.set(0, 12, 96);
+    cam.lookAt(0, 3, 0);
   } else if (shot === "b757") {
     place(world.b.group, bDir, 30000, 0);
     world.tu.group.position.set(0, -99999, 0);
@@ -128,7 +136,7 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number }> = ({ shot, t, d }) =
     cam.lookAt(0, -48, 0); // crossing point sits in the upper third, above the caption
   }
   cam.updateProjectionMatrix();
-  const ls = shot === "open" ? 0.6 : shot === "impact" ? 0.9 : 0.35;
+  const ls = shot === "thumb" ? 0.32 : shot === "open" ? 0.6 : shot === "impact" ? 0.9 : 0.35;
   animateLights(world.tu, t, 0.0, ls);
   animateLights(world.b, t, 0.43, ls);
 
