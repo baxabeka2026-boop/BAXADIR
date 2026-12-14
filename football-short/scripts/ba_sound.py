@@ -147,3 +147,28 @@ mix = np.stack([L, R], 1)
 mix /= max(1e-9, np.abs(mix).max()) / 0.7
 wavfile.write("out/badaibling/sfx.wav", SR, (mix * 32767).astype(np.int16))
 print("sfx.wav", round(N / SR, 1), "s")
+
+# ---------------------------------------------------------------- final mix with the voice (if given)
+if len(sys.argv) > 1:
+    vsr, v = wavfile.read(sys.argv[1]); v = v.astype(np.float64) / 32768
+    if v.ndim > 1: v = v.mean(1)
+    # place: LEAD + gaps (voice-file time -> video time), same as timeline.ts
+    LEAD = 0.3; GAPS = [(7.9, 1.2), (129.4, 3.5)]
+    out = np.zeros(N); pos = 0.0; src = 0.0
+    cuts = [g[0] for g in GAPS] + [len(v) / SR]
+    vt = LEAD
+    for i, c in enumerate(cuts):
+        a, b = int(src * SR), int(c * SR); chunk = v[a:b]
+        j = int(vt * SR); out[j:j + len(chunk)] += chunk[: max(0, N - j)]
+        vt += (c - src) + (GAPS[i][1] if i < len(GAPS) else 0); src = c
+    # ducking envelope
+    e = np.sqrt(lp(out ** 2, 8, 2).clip(0)); e /= e.max() + 1e-9
+    duck = 1 - 0.72 * np.clip(e * 3, 0, 1)
+    duck = lp(duck, 3, 2)
+    bed = np.stack([L, R], 1); bed /= np.abs(bed).max() + 1e-9
+    vr = np.sqrt(np.mean(out[out != 0] ** 2)); br = np.sqrt(np.mean(bed ** 2))
+    bed *= (vr / br) * db(-3)  # bed about 3 dB under the voice when not ducked
+    mixv = bed * duck[:, None] + out[:, None] * np.array([1.0, 1.0])
+    mixv /= np.abs(mixv).max() / 0.9
+    wavfile.write("out/badaibling/mix.wav", SR, (mixv * 32767).astype(np.int16))
+    print("mix.wav written")

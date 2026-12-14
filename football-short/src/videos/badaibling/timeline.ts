@@ -13,7 +13,7 @@ const AWS = ALIGNED as AW[];
 export const VOICE_MODE = AWS.length > 0;
 
 // voice mode settings (voice-file seconds)
-export const GAPS: { after: number; add: number }[] = [];
+export const GAPS: { after: number; add: number }[] = [{ after: 7.9, add: 1.2 }, { after: 129.4, add: 3.5 }];
 export const TAIL = 3.5;
 export const v2t = (t: number) => LEAD + t + GAPS.filter((g) => t >= g.after).reduce((a, g) => a + g.add, 0);
 
