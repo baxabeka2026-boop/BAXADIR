@@ -20,3 +20,13 @@ Foydalanuvchi bilan o'zbekcha gaplashing. Video ichidagi matn va ovoz - inglizch
 
 Foydalanuvchi (2026-12-19): teglar (YouTube tags, kanal keywords) har doim o'rtasiga vergul (,) qo'yib yoziladi:
 `Teg bir, Teg ikki, Teg uch` - qo'shtirnoq va bo'sh joy bilan ajratish emas. Kanal keywords ~500 belgi.
+
+## Video yuklash vaqti - HAR DOIM
+
+Foydalanuvchi (2026-12-19): videolarni har kuni yoki 2 kunda bir chiqaradi. **Har bir tayyor videoni topshirgandan keyin
+Toshkent vaqti bilan qaysi kun, soat nechida yuklashni ayting** (`TZ=Asia/Tashkent date` bilan hozirgi vaqtni tekshiring).
+Auditoriya Germaniya (Berlin = Toshkent - 4 soat; yozda - 3 soat). Jadval (Toshkent vaqti):
+- Dush-Juma: 20:00 (Berlin 16:00)
+- Shanba-Yakshanba va bayramlar: 18:30 (Berlin 14:30)
+- Yozgi vaqtda (mart oxiri - oktabr oxiri) har biriga 1 soat ayiring: 19:00 / 17:30.
+Kanal bo'yicha bir xil vaqtni saqlang; YouTube Studio "Запланировать" bilan rejalashtirish tavsiya etiladi.
