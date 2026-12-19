@@ -158,13 +158,49 @@ Bad Aibling, Zugunglück Bad Aibling, Bad Aibling 2016, Zugunglück, Zugunglück
 
 ## 8. VIDEO: Überlingen 2002
 
-**Thumbnail:** `Ueberlingen_Thumbnail_1280x720.jpg` (football-short/out/channel/). Sarlavha va tavsif: `UEBERLINGEN_YOUTUBE.md`. Qo'shimcha:
+**Thumbnail:** `Ueberlingen_Thumbnail_1280x720.jpg` (football-short/out/channel/) · **Video:** `Ueberlingen_2002_DE.mp4` (3:27)
+
+**Sarlavha variantlari** (birinchisi tavsiya):
+1. Die Maschine sagte „steigen", der Lotse „sinken": Der Flugzeugabsturz von Überlingen (3D-Rekonstruktion)
+2. 50 Sekunden über dem Bodensee: Wie zwei Flugzeuge kollidierten | Überlingen 2002
+3. Zwei Befehle, ein Himmel: Die Katastrophe von Überlingen in 3D
+
+**Tavsif:**
+```
+1. Juli 2002, kurz nach halb zwölf in der Nacht: Über dem Bodensee kollidieren eine Tupolew Tu-154 der Bashkirian Airlines und eine Boeing 757 von DHL in fast elf Kilometern Höhe. 71 Menschen sterben – unter ihnen 45 Kinder aus Ufa, die eigentlich in einer anderen Maschine sitzen sollten.
+
+Ein einziger Lotse in Zürich, abgeschaltete Systeme und zwei widersprüchliche Befehle: Das Kollisionswarnsystem TCAS sagt „steigen", der Lotse sagt „sinken". Wir rekonstruieren in 3D die letzten 50 Sekunden – und warum seitdem weltweit gilt: TCAS hat immer Vorrang.
+
+⏱ Kapitel
+0:00 Zwei Flugzeuge, gleiche Höhe
+0:19 Die Tupolew und die Boeing
+0:48 Kreuzende Kurse über dem Bodensee
+0:59 Ein Lotse allein bei Skyguide
+1:22 Die TCAS-Warnung
+1:49 Beide sinken
+2:13 Die Kollision
+2:24 71 Opfer
+2:37 Lotse oder TCAS – wer hat Vorrang?
+2:59 Die Fehlerkette und was sich änderte
+
+📚 Quellen: Untersuchungsbericht der Bundesstelle für Flugunfalluntersuchung (BFU, 2004), Presseberichte.
+🎬 Rekonstruktion vereinfacht dargestellt. In Erinnerung an die 71 Opfer.
+
+🔔 Abonnieren für weitere Rekonstruktionen: @DieSekundeDavor3D
+
+#Überlingen #Flugzeugabsturz #3DRekonstruktion
+```
 
 **Teglar:**
 ```
-Überlingen, Flugzeugkollision Überlingen, Überlingen 2002, Flugzeugabsturz, Flugzeugunglück Deutschland, Tupolew Tu-154, Boeing 757, DHL Flug 611, Baschkirian Airlines 2937, TCAS, Fluglotse, Skyguide, Luftfahrt Doku, 3D Rekonstruktion, Bodensee, Die Sekunde davor
+Überlingen, Flugzeugkollision Überlingen, Überlingen 2002, Flugzeugabsturz, Flugzeugunglück, Flugzeugunglück Deutschland, Bodensee, Bodensee Flugzeugabsturz, Tupolew Tu-154, Boeing 757, DHL Flug 611, Bashkirian Airlines 2937, TCAS, Fluglotse, Skyguide, Luftfahrt Doku, Flugunfall, Kollision in der Luft, 3D Rekonstruktion, Doku deutsch, Die Sekunde davor
 ```
-**Heshteglar:** `#Überlingen #Flugzeugabsturz #Luftfahrt #3DRekonstruktion #DieSekundeDavor`
+**Heshteglar:** `#Überlingen #Flugzeugabsturz #3DRekonstruktion #Luftfahrt #DieSekundeDavor`
+
+**Pinned comment:**
+```
+Wem hättet ihr in dieser Sekunde geglaubt – der Maschine oder dem Menschen am Boden? Welches Unglück sollen wir als Nächstes rekonstruieren? 👇
+```
 
 ---
 
