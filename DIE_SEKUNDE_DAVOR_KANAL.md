@@ -46,8 +46,10 @@ Neue Rekonstruktionen regelmäßig – jetzt abonnieren: @DieSekundeDavor3D
 
 ## 4. Kanal kalit so'zlari („Kanal-Keywords", Einstellungen → Kanal)
 
+Teglar o'rtasida vergul (,) – ~500 belgi:
+
 ```
-"Die Sekunde davor" Unglück Katastrophe "3D Rekonstruktion" Zugunglück Flugzeugabsturz Schiffsunglück Unfallursache "was geschah wirklich" Dokumentation Eisenbahn Luftfahrt Sicherheit "menschliches Versagen" Untersuchungsbericht Doku deutsch
+Die Sekunde davor, Unglück, Katastrophe, 3D Rekonstruktion, Unfall Rekonstruktion, Zugunglück, Flugzeugabsturz, Schiffsunglück, Unfallursache, was geschah wirklich, Dokumentation, Doku deutsch, Eisenbahn, Bahnunglück, Luftfahrt, Flugunfall, Sicherheit, menschliches Versagen, Untersuchungsbericht, Katastrophen Doku, Unglücke der Geschichte, wahre Geschichte, Unfallanalyse, Rekonstruktion 3D, Absturzursache, Unfallforschung, Grubenunglück, Brandkatastrophe, Explosion, Tragödie
 ```
 
 ## 5. Har bir video uchun standart sozlamalar

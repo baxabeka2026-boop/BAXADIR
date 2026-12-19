@@ -15,3 +15,8 @@ Skill: `.claude/skills/history-reels-3d/SKILL.md`. Kod: `football-short/` (deni-
 ## Til
 
 Foydalanuvchi bilan o'zbekcha gaplashing. Video ichidagi matn va ovoz - inglizcha (boshqacha so'ralmasa).
+
+## Teglar / kalit so'zlar - HAR DOIM
+
+Foydalanuvchi (2026-12-19): teglar (YouTube tags, kanal keywords) har doim o'rtasiga vergul (,) qo'yib yoziladi:
+`Teg bir, Teg ikki, Teg uch` - qo'shtirnoq va bo'sh joy bilan ajratish emas. Kanal keywords ~500 belgi.
