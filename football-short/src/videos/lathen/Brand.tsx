@@ -51,6 +51,7 @@ export const Banner: React.FC = () => (
         <div style={{ fontSize: 104, fontWeight: 900, letterSpacing: "0.04em", lineHeight: 1, whiteSpace: "nowrap" }}>DIE SEKUNDE DAVOR</div>
         <div style={{ fontSize: 46, fontWeight: 500, color: "#d5dbe3", marginTop: 26 }}>Katastrophen, Sekunde für Sekunde – in 3D rekonstruiert</div>
         <div style={{ fontFamily: MONO, fontSize: 26, letterSpacing: "0.3em", color: BRAND.amber, marginTop: 22 }}>BAHN · LUFT · STRASSE · WASSER</div>
+        <div style={{ fontFamily: MONO, fontSize: 26, letterSpacing: "0.08em", color: "#9aa6b5", marginTop: 14 }}>@DieSekundeDavor3D</div>
       </div>
     </div>
   </AbsoluteFill>

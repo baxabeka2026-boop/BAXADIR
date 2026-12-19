@@ -251,6 +251,7 @@ export const EndScene: React.FC<{ t: number; d: number }> = ({ t, d }) => (
     <g opacity={ramp(t, d * 0.6, d * 0.75)} transform="translate(960 735)">
       <g transform="translate(-235 0)"><LogoMark size={56} t={t} /></g>
       <T x={-190} y={14} s="DIE SEKUNDE DAVOR" z={38} w={800} ls={0.12} />
+      <T x={-190} y={52} s="@DieSekundeDavor3D" z={22} c={C.dim} w={500} mono ls={0.08} />
     </g>
   </Stage>
 );

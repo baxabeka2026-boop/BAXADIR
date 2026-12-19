@@ -9,13 +9,12 @@ Fayllar: `football-short/out/channel/` (avatar, banner, watermark, thumbnail).
 
 | | |
 |---|---|
-| **Kanal nomi** | Die Sekunde davor |
-| **Handle** (@DieSekundeDavor band) | 1) **@DieSekundeDavorDE** 2) **@SekundeDavor3D** 3) **@DieSekundeDavor.Doku** |
+| **Kanal nomi** | Die Sekunde Davor |
+| **Handle** | **@DieSekundeDavor3D** |
 | **Shior (banner)** | Katastrophen, Sekunde für Sekunde – in 3D rekonstruiert |
 | **Kategoriya** | Bildung (Education) |
 | **Til / mamlakat** | Deutsch / Deutschland |
 
-Agar nomni o'zgartirmoqchi bo'lsangiz: **Eine Sekunde davor** yoki **Kurz davor**.
 
 ## 2. Grafika (YouTube Studio → Anpassung → Branding)
 
@@ -42,7 +41,7 @@ Alle Videos basieren auf offiziellen Untersuchungsberichten, Gerichtsurteilen un
 Die 3D-Rekonstruktionen sind vereinfacht und dienen der Erklärung. Wir zeigen keine echten Opferbilder.
 In Erinnerung an alle Opfer.
 
-Neue Rekonstruktionen regelmäßig – jetzt abonnieren.
+Neue Rekonstruktionen regelmäßig – jetzt abonnieren: @DieSekundeDavor3D
 ```
 
 ## 4. Kanal kalit so'zlari („Kanal-Keywords", Einstellungen → Kanal)
