@@ -119,7 +119,7 @@ Hättet ihr gedacht, dass ein so modernes System ausgerechnet an einer fehlenden
 2. Er spielte am Handy – dann starben 12 Menschen | Bad Aibling 2016 in 3D
 3. Das Signal war rot. Er stellte es trotzdem auf Fahrt: Bad Aibling 2016
 
-**Thumbnail g'oyasi:** chap tomonda yonib turgan telefon ekrani, o'ngda tumanda bir-biriga qarab kelayotgan ikki poyezd faralari; yozuv: **„NUR EIN GLEIS."** + qizil plashka **„12 TOTE"**.
+**Thumbnail:** `BadAibling_Thumbnail_1280x720.jpg` (football-short/out/channel/)
 
 **Tavsif:**
 ```

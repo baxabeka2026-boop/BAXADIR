@@ -8,7 +8,7 @@ import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { makeOutdoor, makeRoom, makeSignal, makeTrain, trackAt, tangentAt, TRACK_LEN } from "./world";
 
-export type Shot = "hookRoom" | "hookTrack" | "title" | "morning" | "desk" | "signal" | "approachAir" | "approachCab" | "impact";
+export type Shot = "hookRoom" | "hookTrack" | "title" | "morning" | "desk" | "signal" | "approachAir" | "approachCab" | "impact" | "thumb";
 
 const ease = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -108,6 +108,15 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = ({ s
       const tg = tangentAt(uh);
       const p = trackAt(uh, 0, 3.3).addScaledVector(tg, 9.2);
       look(p, p.clone().addScaledVector(tangentAt(uh + 0.01), 30).setY(2.6), 58);
+      break;
+    }
+    case "thumb": {
+      // thumbnail only: beside train B's cab, train A's headlights coming at it on the same track
+      const gap = 120 / TRACK_LEN;
+      const ua = 0.5 - gap / 2, ub = 0.5 + gap / 2;
+      W.a.place(ua, 1); W.b.place(ub, -1); W.a.glowScale(5); W.b.glowScale(3);
+      const p = trackAt(ub + 14 / TRACK_LEN, d, 3.0), tgt = trackAt(ua + 10 / TRACK_LEN, 0, 2.6);
+      look(p, tgt, 38);
       break;
     }
     case "impact": {

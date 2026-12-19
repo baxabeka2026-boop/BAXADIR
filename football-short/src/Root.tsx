@@ -7,7 +7,7 @@ import { BadAibling, BADAIBLING_FRAMES } from "./videos/badaibling/BadAibling";
 import { Thumbnail as UeberlingenThumb } from "./videos/ueberlingen/Thumbnail";
 import { ShotTest as LathenShotTest } from "./videos/lathen/ShotTest";
 import { Lathen, LATHEN_FRAMES } from "./videos/lathen/Lathen";
-import { Avatar as BrandAvatar, Banner as BrandBanner, Watermark as BrandWatermark, LathenThumb } from "./videos/lathen/Brand";
+import { Avatar as BrandAvatar, Banner as BrandBanner, Watermark as BrandWatermark, LathenThumb, BadAiblingThumb } from "./videos/lathen/Brand";
 
 // DENI 2D-3D: one composition per short.
 export const Root: React.FC = () => (
@@ -20,6 +20,7 @@ export const Root: React.FC = () => (
     <Composition id="BadAibling1080" component={BadAibling} durationInFrames={BADAIBLING_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Lathen4K" component={Lathen} durationInFrames={LATHEN_FRAMES} fps={30} width={3840} height={2160} />
     <Composition id="Lathen1080" component={Lathen} durationInFrames={LATHEN_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BadAiblingThumb" component={BadAiblingThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="LathenThumb" component={LathenThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="BrandAvatar" component={BrandAvatar} durationInFrames={1} fps={30} width={800} height={800} />
     <Composition id="BrandBanner" component={BrandBanner} durationInFrames={1} fps={30} width={2560} height={1440} />

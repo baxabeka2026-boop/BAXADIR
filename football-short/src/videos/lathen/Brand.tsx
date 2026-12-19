@@ -78,3 +78,26 @@ export const LathenThumb: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+// Bad Aibling 2016 thumbnail: two trains meeting head-on on the single track, in fog.
+import { Rail3D } from "../badaibling/Rail3D";
+export const BadAiblingThumb: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    <Rail3D shot="thumb" t={0} d={6} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.35) 44%, rgba(0,0,0,0) 66%)" }} />
+    <svg viewBox="0 0 1280 720" width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
+      <defs><filter id="bg2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+      {/* red ring on the oncoming train, same track */}
+      <ellipse cx={668} cy={362} rx={112} ry={74} fill="none" stroke={BRAND.red} strokeWidth={11} filter="url(#bg2)" />
+      <path d="M530 175 Q 620 160 640 268" fill="none" stroke={BRAND.red} strokeWidth={12} strokeLinecap="round" />
+      <path d="M621 262 L 641 292 L 659 259 Z" fill={BRAND.red} />
+    </svg>
+    <div style={{ position: "absolute", left: 58, top: 70, fontFamily: FONT, color: "#fff", textShadow: "0 6px 28px rgba(0,0,0,0.7)" }}>
+      <div style={{ fontSize: 112, fontWeight: 900, lineHeight: 0.95, letterSpacing: "0.01em" }}>NUR EIN<br />GLEIS.</div>
+      <div style={{ display: "inline-block", marginTop: 26, background: BRAND.red, color: "#fff", fontSize: 40, fontWeight: 800, padding: "8px 18px", letterSpacing: "0.04em" }}>12 TOTE · 2 ZÜGE</div>
+    </div>
+    <div style={{ position: "absolute", left: 58, bottom: 44, display: "flex", alignItems: "center", gap: 14, fontFamily: MONO, color: "#e6ebf1", fontSize: 26, letterSpacing: "0.25em" }}>
+      <svg viewBox="-40 -40 80 80" width={46} height={46}><LogoMark size={38} /></svg>BAD AIBLING 2016
+    </div>
+  </AbsoluteFill>
+);
