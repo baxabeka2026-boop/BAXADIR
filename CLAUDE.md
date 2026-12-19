@@ -30,3 +30,10 @@ Auditoriya Germaniya (Berlin = Toshkent - 4 soat; yozda - 3 soat). Jadval (Toshk
 - Shanba-Yakshanba va bayramlar: 18:30 (Berlin 14:30)
 - Yozgi vaqtda (mart oxiri - oktabr oxiri) har biriga 1 soat ayiring: 19:00 / 17:30.
 Kanal bo'yicha bir xil vaqtni saqlang; YouTube Studio "Запланировать" bilan rejalashtirish tavsiya etiladi.
+
+## Thumbnail - HAR DOIM
+
+Foydalanuvchi (2026-12-19): har bir thumbnail kanal uslubida (namuna: `football-short/out/channel/Lathen_Thumbnail_1280x720.jpg`):
+- 1280x720, 3D sahnadan kadr; chapda katta oq qalin sarlavha (2-3 so'z, nuqta bilan) + qizil plashka ("NN TOTE · ...");
+- **asosiy obyekt qizil doira (ellips) bilan belgilanadi + qizil strelka** sarlavhadan unga qarab;
+- pastda logo (LogoMark) + "JOY YIL" mono shriftda. Kod: `football-short/src/videos/lathen/Brand.tsx`, render: `node scripts/thumb_still.mjs <CompId> <out.jpg>`.

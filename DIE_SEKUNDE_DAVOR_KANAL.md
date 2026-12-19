@@ -158,7 +158,7 @@ Bad Aibling, Zugunglück Bad Aibling, Bad Aibling 2016, Zugunglück, Zugunglück
 
 ## 8. VIDEO: Überlingen 2002
 
-Sarlavha, tavsif va thumbnail: `UEBERLINGEN_YOUTUBE.md`. Qo'shimcha:
+**Thumbnail:** `Ueberlingen_Thumbnail_1280x720.jpg` (football-short/out/channel/). Sarlavha va tavsif: `UEBERLINGEN_YOUTUBE.md`. Qo'shimcha:
 
 **Teglar:**
 ```

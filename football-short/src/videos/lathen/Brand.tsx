@@ -101,3 +101,25 @@ export const BadAiblingThumb: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+// Überlingen 2002 thumbnail in channel style: the two aircraft converging, ring on the collision point.
+import { Sky3D } from "../ueberlingen/Sky3D";
+export const UeberlingenThumb2: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000" }}>
+    <Sky3D shot="thumb" t={0.05} d={1} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 42%)" }} />
+    <svg viewBox="0 0 1280 720" width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
+      <defs><filter id="ug" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+      <ellipse cx={640} cy={428} rx={265} ry={78} transform="rotate(-21 640 428)" fill="none" stroke={BRAND.red} strokeWidth={12} filter="url(#ug)" />
+      <path d="M700 150 Q 790 190 735 290" fill="none" stroke={BRAND.red} strokeWidth={12} strokeLinecap="round" />
+      <path d="M716 284 L 732 316 L 752 286 Z" fill={BRAND.red} />
+    </svg>
+    <div style={{ position: "absolute", left: 58, top: 46, fontFamily: FONT, color: "#fff", textShadow: "0 6px 28px rgba(0,0,0,0.7)" }}>
+      <div style={{ fontSize: 112, fontWeight: 900, lineHeight: 0.95, letterSpacing: "0.01em" }}>50 SEKUNDEN.</div>
+      <div style={{ display: "inline-block", marginTop: 22, background: BRAND.red, color: "#fff", fontSize: 40, fontWeight: 800, padding: "8px 18px", letterSpacing: "0.04em" }}>71 TOTE · 2 FLUGZEUGE</div>
+    </div>
+    <div style={{ position: "absolute", right: 60, bottom: 44, display: "flex", alignItems: "center", gap: 14, fontFamily: MONO, color: "#e6ebf1", fontSize: 26, letterSpacing: "0.25em" }}>
+      <svg viewBox="-40 -40 80 80" width={46} height={46}><LogoMark size={38} /></svg>ÜBERLINGEN 2002
+    </div>
+  </AbsoluteFill>
+);
