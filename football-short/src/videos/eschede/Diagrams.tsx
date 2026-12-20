@@ -262,7 +262,7 @@ export const SwitchScene: React.FC<{ t: number; d: number }> = ({ t, d }) => {
       {/* loose tyre under car 1 */}
       {prog > -60 && <circle cx={X(Math.min(prog - 21 - 20, 1e9))} cy={yA + 16} r={9} fill={C.red} filter="url(#gl2)" />}
       <g>
-        <Leader x={X(sw1)} y={yA + 10} tx={X(sw1) - 40} ty={760} s="WEICHE 1" o={lab(0.05, 0.12)} />
+        <Leader x={X(sw1)} y={yA + 10} tx={X(sw1) + 90} ty={760} s="WEICHE 1" o={lab(0.05, 0.12)} />
         <Leader x={X(sw1 + 32)} y={yA + 30} tx={X(sw1 + 32) + 60} ty={800} s="Radlenker" c={C.red} o={lab(0.38, 0.44)} sub="herausgerissen" />
         <Leader x={X(sw2)} y={yA} tx={X(sw2) + 10} ty={330} s="WEICHE 2" o={lab(0.1, 0.18)} sub={flip ? "umgestellt" : undefined} />
         <Leader x={X(sw2 - 60)} y={yA + 16} tx={X(sw2 - 120)} ty={330} s="loser Radreifen" c={C.red} o={lab(0.24, 0.3)} />

@@ -149,7 +149,7 @@ export const Eschede: React.FC = () => {
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(30,70,95,0.16), rgba(255,150,70,0.08))", mixBlendMode: "soft-light" }} />
         <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)" }} />
         <Grain f={f} />
-        {chap > 0 && <div style={{ position: "absolute", left: 110, top: BAR + 70, opacity: chap, transform: `translateX(${(1 - chap) * -16}px)`, fontFamily: FONT, color: "#fff" }}>
+        {chap > 0 && <div style={{ position: "absolute", left: 110, top: 1080 - BAR - 190, opacity: chap, transform: `translateX(${(1 - chap) * -16}px)`, fontFamily: FONT, color: "#fff" }}>
           <div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: "0.35em", color: "#ffb547", fontWeight: 700, textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>{chapNo.toUpperCase()}</div>
           <div style={{ width: 70 * chap, height: 3, background: "#ffb547", margin: "12px 0" }} />
           <div style={{ fontSize: 58, fontWeight: 300, letterSpacing: "0.02em", textShadow: "0 3px 16px rgba(0,0,0,0.8)" }}>{chapTitle}</div>
