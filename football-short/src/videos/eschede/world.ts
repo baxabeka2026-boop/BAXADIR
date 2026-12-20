@@ -118,7 +118,7 @@ export const skyMat = () => new THREE.ShaderMaterial({
 const S0 = SB - 4200, S1 = SB + 3400; // detailed range
 const makeLine = () => {
   const g = new THREE.Group();
-  const ballast = mat("#8a857c", { roughness: 1 }), rail = mat("#9aa0a6", { roughness: 0.35, metalness: 0.8 }), sleeperM = mat("#7c776f", { roughness: 0.95 });
+  const ballast = mat("#6f6a62", { roughness: 1 }), rail = mat("#9aa0a6", { roughness: 0.35, metalness: 0.8 }), sleeperM = mat("#7c776f", { roughness: 0.95 });
   const formation: [number, number][] = [[-7.2, 0], [7.2, 0], [5.6, 0.55], [-5.6, 0.55]];
   g.add(new THREE.Mesh(sweepS(formation.map(([x, y]) => [x, y] as [number, number]).reverse(), 0, TRACK_LEN, () => 0, 25), ballast));
   // gravel texture strip on top of the formation
@@ -270,7 +270,7 @@ const makeCar = (kind: "pc" | "mc", front: boolean, idx: number) => {
     const ng = new THREE.BoxGeometry(HW * 2, H - 1.0, 6.4, 8, 8, 12); const pa = ng.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < pa.count; i++) {
       const x = pa.getX(i), y = pa.getY(i) + (H - 1.0) / 2, z = pa.getZ(i) + 3.2; // z: 0 (body side) .. 6.4 (tip)
-      const k = z / 6.4;
+      const k = Math.min(1, Math.max(0, z / 6.4));
       const yy = y * (1 - 0.6 * Math.pow(k, 1.7) * Math.min(1, y / (H - 1.0))) ;
       const xx = x * (1 - 0.22 * k * k) * (1 - 0.18 * k * Math.max(0, (y - 1.5) / 1.4));
       pa.setXYZ(i, xx, yy + 1.0, z);
@@ -440,7 +440,7 @@ diffuseColor.rgb *= 0.70 + 0.45 * n;`);
   const coneG = new THREE.ConeGeometry(1, 1, 7); coneG.translate(0, 0.5, 0);
   const blobG = new THREE.IcosahedronGeometry(1, 1);
   const trunkG = new THREE.CylinderGeometry(0.12, 0.18, 1, 5); trunkG.translate(0, 0.5, 0);
-  const N = 9000;
+  const N = 22000;
   const crowns = new THREE.InstancedMesh(coneG, mat("#2f4a2a", { roughness: 1 }), N), trunks = new THREE.InstancedMesh(trunkG, mat("#6b4a33"), N);
   const birch = new THREE.InstancedMesh(blobG, mat("#5d7d33", { roughness: 1 }), 2500), btr = new THREE.InstancedMesh(trunkG, mat("#e8e4da"), 2500);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color();
@@ -458,18 +458,23 @@ diffuseColor.rgb *= 0.70 + 0.45 * n;`);
     col.setHSL(0.21 + rnd() * 0.05, 0.45, 0.28 + rnd() * 0.08); birch.setColorAt(kb, col);
     m4.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(0.7, 7 * s, 0.7)); btr.setMatrixAt(kb, m4); kb++;
   };
-  // forest belts along the line (with a clearing at the bridge and the village)
-  for (let i = 0; i < 26000 && k < N; i++) {
-    const s = rnd() * TRACK_LEN, side = (rnd() < 0.5 ? -1 : 1) * (24 + Math.pow(rnd(), 0.7) * 900);
+  // forest blocks (value-noise mask) along the visible stretch, fields around the bridge and the village
+  const hsh = (x: number, z: number) => { const v = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const vnz = (x: number, z: number) => { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz; const sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz);
+    return (hsh(ix, iz) * (1 - sx) + hsh(ix + 1, iz) * sx) * (1 - sz) + (hsh(ix, iz + 1) * (1 - sx) + hsh(ix + 1, iz + 1) * sx) * sz; };
+  const forest = (x: number, z: number) => vnz(x / 420, z / 420) * 0.7 + vnz(x / 130, z / 130) * 0.3;
+  for (let i = 0; i < 90000 && k < N; i++) {
+    const s = S0 - 1500 + rnd() * (S1 - S0 + 3000), side = (rnd() < 0.5 ? -1 : 1) * (22 + Math.pow(rnd(), 0.8) * 1300);
     const p = lineAt(s, side, 0);
     const dB = Math.hypot(p.x, p.z), dS = lineAt(STATION, 0).distanceTo(p);
-    if (dB < 260 && Math.abs(side) < 220) continue; // fields around the bridge
-    if (dS < 700) continue; // village
-    if (Math.abs(p.x - 900) < 500 && p.z > 60 && p.z < 700) continue; // meadow east
-    if (rnd() < 0.82) putPine(p.x, p.z, 0.75 + rnd() * 0.6); else putBirch(p.x, p.z, 0.8 + rnd() * 0.5);
+    if (dB < 300 && Math.abs(side) < 260) continue;
+    if (dS < 650) continue;
+    const fm = forest(p.x, p.z) + (Math.abs(side) < 60 ? 0.12 : 0);
+    if (fm < 0.5) { if (rnd() < 0.985) continue; }
+    if (rnd() < 0.86) putPine(p.x, p.z, 0.75 + rnd() * 0.6); else putBirch(p.x, p.z, 0.8 + rnd() * 0.5);
   }
-  // scattered trees near the bridge
-  for (let i = 0; i < 160; i++) { const s = SB + (rnd() - 0.5) * 600, side = (rnd() < 0.5 ? -1 : 1) * (30 + rnd() * 200); const p = lineAt(s, side, 0); if (Math.abs(side) < 30) continue; putBirch(p.x, p.z, 0.8 + rnd() * 0.5); }
+  // a few birches near the bridge, keeping the field views (south-west side) open
+  for (let i = 0; i < 160; i++) { const s = SB + (rnd() - 0.5) * 600, side = (rnd() < 0.5 ? -1 : 1) * (30 + rnd() * 200); const p = lineAt(s, side, 0); if (Math.abs(side) < 30) continue; if (side < 0 && s < SB + 40 && s > SB - 200) continue; if (side > 20 && side < 80 && s < SB - 100 && s > SB - 260) continue; putBirch(p.x, p.z, 0.8 + rnd() * 0.5); }
   crowns.count = k; trunks.count = k; birch.count = kb; btr.count = kb;
   g.add(crowns, trunks, birch, btr);
   // village houses around the station + a church
@@ -498,9 +503,9 @@ diffuseColor.rgb *= 0.70 + 0.45 * n;`);
   const cherry = new THREE.InstancedMesh(blobG, mat("#f2c6d2", { roughness: 1 }), 101), ctr = new THREE.InstancedMesh(trunkG, mat("#5a4033"), 101);
   for (let i = 0; i < 101; i++) {
     const row = Math.floor(i / 17), colI = i % 17; const p = lineAt(SB - 40 - colI * 7, -28 - row * 7, 0);
-    q.setFromAxisAngle(up, i); m4.compose(p.clone().setY(3.6), q, new THREE.Vector3(2.2, 1.8, 2.2)); cherry.setMatrixAt(i, m4);
-    col.setHSL(0.94, 0.45 + (i % 3) * 0.08, 0.78 + (i % 4) * 0.03); cherry.setColorAt(i, col);
-    m4.compose(p, q, new THREE.Vector3(0.6, 2.6, 0.6)); ctr.setMatrixAt(i, m4);
+    q.setFromAxisAngle(up, i); m4.compose(p.clone().setY(3.1), q, new THREE.Vector3(1.5, 1.25, 1.5)); cherry.setMatrixAt(i, m4);
+    col.setHSL(0.95, 0.35 + (i % 3) * 0.06, 0.8 + (i % 4) * 0.025); cherry.setColorAt(i, col);
+    m4.compose(p, q, new THREE.Vector3(0.45, 2.4, 0.45)); ctr.setMatrixAt(i, m4);
   }
   memorial.add(cherry, ctr);
   const wall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.6, 30), mat("#8d8a84")); wall.position.copy(lineAt(SB - 90, -20, 0.8)); wall.lookAt(lineAt(SB - 80, -20, 0.8)); memorial.add(wall);
