@@ -158,8 +158,8 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = ({ s
       break;
     }
     case "thumb": {
-      crash(T_HIT - 0.15);
-      look(lineAt(SB - 120, 38, 9), lineAt(SB - 25, 0, 3), 40);
+      crash(T_HIT + 0.3);
+      look(lineAt(SB - 150, 44, 17), lineAt(SB - 62, 0, 2), 34);
       break;
     }
   }

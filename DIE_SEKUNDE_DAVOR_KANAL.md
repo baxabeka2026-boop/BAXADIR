@@ -204,9 +204,62 @@ Wem hättet ihr in dieser Sekunde geglaubt – der Maschine oder dem Menschen am
 
 ---
 
-## 9. Keyingi videolar uchun g'oyalar (butun dunyo)
+## 9. VIDEO: Eschede 1998
 
-1. **Eschede 1998** – ICE g'ildirak bandaji sinishi (Germaniya, eng og'ir ICE halokati)
+**Thumbnail:** `Eschede_Thumbnail_1280x720.jpg` (football-short/out/channel/) · **Video:** `Eschede_1998_DE.mp4` (≈5:37)
+
+> ⚠️ 3:03 dan keyingi bo'lim vaqtlari 2-qism ovozi kelgach aniqlanadi (hozir taxminiy).
+
+**Sarlavha variantlari** (birinchisi tavsiya):
+1. Ein Riss, kleiner als ein Fingernagel: Das ICE-Unglück von Eschede (3D-Rekonstruktion)
+2. 101 Tote durch ein einziges Rad: Was in Eschede wirklich geschah | ICE 884
+3. Eschede 1998: Die Spurensuche nach dem schwersten ICE-Unglück Deutschlands
+
+**Tavsif:**
+```
+3. Juni 1998, 10:59 Uhr: Der ICE 884 „Wilhelm Conrad Röntgen" ist mit rund 200 km/h auf dem Weg von München nach Hamburg. Kurz vor Eschede bricht an einem Rad des ersten Wagens der Radreifen. Wenige Minuten später prallt der dritte Wagen gegen den Pfeiler einer Straßenbrücke – die Brücke stürzt auf den Zug. 101 Menschen sterben, das schwerste Zugunglück in der Geschichte der Bundesrepublik.
+
+Wir rekonstruieren die Fahrt in 3D und gehen wie Ermittler den Spuren nach: das gummigefederte Rad, die Abnutzungsgrenze, ein Riss, den niemand sah, zwei Minuten, in denen niemand bremste, und eine Brücke an der falschen Stelle. Welches Glied der Kette hätte die Katastrophe verhindert?
+
+⏱ Kapitel
+0:00 Ein Riss im Stahl
+0:21 Der Stolz der Bahn: ICE 884
+0:48 Das gummigefederte Rad
+1:12 Materialermüdung
+1:26 Die Fahrt: kurz vor elf
+1:37 Der Radreifen bricht
+2:02 Zwei Weichen, eine Brücke
+2:25 Der Aufprall
+2:47 Danach: 101 Tote
+3:03 Die Spurensuche
+4:44 Die Fehlerkette
+4:59 Das Urteil
+5:11 Was sich änderte – die Gedenkstätte
+
+📚 Quellen: Ermittlungen und Verfahren vor dem Landgericht Lüneburg (2002–2003), Deutsche Bahn, Presseberichte.
+🎬 Rekonstruktion vereinfacht dargestellt. In Erinnerung an die 101 Opfer.
+
+🔔 Abonnieren für weitere Rekonstruktionen: @DieSekundeDavor3D
+
+#Eschede #ICEUnglück #3DRekonstruktion
+```
+
+**Teglar:**
+```
+Eschede, ICE Unglück Eschede, Eschede 1998, ICE 884, Zugunglück, Zugunglück Deutschland, Bahnunglück, Eisenbahnunglück, ICE, Deutsche Bahn, Radreifen, Radbruch, Materialermüdung, Wilhelm Conrad Röntgen ICE, Celle, Niedersachsen, Brückeneinsturz, Gedenkstätte Eschede, Katastrophe Deutschland, 3D Rekonstruktion, Doku deutsch, Die Sekunde davor
+```
+**Heshteglar:** `#Eschede #ICEUnglück #3DRekonstruktion #Bahn #DieSekundeDavor`
+
+**Pinned comment:**
+```
+Ein Riss, kleiner als ein Fingernagel – an welcher Stelle der Kette hätte man Eschede eurer Meinung nach noch stoppen können? Welches Unglück sollen wir als Nächstes rekonstruieren? 👇
+```
+
+---
+
+## 10. Keyingi videolar uchun g'oyalar (butun dunyo)
+
+1. ~~**Eschede 1998**~~ – tayyorlandi (9-bo'lim)
 2. **Tenerife 1977** – ikki Boeing 747 uchish yo'lagida to'qnashgan (aviatsiya tarixidagi eng og'ir halokat)
 3. **Costa Concordia 2012** – kapitan „salom" uchun qirg'oqqa yaqinlashgan
 4. **Santiago de Compostela 2013** – poyezd burilishga 179 km/h bilan kirgan, mashinist telefonda edi
