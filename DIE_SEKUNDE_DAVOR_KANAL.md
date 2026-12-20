@@ -206,9 +206,7 @@ Wem hättet ihr in dieser Sekunde geglaubt – der Maschine oder dem Menschen am
 
 ## 9. VIDEO: Eschede 1998
 
-**Thumbnail:** `Eschede_Thumbnail_1280x720.jpg` (football-short/out/channel/) · **Video:** `Eschede_1998_DE.mp4` (≈5:37)
-
-> ⚠️ 3:03 dan keyingi bo'lim vaqtlari 2-qism ovozi kelgach aniqlanadi (hozir taxminiy).
+**Thumbnail:** `Eschede_Thumbnail_1280x720.jpg` (football-short/out/channel/) · **Video:** `Eschede_1998_DE.mp4` (5:36)
 
 **Sarlavha variantlari** (birinchisi tavsiya):
 1. Ein Riss, kleiner als ein Fingernagel: Das ICE-Unglück von Eschede (3D-Rekonstruktion)
@@ -232,9 +230,9 @@ Wir rekonstruieren die Fahrt in 3D und gehen wie Ermittler den Spuren nach: das 
 2:25 Der Aufprall
 2:47 Danach: 101 Tote
 3:03 Die Spurensuche
-4:44 Die Fehlerkette
-4:59 Das Urteil
-5:11 Was sich änderte – die Gedenkstätte
+4:41 Die Fehlerkette
+4:57 Das Urteil
+5:10 Was sich änderte – die Gedenkstätte
 
 📚 Quellen: Ermittlungen und Verfahren vor dem Landgericht Lüneburg (2002–2003), Deutsche Bahn, Presseberichte.
 🎬 Rekonstruktion vereinfacht dargestellt. In Erinnerung an die 101 Opfer.
