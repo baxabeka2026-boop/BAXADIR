@@ -9,7 +9,7 @@ import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { crashPose, glow, lineAt, makeDust, makeOutdoor, makeSaloon, makeTrain, runPose, SB, SW1, T_HIT, TS, V, PCL } from "./world";
 
-export type VShot = "pass" | "chase" | "wheel" | "burst" | "floor" | "witness" | "report" | "handle" | "switch" | "bridge" | "after";
+export type VShot = "pass" | "chase" | "wheel" | "burst" | "floor" | "witness" | "cover" | "report" | "handle" | "switch" | "bridge" | "after";
 const ease = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const M = (color: string, roughness = 0.7, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -182,7 +182,7 @@ const Inner: React.FC<{ shot: VShot; t: number; d: number; cue?: number }> = ({ 
   useEffect(() => { gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; scene.add(W.root); return () => { scene.remove(W.root); }; }, [scene, W, gl]);
 
   const cam = camera as THREE.PerspectiveCamera, k = t / Math.max(0.01, d), gt = f / fps;
-  const indoor = shot === "floor" || shot === "witness" || shot === "report" || shot === "handle";
+  const indoor = shot === "floor" || shot === "witness" || shot === "cover" || shot === "report" || shot === "handle";
   W.out.group.visible = !indoor; W.sal.group.visible = indoor;
   scene.fog = indoor ? null : new THREE.FogExp2("#c9d3da", shot === "after" ? 0.0012 : 0.0006);
   scene.background = new THREE.Color("#c9d3da");
@@ -238,7 +238,7 @@ const Inner: React.FC<{ shot: VShot; t: number; d: number; cue?: number }> = ({ 
         look(wp.clone().addScaledVector(lft, lerp(1.7, 2.5, ease(k))).addScaledVector(fwd, 0.9).add(new THREE.Vector3(0, 0.22, 0)), wp.clone().addScaledVector(fwd, -0.35).add(new THREE.Vector3(0, 0.02, 0)), 52, a > 0 ? 0.07 * Math.max(0.35, 1 - a * 0.8) : 0.015); }
       break;
     }
-    case "floor": case "witness": case "report": case "handle": {
+    case "floor": case "witness": case "cover": case "report": case "handle": {
       const R = W.sal.group.position, z = R.z + W.zs, P = (x: number, y: number, dz: number) => new THREE.Vector3(R.x + x, R.y + y, z + dz);
       W.sal.scroll(gt);
       const up = shot === "floor" ? ease((t - cue) / 0.09) : 1, a = shot === "floor" ? Math.max(0, t - cue) : 9;
@@ -249,13 +249,18 @@ const Inner: React.FC<{ shot: VShot; t: number; d: number; cue?: number }> = ({ 
       (W.sal.spike.material as THREE.MeshStandardMaterial).color.set("#8d9298"); (W.sal.spike.material as THREE.MeshStandardMaterial).metalness = 0.55; W.sal.spike.position.x = 0.25; W.sal.spike.position.z = W.zs - 0.02;
       W.sal.group.children.filter((c) => c instanceof THREE.Mesh && c.geometry.type === "CircleGeometry").forEach((c) => c.position.set(0.27, 0.012, W.zs));
       W.chips.forEach((c) => (c.position.x -= 0.38));
-      const rep = shot === "report"; W.pas.g.visible = shot === "witness" || rep; W.con.g.visible = rep;
+      const rep = shot === "report"; W.pas.g.visible = shot === "witness" || shot === "cover" || rep; W.con.g.visible = rep;
       W.sit[2].g.visible = !rep; W.sit.forEach((p, i) => { p.head.rotation.y = i % 2 ? -0.35 : 0.35; p.head.rotation.x = 0.1; });
       if (shot === "floor") look(P(lerp(-0.02, -0.06, k), lerp(1.3, 0.92, ease(k)), lerp(-2.1, -1.55, ease(k))), P(lerp(0.2, 0.2, ease(k)), lerp(0.85, 0.5, ease(k)), 0), 56, a > 0 ? 0.1 * Math.exp(-a * 3) + 0.006 : 0.006);
-      else if (shot === "witness") { // he looks at the metal, recoils
+      else if (shot === "witness" || shot === "cover") { // he looks at the metal, recoils
         const re = ease(t / 0.25); W.pas.g.position.set(-0.02, Math.sin(Math.min(1, t / 0.3) * Math.PI) * 0.04, W.zs + 0.72 + re * 0.12); W.pas.g.rotation.set(-0.06 * re, Math.PI - 0.15, 0);
         W.pas.armL.rotation.set(-1.1 * re, 0, -0.35); W.pas.armR.rotation.set(-0.95 * re, 0, 0.35); W.pas.head.rotation.set(0.38 - 0.1 * k, 0.0, 0.05);
         look(P(lerp(-0.1, -0.04, k), lerp(0.95, 1.05, k), lerp(-1.35, -1.1, k)), P(0.1, lerp(1.0, 1.12, k), 0.6), 58, 0.006);
+        if (shot === "cover") { // still for the thumbnails: room for the title above (9:16) or on the left (16:9)
+          const st = W.sal.spike.material as THREE.MeshStandardMaterial; st.color.set("#a9b1b9"); st.emissive.set("#22262b"); W.pas.armL.rotation.set(0.12, 0, -0.16); W.pas.armR.rotation.set(0.12, 0, 0.16); W.sal.spike.scale.set(1.7, 1.45, 1.6); W.sal.spike.position.y = 0.5; W.sal.spike.updateMatrixWorld();
+          W.pas.head.rotation.set(0.3, 0.12, 0.06); W.pas.g.position.z = W.zs + 0.62; W.con.g.visible = false; W.sit.forEach((p) => (p.g.visible = false));
+          if (cam.aspect < 1) look(P(-0.1, 1.28, -1.95), P(0.03, 1.24, 0.3), 70); else look(P(-0.08, 1.2, -1.6), P(1.0, 0.95, 0.6), 58);
+        }
       } else if (rep) { // passenger and train attendant, seen from the side bay
         W.pas.g.position.set(-0.05, 0, W.zs + 3.1); W.pas.g.rotation.set(0.05, 0.18, 0); W.pas.armR.rotation.set(-0.7 + Math.sin(gt * 9) * 0.08, 0, 0.3); W.pas.armL.rotation.set(0.95, 0, -0.35); W.pas.head.rotation.set(-0.02 + Math.sin(gt * 11) * 0.03, 0.12, 0);
         W.con.g.position.set(-0.05, 0, W.zs + 3.84); W.con.g.rotation.set(0, Math.PI - 0.18, 0); W.con.armR.rotation.set(-0.3, 0, 0.12); W.con.armL.rotation.set(-0.5, 0, -0.1); W.con.head.rotation.set(0.05, -0.1, 0.06);

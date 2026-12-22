@@ -258,6 +258,7 @@ Ein Riss, kleiner als ein Fingernagel – an welcher Stelle der Kette hätte man
 ### Shorts: Eschede (36 s, 9:16)
 
 **Video:** `football-short/out/eschede/Eschede_Short_DE.mp4` · Kompozitsiya `EschedeShort`
+**Thumbnail:** `football-short/out/channel/Eschede_Short_Thumbnail_1080x1920.jpg` va `..._1280x720.jpg` · Kompozitsiya `EschedeShortThumb`, `EschedeShortThumbWide`
 
 **Sarlavha:** `Warum hielt dieser Zug nicht an? 🚆 #shorts`
 Zaxira: `Ein Riss, kleiner als ein Fingernagel #shorts` · `Niemand zog die Notbremse – Eschede 1998 #shorts`

@@ -9,6 +9,7 @@ import { ShotTest as LathenShotTest } from "./videos/lathen/ShotTest";
 import { Lathen, LATHEN_FRAMES } from "./videos/lathen/Lathen";
 import { EschedeThumb } from "./videos/eschede/Thumb";
 import { EschedeShort, SHORT_FRAMES } from "./videos/eschede/Short";
+import { EschedeShortThumb } from "./videos/eschede/ShortThumb";
 import { VShotTest } from "./videos/eschede/Short3D";
 import { EsShotTest } from "./videos/eschede/ShotTest";
 import { Eschede, ESCHEDE_FRAMES } from "./videos/eschede/Eschede";
@@ -32,6 +33,8 @@ export const Root: React.FC = () => (
     <Composition id="Eschede4K" component={Eschede} durationInFrames={ESCHEDE_FRAMES} fps={30} width={3840} height={2160} />
     <Composition id="Eschede1080" component={Eschede} durationInFrames={ESCHEDE_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="EschedeShort" component={EschedeShort} durationInFrames={SHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="EschedeShortThumb" component={EschedeShortThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="EschedeShortThumbWide" component={EschedeShortThumb} defaultProps={{ wide: true }} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="EsShortShots" component={VShotTest} durationInFrames={33} fps={30} width={1080} height={1920} />
     <Composition id="EsShots" component={EsShotTest} durationInFrames={15} fps={30} width={1920} height={1080} />
     <Composition id="LathenThumb" component={LathenThumb} durationInFrames={1} fps={30} width={1280} height={720} />
