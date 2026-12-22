@@ -255,6 +255,32 @@ Ein Riss, kleiner als ein Fingernagel – an welcher Stelle der Kette hätte man
 
 ---
 
+### Shorts: Eschede (36 s, 9:16)
+
+**Video:** `football-short/out/eschede/Eschede_Short_DE.mp4` · Kompozitsiya `EschedeShort`
+
+**Sarlavha:** `Warum hielt dieser Zug nicht an? 🚆 #shorts`
+Zaxira: `Ein Riss, kleiner als ein Fingernagel #shorts` · `Niemand zog die Notbremse – Eschede 1998 #shorts`
+
+**Tavsif:**
+```
+3. Juni 1998: Ein ICE rast mit 200 km/h durch Niedersachsen. An einem einzigen Rad: ein Riss. Warum hielt der Zug nicht an?
+
+Die ganze Geschichte im langen Video auf unserem Kanal: @DieSekundeDavor3D
+
+Vereinfachte 3D-Rekonstruktion. In Erinnerung an die 101 Opfer.
+
+#Eschede #ICE #3DRekonstruktion
+```
+**Teglar:**
+```
+Eschede, Eschede 1998, ICE Unglück, ICE 884, Zugunglück, Notbremse, Radreifen, Deutsche Bahn, 3D Rekonstruktion, Doku Shorts, Die Sekunde Davor
+```
+**Pinned comment:** `Die ganze Rekonstruktion (5:36): 👉 [LINK] · Warum hielt der Zug nicht an? Was meint ihr? 👇`
+**"Связанное видео":** uzun Eschede videosi.
+
+---
+
 ## 10. Keyingi videolar uchun g'oyalar (butun dunyo)
 
 1. ~~**Eschede 1998**~~ – tayyorlandi (9-bo'lim)

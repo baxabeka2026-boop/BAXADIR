@@ -8,6 +8,8 @@ import { Thumbnail as UeberlingenThumb } from "./videos/ueberlingen/Thumbnail";
 import { ShotTest as LathenShotTest } from "./videos/lathen/ShotTest";
 import { Lathen, LATHEN_FRAMES } from "./videos/lathen/Lathen";
 import { EschedeThumb } from "./videos/eschede/Thumb";
+import { EschedeShort, SHORT_FRAMES } from "./videos/eschede/Short";
+import { VShotTest } from "./videos/eschede/Short3D";
 import { EsShotTest } from "./videos/eschede/ShotTest";
 import { Eschede, ESCHEDE_FRAMES } from "./videos/eschede/Eschede";
 import { Avatar as BrandAvatar, Banner as BrandBanner, Watermark as BrandWatermark, LathenThumb, BadAiblingThumb, UeberlingenThumb2 } from "./videos/lathen/Brand";
@@ -29,6 +31,8 @@ export const Root: React.FC = () => (
       <Composition id="EschedeThumbBare" component={EschedeThumb} defaultProps={{ bare: true }} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Eschede4K" component={Eschede} durationInFrames={ESCHEDE_FRAMES} fps={30} width={3840} height={2160} />
     <Composition id="Eschede1080" component={Eschede} durationInFrames={ESCHEDE_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="EschedeShort" component={EschedeShort} durationInFrames={SHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="EsShortShots" component={VShotTest} durationInFrames={33} fps={30} width={1080} height={1920} />
     <Composition id="EsShots" component={EsShotTest} durationInFrames={15} fps={30} width={1920} height={1080} />
     <Composition id="LathenThumb" component={LathenThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="BrandAvatar" component={BrandAvatar} durationInFrames={1} fps={30} width={800} height={800} />
