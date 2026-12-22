@@ -58,7 +58,7 @@ export const EschedeShort: React.FC = () => {
         {id === "after" && <Tag k="2 MINUTEN ZEIT" s="Warum?" o={o} c="#ff6a5a" />}
         {flash > 0 && <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: Math.min(1, flash) }} />}
       </AbsoluteFill>
-      <WordCaptions words={WORDS} size={80} font={FONT} hide={[[CUT.toll, CUT.after]]} />
+      {id !== "toll" && <WordCaptions words={WORDS} size={80} font={FONT} />}
     </AbsoluteFill>
   );
 };
