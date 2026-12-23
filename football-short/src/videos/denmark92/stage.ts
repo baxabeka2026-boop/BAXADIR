@@ -10,6 +10,12 @@ const pow = (p: Pen, k: number) => {
   const g = p.g; p.poly(pts(r), "#ffd23a", 9); p.poly(pts(r * 0.62), "#fff6d6", 0);
   if (h > 0) { g.save(); g.globalCompositeOperation = "destination-out"; g.beginPath(); pts(r * 1.08 * h).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.fill(); g.restore(); }
 };
+/** soft cartoon dust puff (k 0..1): a cluster of cream balls that swells and shrinks away */
+const dust = (p: Pen, k: number) => {
+  const g = p.g, r = 1 - k * k, B = [[170, 300, 78], [250, 255, 100], [335, 300, 82], [215, 335, 70], [300, 335, 70]];
+  const all = (e: number, c: string) => { g.fillStyle = c; for (const [x, y, R] of B) { g.beginPath(); g.arc(250 + (x - 250) * (0.7 + 0.8 * k), y - 60 * k, Math.max(0, R * r + (r > 0.05 ? e : 0)), 0, Math.PI * 2); g.fill(); } };
+  all(9, "#3a2a34"); all(0, "#e9dcc0"); g.save(); g.translate(-14 * r, -18 * r); all(-22, "#fff6df"); g.restore();
+};
 const FRONT = { side: false, mirror: false };
 type Extra = { kitchen?: { roller: V3 | null; ear: V3 | null }; cup?: { p: V3; s: number; rot?: number } | null };
 export const stage = (id: number, t: number, cam: CamInfo): Stage & Extra => {
@@ -36,6 +42,10 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage & Extra => {
   const burst = (p: V3, t0: number, w = 1.4, d = 0.4) => {
     const k = (lt - t0) / d; if (k < 0 || k >= 1) return; const u = q(k, 12);
     out.fx.push({ key: `pow${u}`, cw: 500, ch: 500, draw: (g) => pow(g, u), x: p[0], y: p[1], z: p[2], w, h: w });
+  };
+  const puff = (p: V3, t0: number, w: number, d = 0.55) => {
+    const k = (lt - t0) / d; if (k < 0 || k >= 1) return; const u = q(k, 14);
+    out.fx.push({ key: `dust${u}`, cw: 500, ch: 500, draw: (g) => dust(g, u), x: p[0], y: p[1] + 0.1 * u, z: p[2], w, h: w });
   };
   const stars = (p: V3) => { const v = q((t * 0.9) % 1, 20); out.fx.push({ key: `stars${v}`, cw: 420, ch: 210, draw: (g) => fxStars(g, v), x: p[0], y: p[1], z: p[2], w: 0.7, h: 0.35 }); };
   const speed = (p: V3, sgn: number) => { const u = q((t * 1.7) % 1, 12); out.fx.push({ key: `speed${u}`, cw: 600, ch: 300, draw: (g) => fxSpeed(g, u), x: p[0] - cam.right.x * 0.9 * sgn, y: 1, z: p[2] - cam.right.z * 0.9 * sgn, w: 1.3, h: 0.65, soft: true }); };
@@ -70,8 +80,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage & Extra => {
     case "holo": put("dk7", [-0.75, 0, -1.1], lt < 1.2 ? "smile" : "nervous", { look: 1 }, {});
       put("gk", [0.75, 0, -1.1], "stern", {}); break;
     case "flags": case "gate": break;
-    case "fall": { for (let i = 0; i < 6; i++) burst([(i - 2.5) * 0.5, 0.2, -11.7], FALL_T + i * 0.015, 0.9, 0.45); break; }
-    case "drop": for (const x of [-1.2, 0, 1.2]) burst([x, 0.2, -10.1], 0.42, 1.1, 0.4); break;
+    case "fall": { for (const [x, w, d] of [[-1.35, 0.9, 0], [-0.75, 0.6, 0.05], [0.8, 0.65, 0.04], [1.4, 0.95, 0.01]]) puff([x, 0.26, -11.75], FALL_T + d, w); break; }
+    case "drop": for (const [x, w] of [[-1.25, 0.95], [-0.6, 0.55], [0.65, 0.6], [1.25, 0.95]]) puff([x, 0.24, -10.15], 0.42, w); break;
     case "speech": case "speech2": {
       const say = sc === "speech2";
       if (!say) put("coach", [0, 0, -10.2], "stern", { wave: q(0.5 + 0.5 * Math.sin(t * 7), 12) });
