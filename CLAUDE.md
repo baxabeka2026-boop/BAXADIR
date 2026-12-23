@@ -37,3 +37,10 @@ Foydalanuvchi (2026-12-19): har bir thumbnail kanal uslubida (namuna: `football-
 - 1280x720, 3D sahnadan kadr; chapda katta oq qalin sarlavha (2-3 so'z, nuqta bilan) + qizil plashka ("NN TOTE · ...");
 - **asosiy obyekt qizil doira (ellips) bilan belgilanadi + qizil strelka** sarlavhadan unga qarab;
 - pastda logo (LogoMark) + "JOY YIL" mono shriftda. Kod: `football-short/src/videos/lathen/Brand.tsx`, render: `node scripts/thumb_still.mjs <CompId> <out.jpg>`.
+
+## Video oxirida thumbnail - HAR DOIM
+
+Foydalanuvchi (2026-12-23): thumbnail rasmni o'zi yuboradi; **har bir video oxiriga o'sha rasm 2 soniyaga qo'yiladi**:
+- `football-short/scripts/add_thumb_end.sh video.mp4 thumb.png out.mp4` (oxiriga 2 s kadr + yumshoq past zarb).
+- Video topshirilganda thumbnail prompti ham birga yoziladi (9:16 va 16:9), foydalanuvchi rasmni yaratib yuboradi.
+- Rasm hali kelmagan bo'lsa, videoni rasmsiz bering va rasmni so'rang; kelgach qo'shib qayta yuboring.
