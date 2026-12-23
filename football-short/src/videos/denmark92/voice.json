@@ -1,0 +1,760 @@
+{
+"words": [
+{
+"text": "This",
+"start": 0.12,
+"end": 0.341
+},
+{
+"text": "coach",
+"start": 0.341,
+"end": 0.598
+},
+{
+"text": "is",
+"start": 0.598,
+"end": 0.741
+},
+{
+"text": "about",
+"start": 0.741,
+"end": 1.058
+},
+{
+"text": "to",
+"start": 1.058,
+"end": 1.201
+},
+{
+"text": "redecorate",
+"start": 1.201,
+"end": 1.936
+},
+{
+"text": "his",
+"start": 1.936,
+"end": 2.139
+},
+{
+"text": "kitchen.",
+"start": 2.139,
+"end": 2.479
+},
+{
+"text": "Then",
+"start": 2.665,
+"end": 2.999
+},
+{
+"text": "the",
+"start": 2.999,
+"end": 3.215
+},
+{
+"text": "phone",
+"start": 3.215,
+"end": 3.604
+},
+{
+"text": "rings.",
+"start": 3.604,
+"end": 4.028
+},
+{
+"text": "His",
+"start": 4.51,
+"end": 4.741
+},
+{
+"text": "team",
+"start": 4.741,
+"end": 5.089
+},
+{
+"text": "is",
+"start": 5.089,
+"end": 5.252
+},
+{
+"text": "going",
+"start": 5.252,
+"end": 5.613
+},
+{
+"text": "to",
+"start": 5.613,
+"end": 5.777
+},
+{
+"text": "the",
+"start": 5.777,
+"end": 5.981
+},
+{
+"text": "Euros.",
+"start": 5.981,
+"end": 6.479
+},
+{
+"text": "A",
+"start": 6.64,
+"end": 6.729
+},
+{
+"text": "tournament",
+"start": 6.729,
+"end": 7.34
+},
+{
+"text": "they",
+"start": 7.34,
+"end": 7.528
+},
+{
+"text": "didn't",
+"start": 7.528,
+"end": 7.887
+},
+{
+"text": "qualify",
+"start": 7.887,
+"end": 8.429
+},
+{
+"text": "for.",
+"start": 8.429,
+"end": 8.668
+},
+{
+"text": "It's",
+"start": 9.07,
+"end": 9.306
+},
+{
+"text": "1992.",
+"start": 9.306,
+"end": 10.619
+},
+{
+"text": "The",
+"start": 10.83,
+"end": 11.024
+},
+{
+"text": "team",
+"start": 11.024,
+"end": 11.434
+},
+{
+"text": "is",
+"start": 11.434,
+"end": 11.628
+},
+{
+"text": "Denmark.",
+"start": 11.628,
+"end": 12.28
+},
+{
+"text": "You",
+"start": 12.642,
+"end": 12.84
+},
+{
+"text": "see,",
+"start": 12.84,
+"end": 13.17
+},
+{
+"text": "Denmark",
+"start": 13.17,
+"end": 13.594
+},
+{
+"text": "finished",
+"start": 13.594,
+"end": 13.945
+},
+{
+"text": "second",
+"start": 13.945,
+"end": 14.296
+},
+{
+"text": "in",
+"start": 14.296,
+"end": 14.422
+},
+{
+"text": "their",
+"start": 14.422,
+"end": 14.589
+},
+{
+"text": "group.",
+"start": 14.589,
+"end": 14.909
+},
+{
+"text": "One",
+"start": 15.094,
+"end": 15.345
+},
+{
+"text": "point",
+"start": 15.345,
+"end": 15.703
+},
+{
+"text": "behind",
+"start": 15.703,
+"end": 16.198
+},
+{
+"text": "Yugoslavia.",
+"start": 16.198,
+"end": 17.213
+},
+{
+"text": "And",
+"start": 17.399,
+"end": 17.633
+},
+{
+"text": "only",
+"start": 17.633,
+"end": 18.04
+},
+{
+"text": "the",
+"start": 18.04,
+"end": 18.206
+},
+{
+"text": "winner",
+"start": 18.206,
+"end": 18.53
+},
+{
+"text": "goes.",
+"start": 18.53,
+"end": 18.827
+},
+{
+"text": "But",
+"start": 19.228,
+"end": 19.459
+},
+{
+"text": "war",
+"start": 19.459,
+"end": 19.714
+},
+{
+"text": "breaks",
+"start": 19.714,
+"end": 20.107
+},
+{
+"text": "Yugoslavia",
+"start": 20.107,
+"end": 21.042
+},
+{
+"text": "apart.",
+"start": 21.042,
+"end": 21.422
+},
+{
+"text": "The",
+"start": 21.584,
+"end": 21.771
+},
+{
+"text": "UN",
+"start": 21.771,
+"end": 22.272
+},
+{
+"text": "brings",
+"start": 22.272,
+"end": 22.717
+},
+{
+"text": "in",
+"start": 22.717,
+"end": 22.905
+},
+{
+"text": "sanctions.",
+"start": 22.905,
+"end": 23.585
+},
+{
+"text": "And",
+"start": 23.746,
+"end": 23.976
+},
+{
+"text": "ten",
+"start": 23.976,
+"end": 24.226
+},
+{
+"text": "days",
+"start": 24.226,
+"end": 24.516
+},
+{
+"text": "before",
+"start": 24.516,
+"end": 24.929
+},
+{
+"text": "kick-off,",
+"start": 24.929,
+"end": 25.483
+},
+{
+"text": "the",
+"start": 25.483,
+"end": 25.645
+},
+{
+"text": "team",
+"start": 25.645,
+"end": 25.989
+},
+{
+"text": "is",
+"start": 25.989,
+"end": 26.151
+},
+{
+"text": "out.",
+"start": 26.151,
+"end": 26.374
+},
+{
+"text": "Second",
+"start": 26.656,
+"end": 27.213
+},
+{
+"text": "place",
+"start": 27.213,
+"end": 27.654
+},
+{
+"text": "is",
+"start": 27.654,
+"end": 27.853
+},
+{
+"text": "in.",
+"start": 27.853,
+"end": 28.078
+},
+{
+"text": "The",
+"start": 28.479,
+"end": 28.695
+},
+{
+"text": "coach's",
+"start": 28.695,
+"end": 29.263
+},
+{
+"text": "message?",
+"start": 29.263,
+"end": 29.777
+},
+{
+"text": "Don't",
+"start": 30.018,
+"end": 30.398
+},
+{
+"text": "embarrass",
+"start": 30.398,
+"end": 30.95
+},
+{
+"text": "yourselves.",
+"start": 30.95,
+"end": 31.603
+},
+{
+"text": "They",
+"start": 32.084,
+"end": 32.28
+},
+{
+"text": "draw",
+"start": 32.28,
+"end": 32.612
+},
+{
+"text": "with",
+"start": 32.612,
+"end": 32.833
+},
+{
+"text": "England.",
+"start": 32.833,
+"end": 33.334
+},
+{
+"text": "They",
+"start": 33.536,
+"end": 33.747
+},
+{
+"text": "lose",
+"start": 33.747,
+"end": 34.107
+},
+{
+"text": "to",
+"start": 34.107,
+"end": 34.276
+},
+{
+"text": "Sweden.",
+"start": 34.276,
+"end": 34.847
+},
+{
+"text": "Then,",
+"start": 35.049,
+"end": 35.43
+},
+{
+"text": "somehow,",
+"start": 35.43,
+"end": 35.978
+},
+{
+"text": "they",
+"start": 35.978,
+"end": 36.172
+},
+{
+"text": "beat",
+"start": 36.172,
+"end": 36.501
+},
+{
+"text": "France.",
+"start": 36.501,
+"end": 36.869
+},
+{
+"text": "Semi-final.",
+"start": 37.231,
+"end": 38.126
+},
+{
+"text": "The",
+"start": 38.338,
+"end": 38.49
+},
+{
+"text": "Netherlands,",
+"start": 38.49,
+"end": 39.334
+},
+{
+"text": "the",
+"start": 39.334,
+"end": 39.486
+},
+{
+"text": "defending",
+"start": 39.486,
+"end": 40.038
+},
+{
+"text": "champions.",
+"start": 40.038,
+"end": 40.59
+},
+{
+"text": "Two-two.",
+"start": 40.791,
+"end": 41.461
+},
+{
+"text": "Penalties.",
+"start": 41.673,
+"end": 42.37
+},
+{
+"text": "Van",
+"start": 42.692,
+"end": 42.95
+},
+{
+"text": "Basten",
+"start": 42.95,
+"end": 43.513
+},
+{
+"text": "shoots.",
+"start": 43.513,
+"end": 43.938
+},
+{
+"text": "Schmeichel",
+"start": 44.339,
+"end": 44.856
+},
+{
+"text": "saves!",
+"start": 44.856,
+"end": 45.231
+},
+{
+"text": "Now",
+"start": 45.873,
+"end": 46.128
+},
+{
+"text": "the",
+"start": 46.128,
+"end": 46.314
+},
+{
+"text": "final.",
+"start": 46.314,
+"end": 46.801
+},
+{
+"text": "Germany,",
+"start": 47.012,
+"end": 47.661
+},
+{
+"text": "champions",
+"start": 47.661,
+"end": 48.178
+},
+{
+"text": "of",
+"start": 48.178,
+"end": 48.321
+},
+{
+"text": "the",
+"start": 48.321,
+"end": 48.464
+},
+{
+"text": "world.",
+"start": 48.464,
+"end": 48.827
+},
+{
+"text": "Jensen",
+"start": 49.149,
+"end": 49.624
+},
+{
+"text": "hits",
+"start": 49.624,
+"end": 49.957
+},
+{
+"text": "it.",
+"start": 49.957,
+"end": 50.128
+},
+{
+"text": "Goal!",
+"start": 50.489,
+"end": 51.015
+},
+{
+"text": "Germany",
+"start": 51.696,
+"end": 52.329
+},
+{
+"text": "attack.",
+"start": 52.329,
+"end": 52.67
+},
+{
+"text": "And",
+"start": 52.808,
+"end": 53.143
+},
+{
+"text": "attack.",
+"start": 53.143,
+"end": 53.607
+},
+{
+"text": "And",
+"start": 53.728,
+"end": 54.063
+},
+{
+"text": "attack.",
+"start": 54.063,
+"end": 54.527
+},
+{
+"text": "Nothing",
+"start": 54.728,
+"end": 55.124
+},
+{
+"text": "gets",
+"start": 55.124,
+"end": 55.45
+},
+{
+"text": "past",
+"start": 55.45,
+"end": 55.777
+},
+{
+"text": "Schmeichel.",
+"start": 55.777,
+"end": 56.283
+},
+{
+"text": "Then,",
+"start": 56.645,
+"end": 57.078
+},
+{
+"text": "Vilfort.",
+"start": 57.078,
+"end": 57.673
+},
+{
+"text": "Two-nil!",
+"start": 58.155,
+"end": 58.814
+},
+{
+"text": "The",
+"start": 59.496,
+"end": 59.65
+},
+{
+"text": "team",
+"start": 59.65,
+"end": 59.978
+},
+{
+"text": "that",
+"start": 59.978,
+"end": 60.196
+},
+{
+"text": "didn't",
+"start": 60.196,
+"end": 60.563
+},
+{
+"text": "qualify",
+"start": 60.563,
+"end": 61.116
+},
+{
+"text": "wins",
+"start": 61.116,
+"end": 61.418
+},
+{
+"text": "the",
+"start": 61.418,
+"end": 61.572
+},
+{
+"text": "whole",
+"start": 61.572,
+"end": 61.849
+},
+{
+"text": "thing.",
+"start": 61.849,
+"end": 62.087
+},
+{
+"text": "And",
+"start": 62.849,
+"end": 63.102
+},
+{
+"text": "the",
+"start": 63.102,
+"end": 63.281
+},
+{
+"text": "kitchen?",
+"start": 63.281,
+"end": 63.706
+},
+{
+"text": "He",
+"start": 64.108,
+"end": 64.389
+},
+{
+"text": "hired",
+"start": 64.389,
+"end": 64.782
+},
+{
+"text": "a",
+"start": 64.782,
+"end": 64.885
+},
+{
+"text": "decorator.",
+"start": 64.885,
+"end": 65.699
+}
+],
+"lines": {
+"kitchen": 0.12,
+"phone": 2.665,
+"news": 4.51,
+"news2": 6.64,
+"year": 9.07,
+"see": 12.642,
+"see2": 15.094,
+"see3": 17.399,
+"war": 19.228,
+"un": 21.584,
+"out": 23.746,
+"in": 26.656,
+"speech": 28.479,
+"speech2": 30.018,
+"eng": 32.084,
+"swe": 33.536,
+"fra": 35.049,
+"semi": 37.231,
+"pens": 40.791,
+"vb": 42.692,
+"save": 44.339,
+"final": 45.873,
+"jensen": 49.149,
+"goal1": 50.489,
+"att1": 51.696,
+"att2": 52.808,
+"att3": 53.728,
+"wall": 54.728,
+"vil": 56.645,
+"goal2": 58.155,
+"win": 59.496,
+"end": 62.849,
+"end2": 64.108
+},
+"end": 66.221
+}
