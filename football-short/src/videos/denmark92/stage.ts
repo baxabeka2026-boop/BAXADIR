@@ -1,7 +1,7 @@
 // DENMARK 1992 staging: who stands where, doing what, in every scene. Pure function of (scene, time).
 import { CamInfo, Expr, FrontOpts, Stage, blob, fxBall, fxSpeed, fxStars, lidAt, person, q, setLight, viewOf, who } from "./cast";
 import { Pen } from "../penalty/toon";
-import { FALL_T, SAVE_T, SHOTS, V3, clamp01, easeOut, lerp, lerp3, sceneAt, smooth } from "./story";
+import { FALL_T, SAVE_T, SHOTS, VB_T, V3, clamp01, easeOut, lerp, lerp3, sceneAt, smooth } from "./story";
 
 /** cartoon impact star: cream core, yellow points, ink edge */
 const pow = (p: Pen, k: number) => {
@@ -93,8 +93,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage & Extra => {
     case "ned": ["ned1", "ned2", "ned3"].forEach((n, i) => put(n, [(1 - i) * 0.95, 0, -9 - (i === 1 ? 0.5 : 0)], i === 1 ? "smile" : "stern", {}, { scale: 1.12 })); break;
     case "spot": ball([0, 0.125, -11], 0.4); put("gk", [0, 0, -0.45], "stern", { spread: q(0.35 + 0.1 * Math.sin(t * 5), 20) }); break;
     case "vb": {
-      const u = clamp01(lt / 1.05), z = lerp(-14.6, -11.55, u), x = lerp(-1.3, -0.35, u);
-      runner("ned1", [x, 0, z], [0.3, 0, 1], t * 2.6, "stern"); ball([0, 0.125, -11], 0.4); put("gk", [0, 0, -0.45], "nervous", { spread: 0.4 }); break;
+      const u = clamp01(lt / VB_T), k = Math.max(0, lt - VB_T), hit = k > 0, z = lerp(-14.6, -11.5, u) + 0.5 * k, x = lerp(-1.3, -0.3, u);
+      runner("ned1", [x, 0, z], [0.3, 0, 1], hit ? 0.25 : t * 2.6, "stern", { roll: hit ? 0.16 : 0, stride: hit ? 1.7 : 1.35 }); ball([-0.5 * k, 0.125 + 1.6 * k, -11 + 16 * k], hit ? t * 16 : 0.4); burst([0, 0.3, -11.05], VB_T, 0.9, 0.25); put("gk", [0, 0, -0.45], "nervous", { spread: 0.4 }); break;
     }
     case "save": {
       const c: V3 = [-1.62, 1.18, -0.75], u = clamp01(lt / SAVE_T);
@@ -107,7 +107,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage & Extra => {
     case "ger": ["ger3", "ger1", "ger2"].forEach((n, i) => put(n, [(1 - i) * 1.12, 0, -9 - (i === 1 ? 0.6 : 0)], "stern", {}, { scale: 1.42 })); break;
     case "tiny": ["dk11", "dk7", "gk"].forEach((n, i) => put(n, [(1 - i) * 0.75, 0, -9.2], (["nervous", "shock", "nervous"] as Expr[])[i], {}, { scale: 0.8 })); break;
     case "shot": {
-      const T = 0.62, u = clamp01(lt / T), z = lerp(-16.6, -13.6, u), hit = lt >= T, B: V3 = [1.0, 0.125, -13.0];
+      const T = 0.62, u = clamp01(lt / T), z = lerp(-15.1, -13.55, u), hit = lt >= T, B: V3 = [1.0, 0.125, -13.0];
       const k = Math.max(0, lt - T);
       runner("dk7", [1.0, 0, z + 0.5 * Math.min(k, 0.6)], [0, 0, 1], hit ? 0.25 : t * 2.7, hit ? "grin" : "stern", { roll: hit ? 0.16 : 0, stride: hit ? 1.7 : 1.35 });
       if (!hit) speed([1.0, 0, z], 1);

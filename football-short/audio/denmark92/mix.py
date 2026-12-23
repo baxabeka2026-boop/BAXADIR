@@ -81,7 +81,7 @@ put(sfx, H["fall"][0], boom(), 1.0); put(sfx, H["drop"][0], boom(0.7), 1.1); put
 put(sfx, at["vb"] - 0.45, whistle(), 0.12); put(sfx, at["final"] if "final" in at else at["ger"], whistle(0.6), 0.07)
 for s, d in (("vb", 1.0), ("shot", 0.6), ("vil", H["vk"][0] - at["vil"])):
     for t in np.arange(0.05, d, 0.19): put(sfx, at[s] + t, flt(kick(70, 0.08, 40), hi=900), 0.25)
-put(sfx, at["save"] - 0.06, thump(), 0.9); put(sfx, H["shot"][0], thump(), 1.0); put(sfx, H["vk"][0], thump(), 1.0)
+put(sfx, H["vb"][0], thump(), 0.9); put(sfx, H["shot"][0], thump(), 1.0); put(sfx, H["vk"][0], thump(), 1.0)
 for s in ("save", "att1", "att2", "att3"): put(sfx, H[s][0], thump(), 0.95); put(sfx, H[s][0] - 0.25, whoosh(0.28), 0.3)
 put(sfx, H["goal2"][0], tone(620, 0.7, 0.2, (1, .5, .7, .3)), 0.28)
 for t in (H["goal1"][0], H["goal2"][1]): x = flt(noise(0.35), lo=2500); put(sfx, t, x * np.exp(-np.arange(len(x)) / SR / 0.09), 0.28); put(sfx, t, boom(0.6), 0.6)

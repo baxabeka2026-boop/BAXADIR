@@ -54,7 +54,7 @@ const RAW: Cut[] = [
   { at: L.save, scene: "save", ...S, m: { a: [[-0.1, 0.8, -8.0], [-0.7, 0.95, -0.4]], b: [[-0.9, 0.85, -7.2], [-0.9, 0.95, -0.4]], fov: 40, roll: [0.02, -0.04] }, cInf: 5, focus: [-1.0, 1.1, -0.5] },
   { at: L.final, scene: "ger", ...S, m: { a: [[0.8, 0.3, -16.4], [0, 1.55, -9]], b: [[0.2, 0.3, -15.0], [0, 1.7, -9]], fov: 46 }, cInf: 5, focus: [0, 1.6, -9], whip: 1 },
   { at: word("final", 6), scene: "tiny", ...S, m: { a: [[0.5, 3.4, -15.0], [0, 0.6, -9.2]], b: [[0.2, 3.1, -14.2], [0, 0.65, -9.2]], fov: 38, roll: [0.03, 0.03] }, cInf: 6, focus: [0, 1.2, -9.2] },
-  { at: L.jensen, scene: "shot", ...S, m: { a: [[-3.4, 0.55, -15.6], [1.2, 1.05, -15.7]], b: [[-3.0, 0.5, -13.4], [1.2, 1.0, -13.2]], fov: 40 }, cInf: 9, focus: [1.0, 1, -13.5], whip: -1 },
+  { at: L.jensen, scene: "shot", ...S, m: { a: [[-4.2, 0.55, -14.7], [1.0, 0.95, -14.9]], b: [[-3.9, 0.5, -12.6], [1.0, 0.9, -12.4]], fov: 44 }, cInf: 9, focus: [1.0, 1, -13.5], whip: -1 },
   { at: L.goal1, scene: "goal1", ...S, m: { a: [[0.4, 0.9, -8.8], [1.5, 1.0, 0.5]], b: [[1.0, 1.0, -7.8], [1.75, 1.05, 0.8]], fov: 42 }, cInf: 3, focus: [0.8, 1, 0] },
   { at: L.att1, scene: "att1", ...S, m: { a: [[1.0, 0.8, -7.9], [0.95, 0.95, -0.4]], b: [[1.0, 0.8, -7.1], [1.05, 0.95, -0.4]], fov: 40, roll: [0.03, 0.03] }, cInf: 4, focus: [0.9, 1, -0.5], whip: 1 },
   { at: L.att2, scene: "att2", ...S, m: { a: [[-1.0, 0.7, -7.9], [-0.95, 1.0, -0.4]], b: [[-1.0, 0.7, -7.1], [-1.05, 1.0, -0.4]], fov: 40, roll: [-0.04, -0.04] }, cInf: 4, focus: [-0.9, 1, -0.5], whip: -1 },
@@ -78,6 +78,8 @@ export const layersAt = (f: number) => [{ id: shotAt(f).id, alpha: 1 }];
 
 /** impact moments tied to a spoken word: the slab lands on "out", the hand meets the ball on "saves" */
 export const FALL_T = word("out", 8) + 0.06 - sceneAt("fall"), SAVE_T = word("save", 1) + 0.03 - sceneAt("save");
+/** Van Basten strikes the ball this long after his cut starts; the ball is in flight at the cut to the save */
+export const VB_T = sceneAt("save") - sceneAt("vb") - 0.4;
 /** impacts (s after the start of a scene, strength): camera shake + white flash where flash = true */
 export const HITS: [string, number, number][] = [["gate", 0.42, 1], ["fall", FALL_T, 1.6], ["drop", 0.42, 1.8], ["save", SAVE_T, 1.5], ["shot", 0.62, 0.9],
   ["goal1", 0.34, 1.6], ["att1", 0.36, 1], ["att2", 0.36, 1], ["att3", 0.36, 1.2], ["goal2", 0.24, 0.8], ["goal2", 0.46, 1.5], ["phone", 0.1, 0.4]];
