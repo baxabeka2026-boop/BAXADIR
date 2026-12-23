@@ -10,6 +10,9 @@ import { Lathen, LATHEN_FRAMES } from "./videos/lathen/Lathen";
 import { EschedeThumb } from "./videos/eschede/Thumb";
 import { EschedeShort, SHORT_FRAMES } from "./videos/eschede/Short";
 import { EschedeShortThumb } from "./videos/eschede/ShortThumb";
+import { UShotTest } from "./videos/ueberlingen/ShortSky3D";
+import { UeberlingenShort, UE_SHORT_FRAMES } from "./videos/ueberlingen/Short";
+import { UeberlingenShortThumb } from "./videos/ueberlingen/ShortThumb";
 import { VShotTest } from "./videos/eschede/Short3D";
 import { EsShotTest } from "./videos/eschede/ShotTest";
 import { Eschede, ESCHEDE_FRAMES } from "./videos/eschede/Eschede";
@@ -35,6 +38,10 @@ export const Root: React.FC = () => (
     <Composition id="EschedeShort" component={EschedeShort} durationInFrames={SHORT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="EschedeShortThumb" component={EschedeShortThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="EschedeShortThumbWide" component={EschedeShortThumb} defaultProps={{ wide: true }} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="UeberlingenShort" component={UeberlingenShort} durationInFrames={UE_SHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="UeberlingenShortThumb" component={UeberlingenShortThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="UeberlingenShortThumbWide" component={UeberlingenShortThumb} defaultProps={{ wide: true }} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="UeShortShots" component={UShotTest} durationInFrames={28} fps={30} width={1080} height={1920} />
     <Composition id="EsShortShots" component={VShotTest} durationInFrames={33} fps={30} width={1080} height={1920} />
     <Composition id="EsShots" component={EsShotTest} durationInFrames={15} fps={30} width={1920} height={1080} />
     <Composition id="LathenThumb" component={LathenThumb} durationInFrames={1} fps={30} width={1280} height={720} />

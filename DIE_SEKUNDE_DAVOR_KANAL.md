@@ -202,6 +202,27 @@ Ein einziger Lotse in Zürich, abgeschaltete Systeme und zwei widersprüchliche 
 Wem hättet ihr in dieser Sekunde geglaubt – der Maschine oder dem Menschen am Boden? Welches Unglück sollen wir als Nächstes rekonstruieren? 👇
 ```
 
+### Shorts: Überlingen (34,5 s)
+
+**Fayl:** `football-short/out/ueberlingen/Ueberlingen_Short_DE.mp4` · Kompozitsiya `UeberlingenShort`
+**Thumbnail:** `football-short/out/channel/Ueberlingen_Short_Thumbnail_1080x1920.jpg` va `..._1280x720.jpg`
+
+**Sarlavha:** `Mensch oder Maschine: Wem hättest du geglaubt? ✈️ #shorts`
+
+**Tavsif:**
+```
+1. Juli 2002: Zwei Flugzeuge auf Kollisionskurs über dem Bodensee. Der Lotse sagt „sinken", der Computer sagt „steigen". Wem hättest du geglaubt?
+
+Die ganze Geschichte im langen Video auf unserem Kanal: @DieSekundeDavor3D
+
+Vereinfachte 3D-Rekonstruktion. In Erinnerung an die 71 Opfer.
+
+#Überlingen #Flugzeugabsturz #3DRekonstruktion
+```
+**Teglar:** `Überlingen, Überlingen 2002, Flugzeugabsturz, Flugzeugkollision, Bodensee, TCAS, Fluglotse, Tupolew Tu-154, Boeing 757, Luftfahrt, 3D Rekonstruktion, Doku Shorts, Die Sekunde Davor`
+
+**Pinned comment:** `Die ganze Rekonstruktion (3:27): 👉 [LINK] · Mensch oder Maschine, wem hättest du geglaubt? 👇`
+
 ---
 
 ## 9. VIDEO: Eschede 1998

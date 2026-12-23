@@ -81,7 +81,7 @@ const heroWheel = (sx: number): HeroWheel => {
 
 // ---------------------------------------------------------------- people (stylised, no gore, no real person)
 type Fig = { g: THREE.Group; armR: THREE.Group; armL: THREE.Group; head: THREE.Group; legL: THREE.Mesh; legR: THREE.Mesh };
-const figure = (o: { coat: string; legs: string; hair: string; cap?: boolean }): Fig => {
+export const figure = (o: { coat: string; legs: string; hair: string; cap?: boolean }): Fig => {
   const g = new THREE.Group(), skin = M("#d9a98a", 0.75), coat = M(o.coat, 0.85), legs = M(o.legs, 0.9), hair = M(o.hair, 0.95);
   const leg = (x: number) => { const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.62, 6, 14).translate(0, -0.36, 0), legs); l.position.set(x, 0.86, 0); g.add(l);
     const s = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 10).scale(0.85, 0.6, 1.5), M("#1b1b1d", 0.6)); s.position.set(0, -0.79, 0.04); l.add(s); return l; };
