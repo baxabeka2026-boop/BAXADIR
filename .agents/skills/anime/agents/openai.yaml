@@ -1,0 +1,4 @@
+interface:
+  display_name: "@ANIME"
+  short_description: "Anime video, jonli rakurslar, avatar va lab sinxroni"
+  default_prompt: "$anime. Bekatda akasini kuzatayotgan singil haqida 5 soniyalik anime video yarat. Tabiiy dialog va aniq lab harakati bilan."

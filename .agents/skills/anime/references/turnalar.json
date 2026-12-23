@@ -1,0 +1,53 @@
+{
+  "schema": 2,
+  "topic": "Oy pati. Qaysi turna suvga tushayotgan oltin patni ilib ketadi?",
+  "mode": "fight",
+  "pace": "active",
+  "duration_ms": 3000,
+  "fps": "24",
+  "ratio": "9:16",
+  "audio": "sfx",
+  "world": {
+    "near":"Reed tips whip past low in frame.",
+    "far":"A pale moon hangs over a distant ridge.",
+    "light":"Cold rim light outlines COAL. Copper bounce edges ICE.",
+    "air":"Wind combs the lake leftward until the impact breaks its pattern."
+  },
+  "style": "Hand-inked sakuga. Two rival cranes race for one falling gold feather over a moonlit indigo lake. Tapered ink, two-tone cel shadows, bright rim light.",
+  "continuity": "Begin one wingspan apart. ICE left, COAL right, feather between them. Frame both long necks, pointed beaks and trailing legs. Stay close enough to read the wing tips.",
+  "actors": [
+    {"id":"ICE","look":"White crane, red crown, turquoise glass primaries.","identity":"Notch in the outer right primary.","motion":"Fans a wing into a curved shield.","acting":"Tilts her head toward the prize before turning.","limit":"The open fan slows her."},
+    {"id":"COAL","look":"Charcoal crane with glowing copper feather shafts.","identity":"Forked crest, amber eye.","motion":"Dives with swept wings.","acting":"Pins his crest back on losing the lead.","limit":"Turns wide at speed."}
+  ],
+  "shots": [
+    {
+      "camera":{"framing":"full two-shot","angle":"just above the surface","lens":"28 mm","move":"track beside the feather"},
+      "reason":"Show both beaks closing on one prize.","background":"Fast reeds separate the cranes from the still ridge.","mouths":[],
+      "beats":[
+        {"start_ms":0,"end_ms":375,"phase":"launch","moves":{"COAL":"dives past the lens at the feather","ICE":"kicks off the water underneath him"},"action":"Their beaks converge.","sound":"Wing rush."},
+        {"start_ms":375,"end_ms":792,"phase":"evade","moves":{"ICE":"banks under his sweeping wing","COAL":"overshoots and hooks left"},"action":"The slipstream flips the feather upward.","sound":"Water snaps."}
+      ]
+    },
+    {
+      "camera":{"framing":"medium profile two-shot","angle":"low against the moon","lens":"40 mm","move":"lock on the gap"},
+      "reason":"Expose the gap between the wings before they cross.","background":"Moon behind the wings, clear sky around both heads.","mouths":[],
+      "beats":[
+        {"start_ms":792,"end_ms":1125,"phase":"load","moves":{"ICE":"tucks her glass primaries inward","COAL":"rolls one shoulder down to cut her off"},"action":"A narrow lane opens above her."},
+        {"start_ms":1125,"end_ms":1375,"phase":"launch","moves":{"COAL":"slices down with his near wing","ICE":"snaps the fan upward"},"action":"The gap narrows to a thread of moonlight.","camera_cue":"Shift focus to the converging wing edges before contact.","sound":"Air goes quiet."},
+        {"start_ms":1375,"end_ms":1458,"phase":"contact","hit_id":"H1","moves":{"ICE":"catches the blow on the fan","COAL":"bends the glass tips inward"},"action":"The wing edges cross in a sharp X. Heads stay apart.","sound":"Bright metal crack."},
+        {"start_ms":1458,"end_ms":1875,"phase":"reaction","moves":{"ICE":"folds the fan and drops through the gap","COAL":"recoils into a steep upward bank"},"action":"The feather tumbles toward the lake.","fx":"A few copper sparks trail the recoil."}
+      ]
+    },
+    {
+      "camera":{"framing":"medium two-shot","angle":"three-quarter at beak height","lens":"35 mm","move":"follow the dive then tilt up"},
+      "reason":"Show how ICE cuts inside the wider turn.","background":"A narrow spray ring stays below their beaks.","mouths":[],
+      "beats":[
+        {"start_ms":1875,"end_ms":2250,"phase":"act","moves":{"COAL":"carves a wide descending arc","ICE":"dives straight down inside his turn"},"action":"She takes the shorter line.","sound":"Rushing wind."},
+        {"start_ms":2250,"end_ms":2667,"phase":"act","moves":{"ICE":"skims the lake and snatches the feather in her beak","COAL":"flares both wings to avoid her wake"},"action":"His beak misses by a feather tip.","sound":"Sharp splash."},
+        {"start_ms":2667,"end_ms":3000,"phase":"reveal","moves":{"ICE":"climbs left with gold streaming from her beak","COAL":"banks right and turns to follow"},"action":"End on two opposing arcs, prize clearly visible.","camera_cue":"Tilt up with ICE, keeping COAL on the far right.","sound":"Crystal ping."}
+      ]
+    }
+  ],
+  "voices": [],
+  "exclusions": "No opening tableau, static standoff, empty lake cutaway, extra birds, duplicate prize, merged wings, full-frame flashes, text, logos or gore."
+}

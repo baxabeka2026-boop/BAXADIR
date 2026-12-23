@@ -1,0 +1,77 @@
+{
+  "schema": 2,
+  "topic": "Mis qanot. Chopar darvozadan quyosh botguncha o‘tishi kerak.",
+  "mode": "fight",
+  "duration_ms": 8000,
+  "fps": "24",
+  "ratio": "9:16",
+  "audio": "sfx",
+  "style": "Hand-inked action on warm paper. Cut-black shadows, chalk salt, flashes of hammered copper. Draw weight shifts on twos, explosive arcs on ones.",
+  "continuity": "Sunset at a salt-flat toll gate. A blade of sunlight across the threshold is shrinking. Stay south of the path. Courier enters left, warden blocks right. Show them trading sides only as she passes him. Frame the gate arch above their feet in the wide shots.",
+  "actors": [
+    {
+      "id": "ZIRA",
+      "look": "Adult courier, low triangular stance, black crescent braid, white slash through her right brow, jade trousers. Three copper spring pleats on her RIGHT forearm end in a palm plate with a green catch.",
+      "motion": "Two skimming steps then a deep drop. The braid finishes each arc late.",
+      "limit": "Her plate can spring open once only after a blow flattens all three pleats."
+    },
+    {
+      "id": "TUZ",
+      "look": "Broad adult warden, square shaved crown, ochre beard, indigo slab shield strapped to his LEFT forearm. A red tassel hangs from its lower rim.",
+      "motion": "He drives the entire slab in one stamping stride.",
+      "limit": "The high slab hides his view beneath its rim."
+    }
+  ],
+  "shots": [
+    {
+      "camera": {"framing":"full two-shot", "angle":"high three-quarter from the south", "lens":"28 mm", "move":"short descending crane"},
+      "beats": [
+        {"start_ms":0,"end_ms":625,"phase":"setup","action":"ZIRA skips right. Three pleats flare like a copper wing across the last stripe of sun. TUZ squares his slab one stride away.","sound":"Dry salt under two light steps."},
+        {"start_ms":625,"end_ms":1167,"phase":"read","action":"Both pairs of feet stop in view. TUZ spots the glint and raises the slab to pin the wing. The tassel swings free.","fx":"Their shadows join before they do."}
+      ]
+    },
+    {
+      "camera": {"framing":"tight over TUZ's near shoulder", "angle":"chin height looking left", "lens":"75 mm", "move":"locked"},
+      "beats": [
+        {"start_ms":1167,"end_ms":1708,"phase":"read","action":"ZIRA looks down at the red tassel, turns the plate square to the oncoming slab and offers it.","camera_cue":"Rack from the tassel to her narrowed eye.","sound":"Leather draws taut."}
+      ]
+    },
+    {
+      "camera": {"framing":"full profile two-shot", "angle":"knee height, south side", "lens":"40 mm", "move":"locked through impact"},
+      "beats": [
+        {"start_ms":1708,"end_ms":2250,"phase":"load","action":"TUZ digs in his back heel, sinks, winds his hip then shoulder. ZIRA braces her right elbow at her ribs.","sound":"Heel grinding."},
+        {"start_ms":2250,"end_ms":2500,"phase":"launch","action":"TUZ stamps left and drives the slab horizontally. Show a finger of light between slab and plate on the last drawing.","fx":"One smear behind the slab. Resolve both edges.","sound":"Wind drops out."},
+        {"start_ms":2500,"end_ms":2542,"phase":"contact","hit_id":"H1","action":"The indigo slab hits ZIRA's copper palm plate dead centre. Both edges stay sharp.","sound":"Short hollow knock."},
+        {"start_ms":2542,"end_ms":2792,"phase":"reaction","action":"The three pleats collapse in sequence, the green catch locks. ZIRA's back heel cuts a white trench to the left.","sound_ms":2760,"sound":"Tiny latch click."},
+        {"start_ms":2792,"end_ms":3333,"phase":"recover","action":"TUZ draws the slab back for a higher sweep. Show daylight between them. Her pleats stay flat.","fx":"The salt fan overtakes her heel."}
+      ]
+    },
+    {
+      "camera": {"framing":"extreme insert", "angle":"down along the right wrist", "lens":"90 mm macro", "move":"locked"},
+      "beats": [
+        {"start_ms":3333,"end_ms":3875,"phase":"read","action":"The red tassel passes above the flat plate. ZIRA's left thumb finds the green catch but waits.","sound":"A single metallic creak."}
+      ]
+    },
+    {
+      "camera": {"framing":"low full two-shot", "angle":"salt level, looking slightly up from the south", "lens":"32 mm", "move":"track right then settle before the release"},
+      "beats": [
+        {"start_ms":3875,"end_ms":4583,"phase":"evade","action":"TUZ sweeps left at shoulder height. ZIRA folds her knees and slips below it to the right. His own slab masks her from him.","fx":"The braid bends under the passing rim.","sound":"Air shears overhead."},
+        {"start_ms":4583,"end_ms":5083,"phase":"load","action":"Under the shield, ZIRA plants her left foot, turns her hips and points the loaded right palm up. Keep the gap visible."},
+        {"start_ms":5083,"end_ms":5333,"phase":"hold","action":"Her ribs stop moving. Only the red tassel drops into the gap.","sound":"Hush."},
+        {"start_ms":5333,"end_ms":5500,"phase":"launch","action":"Left thumb trips the catch. Right shoulder drives up as the three pleats unfold in a steep accelerating arc.","sound":"Rising spring whine."},
+        {"start_ms":5500,"end_ms":5542,"phase":"contact","hit_id":"H2","action":"Copper palm plate strikes the underside of the indigo rim. Pin the silhouette against open sky.","fx":"One ink-heavy drawing, no flash.","sound":"Sharp bronze crack."},
+        {"start_ms":5542,"end_ms":5750,"phase":"reaction","action":"Rim jumps first, forearm follows, TUZ rocks onto his heels. Tassel trails straight down.","sound_ms":5608,"sound":"Low resonant boom."},
+        {"start_ms":5750,"end_ms":6167,"phase":"recover","action":"The lifted guard leaves a triangular opening. ZIRA drops the spent open wing level and pushes off her left foot."}
+      ]
+    },
+    {
+      "camera": {"framing":"wide two-shot with gate", "angle":"elevated south profile", "lens":"35 mm", "move":"short pan right then hold"},
+      "beats": [
+        {"start_ms":6167,"end_ms":7125,"phase":"act","action":"In one clear crossing ZIRA skims under the slab and through the gate. She ends right, TUZ left. His boots turn too late.","sound":"Two quick skids."},
+        {"start_ms":7125,"end_ms":8000,"phase":"reveal","action":"The stripe dies on the ground. Its last gleam lives on the three open pleats beyond the gate. TUZ lowers the shield and watches it fade.","fx":"Only the tassel keeps swinging.","sound":"Return of the salt wind."}
+      ]
+    }
+  ],
+  "voices": [],
+  "exclusions": "No other fighters, side swaps off camera, extra limbs, mirrored gear, reset spring, explosive light, text, logos, subtitles or gore."
+}

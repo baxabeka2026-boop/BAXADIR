@@ -1,0 +1,46 @@
+{
+  "schema":2, "topic":"So‘nggi poyezd. Singil akasini kuzatgani kelgan, ammo akasi ikkita chipta olibdi.",
+  "mode":"scene","pace":"natural","duration_ms":5000,"fps":"24","ratio":"16:9","audio":"dub",
+  "style":"Hand-drawn 2D railway drama, blue gouache washes and amber cel highlights. Delicate dry ink on faces.",
+  "continuity":"One platform before departure. Sister left, brother right. Keep looking across the same axis. Two unmarked tickets start stacked in his left hand.",
+  "world":{
+    "near":"Raindrops fall from a scalloped awning near camera.",
+    "far":"A round clock above the last carriage stays to the right.",
+    "light":"Warm train windows rim the siblings against cool fog.",
+    "air":"A draft from the train rolls steam to the left."
+  },
+  "actors":[
+    {"id":"LOLA","look":"Adult sister with a blunt black bob and a saffron coat.","identity":"A chipped green clip over her right ear and one white cuff.","motion":"Grips cloth before speaking.","acting":"She tries to smile and gives up halfway."},
+    {"id":"ALI","look":"Adult brother in a long ink-blue railway coat.","identity":"High widow's peak, bent left collar, brass ring on his left thumb.","motion":"Rolls the ring when unsure.","acting":"He reassures her with a tiny nod before he smiles."}
+  ],
+  "shots":[
+    {"camera":{"framing":"waist two-shot","angle":"chest high beside the steps","lens":"35 mm","move":"track right then brake"},
+     "reason":"Reveal what stops ALI climbing aboard.","background":"Door light slides across the bent collar.","mouths":[],
+     "beats":[{"start_ms":0,"end_ms":750,"phase":"act","action":"LOLA catches ALI's sleeve mid-step. His boot settles back onto the platform.","sound":"Boot scuff and a distant whistle."}]},
+    {"camera":{"framing":"close on LOLA","angle":"eye level past his shoulder","lens":"75 mm","move":"settle before the first lip closure"},
+     "reason":"See her smile collapse while her mouth stays in clear three-quarter view.","background":"The awning ends above her cheek. Keep rain behind the jaw.","mouths":["LOLA"],
+     "beats":[{"start_ms":750,"end_ms":1125,"phase":"read","action":"LOLA inhales through her nose and raises her eyes to him."},
+              {"start_ms":1125,"end_ms":1750,"phase":"act","action":"Her grip tightens as she finishes the plea. He stops tugging."}]},
+    {"camera":{"framing":"tight insert of hands","angle":"down from her eyeline","lens":"65 mm","move":"locked"},
+     "reason":"Let a sliver of the second ticket peek out.","background":"One carriage window paints a gold rectangle across his knuckles.","mouths":[],
+     "beats":[{"start_ms":1750,"end_ms":2500,"phase":"reveal","action":"His left thumb rolls the ring then separates two paper corners. Her fingers loosen.","sound":"Paper flick."}]},
+    {"camera":{"framing":"close on ALI","angle":"three-quarter from just below his eyes","lens":"65 mm","move":"slow lateral drift"},
+     "reason":"Follow his glance back up to his sister. Keep every syllable visible.","background":"The clock dissolves into an amber blur above his far shoulder.","mouths":["ALI"],
+     "beats":[{"start_ms":2500,"end_ms":3250,"phase":"act","action":"ALI nods and turns the tickets toward her. His voice stays soft."},
+              {"start_ms":3250,"end_ms":4000,"phase":"act","action":"ALI barely raises one eyebrow. The lower edge of his smile returns.","camera_cue":"Drift past the foreground shoulder to a clear frontal close-up, mouth still sharp."}]},
+    {"camera":{"framing":"medium two-shot","angle":"low along the carriage","lens":"32 mm","move":"rise with their step"},
+     "reason":"Show who leads the way now.","background":"Window light catches the two separate tickets against blue steam.","mouths":[],
+     "beats":[{"start_ms":4000,"end_ms":4500,"phase":"reaction","action":"LOLA takes one ticket. Her eyes crease before she laughs silently."},
+              {"start_ms":4500,"end_ms":5000,"phase":"reveal","action":"Still holding his sleeve, LOLA pulls ALI onto the first step.","sound":"Twin steps on hollow steel."}]}
+  ],
+  "voices":[
+    {"role":"LOLA","line":"Borma.","start_ms":875,"end_ms":1625,"mouth":[
+      {"at_ms":875,"shape":"closed"},{"at_ms":958,"shape":"round"},{"at_ms":1208,"shape":"closed"},
+      {"at_ms":1292,"shape":"open"},{"at_ms":1542,"shape":"rest"}]},
+    {"role":"ALI","line":"Birga boramiz.","start_ms":2667,"end_ms":3875,"mouth":[
+      {"at_ms":2667,"shape":"closed"},{"at_ms":2750,"shape":"wide"},{"at_ms":2917,"shape":"open"},
+      {"at_ms":3083,"shape":"closed"},{"at_ms":3167,"shape":"round"},{"at_ms":3333,"shape":"open"},
+      {"at_ms":3500,"shape":"closed"},{"at_ms":3583,"shape":"wide"},{"at_ms":3792,"shape":"rest"}]}
+  ],
+  "exclusions":"No audible dialogue, subtitles, lettering, extra tickets, faces speaking in unison or flipped screen positions."
+}
