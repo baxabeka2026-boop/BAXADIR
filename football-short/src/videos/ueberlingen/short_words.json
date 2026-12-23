@@ -1,14 +1,8 @@
 [
 {
 "seg": "date",
-"text": "1.",
+"text": "1. Juli",
 "start": 0,
-"end": 0.964
-},
-{
-"seg": "date",
-"text": "Juli",
-"start": 0.965,
 "end": 1.739
 },
 {

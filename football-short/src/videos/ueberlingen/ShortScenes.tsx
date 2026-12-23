@@ -94,7 +94,7 @@ export const LongScene: React.FC<{ t: number }> = ({ t }) => {
 
 export const SubScene: React.FC<{ t: number; click: number }> = ({ t, click }) => {
   const k = pop(t, 0, 0.35), b = pop(t, 0.25, 0.35), on = t > click, pr = Math.max(0, 1 - Math.abs(t - click) / 0.12);
-  const cur = interpolate(t, [click - 0.75, click - 0.08], [1, 0], { ...cl, easing: Easing.inOut(Easing.cubic) }), q = ramp(t, click + 0.45, click + 0.9);
+  const cur = interpolate(t, [click - 0.75, click - 0.08], [1, 0], { ...cl, easing: Easing.inOut(Easing.cubic) }), q = ramp(t, click + 1.33, click + 1.7);
   return (
     <div style={{ position: "absolute", inset: 0, background: BG, fontFamily: FONT, color: "#fff", textAlign: "center" }}>
       <svg viewBox="-170 -170 340 340" width={330} height={330} style={{ position: "absolute", left: 375, top: 300, transform: `scale(${k})` }}><LogoMark size={160} /></svg>
