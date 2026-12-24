@@ -1,6 +1,6 @@
 # Teneriffa 1977 – ovoz matni (ElevenLabs) · uzun video 16:9, detektiv versiya
 
-ElevenLabs'ga faqat kod bloki ichidagi matnni joylang (Helmut Stieglbauer, eleven v4). Bitta MP3, qisqa versiya (~3:20-3:30).
+ElevenLabs'ga faqat kod bloki ichidagi matnni joylang (Helmut Stieglbauer, eleven v4). Bitta MP3, qisqa versiya (~2:50-3:00).
 50 yilligi: 27.03.2027. Uzun versiya (5:40) git tarixida.
 
 ```
@@ -12,7 +12,7 @@ ElevenLabs'ga faqat kod bloki ichidagi matnni joylang (Helmut Stieglbauer, eleve
 
 [explaining] Los Rodeos hat nur eine Startbahn. Und kein Bodenradar. [pause] Bald ist der Rollweg voller Flugzeuge. Wer starten will, muss über die Startbahn rollen. [lower voice] Und jetzt zieht Nebel auf.
 
-[building tension] Die KLM rollt bis ans Ende der Bahn und wendet. Die Pan Am rollt hinterher und soll die dritte Ausfahrt nehmen. [nervous] Doch im Nebel verpasst sie die Crew. [pause] [slow] Der Lotse sieht die Flugzeuge nicht. Die Flugzeuge sehen einander nicht.
+[building tension] Die KLM rollt bis ans Ende der Bahn und wendet. Die Pan Am rollt hinterher und soll die dritte Ausfahrt nehmen. [nervous] Doch im Nebel verpasst die Crew sie. [pause] [slow] Der Lotse sieht die Flugzeuge nicht. Die Flugzeuge sehen einander nicht.
 
 [fast] Der Lotse nennt der KLM die Flugroute. [emphasis] Eine Startfreigabe ist das nicht. Trotzdem löst der Kapitän die Bremsen. Der Copilot funkt: „Wir sind jetzt am Take-off.“
 
