@@ -1,0 +1,97 @@
+"""SAMOLET soundtrack: narration + synthesized music and effects (no samples). usage: mix.py <voice.wav> <events.json> <out.wav>
+events.json comes from scripts in render.sh (shot starts, hit times, total). Music sits under the voice and ducks to it."""
+import sys, json, wave, numpy as np, soundfile as sf
+from scipy.signal import butter, sosfilt, resample_poly
+SR = 48000; voice, ev, out = sys.argv[1:4]; E = json.load(open(ev)); N = int(E["total"] / 30 * SR); T = np.arange(N) / SR
+rng = np.random.default_rng(3); at = E["scenes"]; mus = np.zeros((N, 2)); sfx = np.zeros((N, 2))
+def put(b, t, x, g=1.0, pan=0.0):
+    i = int(t * SR)
+    if i < 0 or i >= N: return
+    x = x[:N - i]; b[i:i + len(x), 0] += g * np.sqrt(1 - pan) * x; b[i:i + len(x), 1] += g * np.sqrt(1 + pan) * x
+def flt(x, lo=None, hi=None, o=2):
+    if lo and hi: return sosfilt(butter(o, [lo, hi], "band", fs=SR, output="sos"), x)
+    return sosfilt(butter(o, lo or hi, "high" if lo else "low", fs=SR, output="sos"), x)
+noise = lambda d: rng.standard_normal(int(d * SR))
+def pluck(f, d=0.5, b=0.5):  # Karplus-Strong pizzicato
+    n = int(SR * d); P = int(SR / f); buf = flt(rng.uniform(-1, 1, P + 200), hi=1200 + 5000 * b)[200:]; y = np.zeros(n)
+    y[:P] = buf
+    for i in range(P, n, P - 1):  # block update, one period at a time
+        e = min(i + P - 1, n); a = y[i - P:e - P]; c = y[i - P + 1:e - P + 1]; y[i:e] = 0.4965 * (a + c)
+    return y * np.exp(-np.arange(n) / SR / (d * 0.42)) * np.minimum(1, np.arange(n) / 60)
+def kick(f0=50, d=0.3, dr=110):
+    t = np.arange(int(SR * d)) / SR; return np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(f0 + dr * np.exp(-t / 0.03)) / SR)) * np.exp(-t / (d * 0.4))
+def shaker(): x = flt(noise(0.06), lo=6000); return x * np.exp(-np.arange(len(x)) / SR / 0.018)
+def snap(): x = flt(noise(0.16), 1200, 5000); return x * np.exp(-np.arange(len(x)) / SR / 0.035)
+def tone(f, d, dec, h=(1, 0.4, 0.2)): t = np.arange(int(SR * d)) / SR; return sum(a * np.sin(2 * np.pi * f * (k + 1) * t) for k, a in enumerate(h)) * np.exp(-t / dec) * np.minimum(1, t / 0.004)
+def brass(ns, d):
+    t = np.arange(int(SR * d)) / SR; x = 0
+    for n in ns: f = 440 * 2 ** ((n - 69) / 12); x = x + sum(np.sin(2 * np.pi * f * k * t * (1 + 0.0015 * s) + k * s) / k ** 1.25 for k in range(1, 9) for s in (-1, 1))
+    return flt(x, hi=3200) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.12) / len(ns) / 3
+def whoosh(d=0.32):
+    n = int(SR * d); t = np.linspace(0, 1, n); x = rng.standard_normal(n); a = flt(x, 400, 1400); b = flt(x, 1500, 6000); return (a * (1 - t) + b * t) * np.sin(np.pi * t ** 0.7) ** 2
+def boom(g=1.0): x = kick(34, 0.7, 90) * 1.0; n = flt(noise(0.7), hi=500); return x + 0.9 * g * n * np.exp(-np.arange(len(n)) / SR / 0.12)
+def thump(): x = kick(95, 0.14, 160); n = flt(noise(0.14), 700, 4000); return x + 0.35 * n * np.exp(-np.arange(len(n)) / SR / 0.02)
+def whistle(d=0.45): t = np.arange(int(SR * d)) / SR; return (np.sin(2 * np.pi * 2350 * t + 5 * np.sin(2 * np.pi * 38 * t)) + 0.4 * flt(noise(d + 0.01)[:len(t)], 2000, 3000)) * np.minimum(1, t / 0.01) * np.minimum(1, (d - t) / 0.05)
+# ---------- music: 108 bpm pizzicato, D minor sneaking -> D major at the payoff ----------
+B = 60 / 108; mid = lambda n: 440 * 2 ** ((n - 69) / 12)
+PROG_m = [[50, 57, 62, 65], [46, 53, 62, 65], [43, 55, 58, 62], [45, 57, 61, 64]]; PROG_M = [[50, 57, 62, 66], [47, 59, 62, 66], [43, 55, 59, 62], [45, 57, 61, 64]]
+cache = {}
+def P(n, d, b):
+    if (n, d, b) not in cache: cache[(n, d, b)] = pluck(mid(n), d, b)
+    return cache[(n, d, b)]
+def groove(t0, t1, lv, prog, drums=1.0, dens=1):
+    k = 0; t = t0
+    while t < t1 - 0.05:
+        ch = prog[(k // 8) % 4]; s = k % 8
+        if s in (0, 5): put(mus, t, P(ch[0], 0.9, 0.35), 1.0 * lv)
+        if s in ((2, 3, 6, 7) if dens else (2, 6)): put(mus, t, P(ch[1 + (k * 5 // 3) % 3] + 12, 0.4, 0.8), 0.6 * lv, 0.35 if s % 2 else -0.35)
+        if drums:
+            if s in (0, 4): put(mus, t, kick(), 0.42 * lv * drums)
+            if s in (2, 6): put(mus, t, snap(), 0.3 * lv * drums)
+            put(mus, t, shaker(), 0.16 * lv * drums, 0.4)
+        t += B / 2; k += 1
+END = E["total"] / 30; L = E["lines"]; C = E["count"]; H = E["hits"]
+groove(0.1, L["l2"] - 0.1, 0.8, PROG_m, 0.6)
+put(mus, L["l2"], brass([38, 45, 50, 53], 2.2), 0.5)
+groove(L["l2"] + 1.4, L["l5"] - 0.1, 0.8, PROG_m, 0.8)
+put(mus, L["l5"], brass([38, 45, 50], 2.0), 0.4)
+for k in range(5):  # countdown: a tick every half second, heartbeat, rising pluck
+    for h in (0, 0.5): put(sfx, C + k + h, flt(noise(0.05), 1800, 7000) * np.exp(-np.arange(int(0.05 * SR)) / SR / 0.007), 0.5 if h == 0 else 0.28); put(sfx, C + k + h, tone(1150 if h == 0 else 880, 0.09, 0.018), 0.22)
+    put(mus, C + k, kick(45, 0.25, 60), 0.7 + 0.07 * k); put(mus, C + k + 0.2, kick(42, 0.2, 40), 0.4)
+    put(mus, C + k, P([62, 63, 65, 66, 69][k], 0.8, 0.8), 0.6); put(mus, C + k + 0.5, P([57, 57, 58, 60, 61][k], 0.5, 0.8), 0.4)
+put(sfx, C + 5.0, tone(660, 0.9, 0.3, (1, .5, .3)), 0.3); put(sfx, C + 5.0, tone(990, 0.9, 0.3, (1, .4, .2)), 0.2)
+groove(L["l7"], L["l8"] - 0.1, 0.8, PROG_M, 0.6)
+put(mus, L["l8"], brass([36, 43, 48, 51], 2.0), 0.5); put(mus, at["empty"], brass([38, 45, 50, 53], 1.9), 0.45)
+groove(L["l9"] + 0.2, END - 1.0, 1.0, PROG_M, 0.9)
+for t, c in ((0, [50, 57, 62, 66]), (B, [55, 59, 62, 67]), (B * 2, [57, 61, 64, 69]), (B * 3, [62, 66, 69, 74])): put(mus, E["card"] + t, brass(c, 0.6 if t < B * 3 else 1.1), 0.5)
+# ---------- effects ----------
+def engine(t0, t1, g, f=62, fall=0.0, cut=None):
+    n = int((t1 - t0) * SR); t = np.arange(n) / SR; u = t / t[-1]; F = f * (1 + fall * u); x = 0
+    for m in (1.0, 1.013): ph = 2 * np.pi * np.cumsum(F * m) / SR; x = x + sum(np.sin(k * ph + k) / k ** 0.9 for k in range(1, 12))
+    x = flt(x, 90, 1500) + 0.4 * flt(rng.standard_normal(n), 200, 900); x *= np.minimum(1, t / 0.12) * np.minimum(1, (t[-1] - t) / 0.18) * (0.85 + 0.15 * np.sin(2 * np.pi * 9 * t)); put(sfx, t0, x / np.abs(x).max(), g)
+def clang(f=420): return tone(f, 1.0, 0.18, (1, .8, .1, .7, .5, .1, .4)) * 0.5 + np.pad(thump(), (0, SR))[:SR]
+for t in E["whips"]: put(sfx, t - 0.08, whoosh(), 0.36, rng.uniform(-0.4, 0.4))
+engine(at["fly"], at["land"] + 0.05, 0.34, 58); engine(at["land"], at["holes"] + 0.1, 0.32, 66, -0.35)
+x = flt(noise(0.4), 900, 4500); put(sfx, H["land"][0], x * np.exp(-np.arange(len(x)) / SR / 0.1), 0.45)
+for s in ("wing", "tail", "fus"): put(sfx, at[s] + 0.04, thump(), 0.55)
+put(sfx, at["eng"] + 0.15, tone(1568, 0.6, 0.16), 0.13); put(sfx, at["few"] + 0.05, clang(520), 0.22)
+for i in range(8): put(sfx, at["holo"] + 0.12 + i * 0.08, tone(700 + 90 * i, 0.16, 0.04), 0.09)
+for i in range(4): put(sfx, C - 0.25 + i * 0.09, tone(520 + 120 * i, 0.1, 0.03), 0.12)
+for t in H["wrong"][:2]: put(sfx, t, clang(330), 0.5)
+bz = lambda f: np.sign(np.sin(2 * np.pi * f * np.arange(int(0.42 * SR)) / SR)); z = flt(bz(110) + bz(116), hi=1400); put(sfx, H["wrong"][2], z * np.minimum(1, np.linspace(8, 0, len(z))), 0.24)
+engine(at["hit"], at["empty"], 0.36, 64, 0.5); put(sfx, H["hit"][0], boom(), 1.1)
+for t, g in ((0.1, .22), (0.62, .28), (1.0, .2)): put(sfx, at["hit"] + t, boom(0.5), g)
+w = flt(rng.standard_normal(int((at["arm"] - at["empty"]) * SR)), 250, 900); put(sfx, at["empty"], w * np.sin(np.linspace(0, np.pi, len(w))) ** 0.7, 0.1)
+put(sfx, H["arm"][0], clang(392), 0.75); put(sfx, H["arm"][1], clang(494), 0.85)
+for i, f in enumerate((1047, 1319, 1568, 2093)): put(sfx, at["arm2"] + 0.03 + i * 0.07, tone(f, 0.8, 0.25), 0.1)
+for t in np.arange(at["wald"] + 0.15, at["wald"] + 1.2, 0.21): x = flt(noise(0.09), 1500, 5000); put(sfx, t, x * np.sin(np.linspace(0, np.pi, len(x))), 0.12)
+pts = [(0, 0), (at["back"] - .05, 0), (at["back"] + .15, .16), (at["hit"] - .1, .1), (at["hit"], 0), (at["end"] - .05, 0), (at["end"] + .2, .2), (E["card"] + .6, .26), (END, 0)]
+c = np.stack([flt(rng.standard_normal(N), 300, 2300, 2) for _ in range(2)], 1); px, py = zip(*pts); crowd = c * np.interp(T, px, py)[:, None]
+# ---------- mix ----------
+v, sr = sf.read(voice); v = resample_poly(v, SR // sr, 1); v = flt(v, lo=70); v = np.pad(v, (0, max(0, N - len(v))))[:N]
+v = np.tanh(1.5 * v / np.abs(v).max()) / np.tanh(1.5); lv = np.sqrt(np.convolve(v ** 2, np.ones(4800) / 4800, "same")); duck = 1 - 0.5 * np.clip(lv / 0.12, 0, 1)
+duck = np.convolve(duck, np.ones(7200) / 7200, "same")[:, None]
+rms = lambda x: np.sqrt((x[np.abs(x) > 1e-4] ** 2).mean()); vr = rms(v[np.abs(v) > 0.02]); mus *= vr * 10 ** (-9 / 20) / rms(mus)
+x = v[:, None] * 0.9 + mus * duck + sfx * (0.55 + 0.45 * duck) * 0.62 + crowd * duck * 0.55
+x[-int(0.7 * SR):] *= np.linspace(1, 0, int(0.7 * SR))[:, None]; x = np.tanh(x * 1.05); x *= 0.89 / np.abs(x).max()
+sf.write(out, x, SR); db = lambda a: round(20 * np.log10(rms(a) + 1e-9), 1); print("voice", db(v * .9), "music(ducked)", db(mus * duck), "dur", len(x) / SR)
