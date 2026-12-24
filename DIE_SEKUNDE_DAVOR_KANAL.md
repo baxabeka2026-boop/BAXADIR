@@ -306,7 +306,7 @@ Eschede, Eschede 1998, ICE Unglück, ICE 884, Zugunglück, Notbremse, Radreifen,
 ## 10. Keyingi videolar uchun g'oyalar (butun dunyo)
 
 1. ~~**Eschede 1998**~~ – tayyorlandi (9-bo'lim)
-2. **Tenerife 1977** – ikki Boeing 747 uchish yo'lagida to'qnashgan (aviatsiya tarixidagi eng og'ir halokat)
+2. **Tenerife 1977** (matn tayyor: `TENERIFFA_OVOZ_MATNI.md`; 50 yilligi 27.03.2027) – ikki Boeing 747 uchish yo'lagida to'qnashgan (aviatsiya tarixidagi eng og'ir halokat)
 3. **Costa Concordia 2012** – kapitan „salom" uchun qirg'oqqa yaqinlashgan
 4. **Santiago de Compostela 2013** – poyezd burilishga 179 km/h bilan kirgan, mashinist telefonda edi
 5. **Air France 447 (2009)** – Atlantika ustida muzlagan Pitot-quvurlari
