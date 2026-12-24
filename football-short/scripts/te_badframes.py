@@ -11,7 +11,7 @@ while True:
     if pic.std() > 1.5 and pic.mean() > 4:
         rows = pic.max(1) <= 4; run = best = 0                       # a pure black band inside the lit picture
         for r in rows: run = run + 1 if r else 0; best = max(best, run)
-        hit = best >= 12 and (pic.max(1) > 20).any()
+        hit = best >= 12 and pic.mean() > 12                       # (dark fades of the seat diagram stay below 12)
         if not hit:                                                  # exact horizontal repeat
             for s in range(100, 330, 1):
                 d = pic[:, s:] - pic[:, :-s]
