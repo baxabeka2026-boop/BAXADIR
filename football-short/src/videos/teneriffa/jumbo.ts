@@ -85,7 +85,7 @@ const engine = (skinM: THREE.Material) => {
 };
 const beamMat = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { k: { value: 0.5 }, c: { value: new THREE.Color("#fff0d0") } },
   vertexShader: `varying float u; varying float e; void main(){ u = uv.y; vec3 n = normalize(normalMatrix*normal); vec4 p = modelViewMatrix*vec4(position,1.); e = abs(dot(n, normalize(-p.xyz))); gl_Position = projectionMatrix*p; }`,
-  fragmentShader: `varying float u; varying float e; uniform float k; uniform vec3 c; void main(){ float a = pow(e,1.6)*pow(u,2.2)*k; gl_FragColor = vec4(c*a, a); }` });
+  fragmentShader: `varying float u; varying float e; uniform float k; uniform vec3 c; void main(){ float a = pow(clamp(e,0.,1.),1.6)*pow(clamp(u,0.,1.),2.2)*k; /* at the silhouette the varyings overshoot */ gl_FragColor = vec4(c*a, a); }` });
 /** light cone from the lamp towards +X */
 export const beam = (len: number, r: number) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.25, r, len, 40, 1, true).translate(0, -len / 2, 0).rotateZ(Math.PI / 2), beamMat()); return m; };
 

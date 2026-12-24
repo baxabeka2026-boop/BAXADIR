@@ -60,7 +60,7 @@ export const makeDeck = () => {
   box(g, 2.7, 0.1, 0.14, 0, 1.87, -0.98, trim); box(g, 2.7, 0.12, 0.14, 0, 1.17, -1.18, trim); box(g, 2.8, 0.06, 4.2, 0, 2.18, 1.2, wall); const oh = pan(0.95, 1.25, overhead(), 0, 2.0, -0.28, Math.PI / 2 - 0.28, 0, 0.18); oh.position.y = 2.0; box(g, 1.02, 0.05, 1.3, 0, 2.04, -0.28, dk, -0.28);
   box(g, 2.8, 2.3, 0.08, 0, 1.1, 2.75, wall); box(g, 0.72, 1.9, 0.05, -0.55, 0.95, 2.7, mat("#5f6459", 0.8));
   // flight engineer's station on the right wall
-  const ep = pan(1.7, 1.05, engPanel(), 1.27, 1.28, 1.62, 0, -Math.PI / 2, 0.3); void ep; box(g, 0.5, 0.05, 1.6, 1.08, 0.72, 1.62, fr); const lamp2 = box(g, 0.05, 0.05, 0.12, 1.1, 1.86, 1.6, new THREE.MeshBasicMaterial({ color: "#ffdba0" })); void lamp2;
+  const ep = pan(1.7, 1.05, engPanel(), 1.262, 1.28, 1.62, 0, -Math.PI / 2, 0.3); void ep; box(g, 0.5, 0.05, 1.6, 1.08, 0.72, 1.62, fr); const lamp2 = box(g, 0.05, 0.05, 0.12, 1.1, 1.86, 1.6, new THREE.MeshBasicMaterial({ color: "#ffdba0" })); void lamp2;
   // yokes
   const yokes = [-0.52, 0.52].map((x) => { const y = new THREE.Group(); y.position.set(x, 0.74, -0.46); box(y, 0.06, 0.56, 0.06, 0, -0.3, 0, dk); box(y, 0.3, 0.05, 0.05, 0, 0, 0, dk); for (const s of [-1, 1]) box(y, 0.045, 0.17, 0.05, s * 0.155, 0.055, 0, dk); g.add(y); return y; });
   // crews: 0 KLM (navy jackets), 1 Pan Am (white shirts)
