@@ -1,6 +1,7 @@
 // Boeing 747-100/200 at real size in metres (forward = +X, up = +Y, left wing = -Z). Origin = fuselage centre line, wheels touch y = -H0.
 // Neutral liveries (stripe colours of the time, registrations only, no airline names or logos).
 import * as THREE from "three";
+import { soften } from "./field";
 import { glow } from "../eschede/world";
 
 export const L = 70.7, H0 = 5.6;
@@ -112,9 +113,10 @@ export const makeJumbo = (o: Livery): Jumbo => {
   // lamps
   const mk = (c: string, s: number, x: number, y: number, z: number) => { const q = glow(c, s); q.position.set(x, y, z); q.userData.s = s; g.add(q); return q; };
   const nav = [mk("#ff3020", 3, X(45), 1.6, -29.9), mk("#30ff70", 3, X(45), 1.6, 29.9), mk("#ffffff", 2.4, X(71), 2.1, 0)], bea = [mk("#ff2a18", 7, X(27), 4.2, 0), mk("#ff2a18", 7, X(27), -3.8, 0)];
-  const halo = [mk("#ffe9c8", 46, X(19.6), -1.7, 4.0), mk("#ffe9c8", 46, X(19.6), -1.7, -4.0)]; halo.forEach((q) => q.material.color.multiplyScalar(0.8));
+  const halo = [mk("#ffe9c8", 46, X(19.6), -1.7, 4.0), mk("#ffe9c8", 46, X(19.6), -1.7, -4.0)]; halo.forEach((q) => q.material.color.multiplyScalar(0.8)); halo.forEach((q) => soften(q.material, 5)); // no hard line where a glow meets the ground
   const land = [mk("#fff0d2", 15, X(19.6), -1.7, 4.0), mk("#fff0d2", 15, X(19.6), -1.7, -4.0), mk("#fff6e4", 9, X(7.4), -3.1, 0)]; land.forEach((q) => q.material.color.multiplyScalar(2.4));
   const beams = [[X(19.6), -1.7, 4.0], [X(19.6), -1.7, -4.0]].map(([x, y, z]) => { const b = beam(150, 17); b.position.set(x, y, z); b.rotation.z = -0.035; g.add(b); return b; });
+  land.forEach((q) => soften(q.material, 1.2));
   return { group: g, gear, wheels, fans, beams, head: [...halo, ...land], lights: (t, landing, k = 1, haze = 1) => {
     nav.forEach((q) => { q.scale.setScalar(q.userData.s * k); q.material.opacity = 0.9; }); bea.forEach((q) => { q.scale.setScalar(q.userData.s * k); q.material.opacity = t % 1.1 < 0.16 ? 1 : 0.03; });
     land.forEach((q) => { q.scale.setScalar(q.userData.s * k * (0.4 + 0.6 * landing)); q.material.opacity = landing > 0 ? 0.95 : 0; }); halo.forEach((q) => { q.scale.setScalar(q.userData.s * k * landing); q.material.opacity = landing > 0 ? haze * 0.34 * landing : 0; }); beams.forEach((b) => { b.visible = landing > 0; (b.material as THREE.ShaderMaterial).uniforms.k.value = (0.12 + 0.55 * haze) * landing; });
