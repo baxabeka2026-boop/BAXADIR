@@ -1,4 +1,4 @@
-// SAMOLET sets: the toon bomber (our own generic twin-engine design, no national markings), airfield, sea, hologram, study.
+// SAMOLET sets: the toon bomber (our own generic twin-engine design, no national markings), airfield, sea, hologram.
 import * as THREE from "three";
 import { Batch, boxGeo, V, lam } from "../penalty/build";
 import { ctex, rng } from "../penalty/paint";
@@ -159,24 +159,3 @@ export class HoloPlane {
   }
 }
 
-// ---------------- the mathematician's room ----------------
-export const makeRoom = () => {
-  const G = new THREE.Group(), wood = col("#8a5a3c"), wall = col("#d9b98a"), top = col("#b9793f");
-  const fl = mesh(new THREE.PlaneGeometry(14, 12), col("#a8754a"), G, 0, 0, -3); fl.rotation.x = -Math.PI / 2;
-  const w = mesh(new THREE.PlaneGeometry(14, 6), wall, G, 0, 3, 2.4); w.rotation.y = Math.PI; w.castShadow = false;
-  for (const s of [-1, 1]) { const q = mesh(new THREE.PlaneGeometry(12, 6), wall, G, s * 4.6, 3, -3); q.rotation.y = -s * Math.PI / 2; q.castShadow = false; }
-  box(G, wood, -4.6, 0, 2.25, 4.6, 0.7, 2.4);
-  const t = ctex("smBoard", 1400, 900, (g) => {
-    g.fillStyle = "#2f5a4a"; g.fillRect(0, 0, 1400, 900); g.fillStyle = "rgba(255,255,255,0.05)"; for (let i = 0; i < 9; i++) g.fillRect(80 + i * 150, 60 + (i % 3) * 200, 320, 90);
-    g.strokeStyle = "#f3f1e6"; g.lineWidth = 9; g.lineJoin = "round"; g.lineCap = "round"; const X = (x: number) => 860 + x * 66, Z = (z: number) => 440 + z * 64, P = [[0, -4.7], [0.8, -3.9], [1, -1.5], [1.9, -1.4], [1.9, -2.7], [3, -2.7], [3, -1.2], [6.4, -0.6], [6.4, 0.6], [0.95, 1.35], [0.55, 4.4], [2.4, 4.8], [2.2, 5.4], [0, 5.5]];
-    g.beginPath(); P.forEach(([x, z], i) => (i ? g.lineTo(X(x), Z(z)) : g.moveTo(X(x), Z(z)))); [...P].reverse().forEach(([x, z]) => g.lineTo(X(-x), Z(z))); g.closePath(); g.stroke();
-    const r = rng(4); g.fillStyle = "#ff7a6a"; for (const s of [-1, 1]) for (let i = 0; i < 11; i++) { g.beginPath(); g.arc(X(s * (3.3 + r() * 2.8)), Z(-0.6 + r() * 1.2), 13, 0, 7); g.fill(); } for (let i = 0; i < 11; i++) { g.beginPath(); g.arc(X(-0.6 + r() * 1.2), Z(0.4 + r() * 4.6), 13, 0, 7); g.fill(); }
-    g.strokeStyle = "#ffe14a"; g.lineWidth = 11; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(X(s * 2.45), Z(-2.1), 72, 92, 0, 0, 7); g.stroke(); }
-    g.fillStyle = "#ffe14a"; g.font = `900 120px ${FONT}`; g.textAlign = "center"; g.fillText("?", 215, 260); g.strokeStyle = "#f3f1e6"; g.lineWidth = 7; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(90, 360 + i * 74); g.lineTo(230 + ((i * 97) % 130), 360 + i * 74); g.stroke(); }
-  });
-  box(G, wood, -2.35, 0.95, 2.2, 2.35, 3.85, 2.38); const f = mesh(new THREE.PlaneGeometry(4.45, 2.7), lam("smBoard", () => ({ map: t })), G, 0, 2.4, 2.185); f.rotation.y = Math.PI; f.castShadow = false;
-  box(G, top, -2.4, 0.82, -0.2, -0.55, 0.92, 0.75); for (const x of [-2.3, -0.7]) for (const z of [-0.1, 0.6]) box(G, wood, x, 0, z, x + 0.1, 0.82, z + 0.1);
-  for (let i = 0; i < 5; i++) box(G, col(["#d8432f", "#3f6ea8", "#f0b52e", "#5f9a5a", "#f2ede0"][i]), -2.2 + (i % 2) * 0.05, 0.92 + i * 0.09, 0.05, -1.55 + (i % 2) * 0.05, 1.005 + i * 0.09, 0.5);
-  mesh(cyl(0.02, 0.02, 0.5), col("#3a3340"), G, -0.9, 1.17, 0.4); mesh(new THREE.ConeGeometry(0.2, 0.2, 20), col("#2f8a5a"), G, -0.9, 1.45, 0.4);
-  return G;
-};

@@ -33,8 +33,8 @@ export const toCards = (words: Word[], maxWords = 3, maxChars = 16, gap = 0.35):
   return cards;
 };
 
-export const WordCaptions: React.FC<{ words: Word[]; y?: number; size?: number; font?: string; hide?: [number, number][] }> = ({
-  words, y = 0.69, size = 74, font = '"Montserrat", "Inter Display", Inter, sans-serif', hide = [],
+export const WordCaptions: React.FC<{ words: Word[]; y?: number; size?: number; font?: string; hide?: [number, number][]; /** dark outline in px for pale scenes */ stroke?: number }> = ({
+  words, y = 0.69, size = 74, font = '"Montserrat", "Inter Display", Inter, sans-serif', hide = [], stroke = 0,
 }) => {
   const f = useCurrentFrame();
   const { fps, width } = useVideoConfig();
@@ -47,7 +47,7 @@ export const WordCaptions: React.FC<{ words: Word[]; y?: number; size?: number; 
   return (
     <AbsoluteFill style={{ width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: "0 0" }}>
       <div style={{ position: "absolute", left: 60, right: 60, top: 1920 * y - size * 0.6, textAlign: "center",
-        fontFamily: font, fontWeight: 800, fontSize: size, lineHeight: 1.05, color: "#ffffff", letterSpacing: "-0.01em",
+        fontFamily: font, fontWeight: 800, fontSize: size, lineHeight: 1.05, color: "#ffffff", ...(stroke ? { WebkitTextStroke: `${stroke}px #1b1322`, paintOrder: "stroke fill" as const } : {}), letterSpacing: "-0.01em",
         textShadow: "0 3px 6px rgba(0,0,0,0.55), 0 0 2px rgba(0,0,0,0.6)", transform: `scale(${0.92 + 0.08 * k})`, opacity: 0.4 + 0.6 * k }}>
         {c.text}
       </div>

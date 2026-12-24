@@ -2,14 +2,9 @@
 import * as THREE from "three";
 import { CamInfo, Expr, FrontOpts, Stage, blob, fxStars, lidAt, person, q, setLight, who } from "./cast";
 import { Pen, INK } from "../penalty/toon";
-import { EPLATE_T, HIT_T, LAND_T, SHOTS, V3, WPLATE_T, WRONG_T, clamp01, easeOut, lerp, sceneAt, smooth } from "./story";
+import { LAND_T, SHOTS, V3, clamp01, easeOut, lerp, sceneAt } from "./story";
 import { AX, ENG } from "./sets";
 
-const pow = (p: Pen, k: number) => {
-  const pts = (r: number): [number, number][] => Array.from({ length: 22 }, (_, i) => { const a = (i * Math.PI) / 11 + 0.2, q2 = r * (i % 2 ? 0.52 : 0.85 + 0.15 * Math.sin(i * 2.7)); return [250 + q2 * Math.cos(a), 250 + q2 * Math.sin(a)]; });
-  const r = 90 + 150 * easeOut(k), h = Math.max(0, (k - 0.35) / 0.65), g = p.g; p.poly(pts(r), "#ffb02a", 9); p.poly(pts(r * 0.62), "#fff6d6", 0);
-  if (h > 0) { g.save(); g.globalCompositeOperation = "destination-out"; g.beginPath(); pts(r * 1.08 * h).forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.fill(); g.restore(); }
-};
 const PAL = { dust: ["#3a2a34", "#e9dcc0", "#fff6df"], smoke: ["#1c1620", "#4a4450", "#6d6673"], fire: ["#3a1410", "#ff7a1f", "#ffd84a"] } as const;
 const cloud = (p: Pen, k: number, c: readonly string[]) => {
   const g = p.g, r = 1 - k * k, B = [[170, 300, 78], [250, 255, 100], [335, 300, 82], [215, 335, 70], [300, 335, 70]];
@@ -25,16 +20,12 @@ export const stage = (id: number, t: number, cam: CamInfo): Out => {
   const out: Out = { places: [], fx: [], planes: [] }, s = SHOTS[id - 1], sc = s.scene, lt = t - sceneAt(sc);
   setLight(s.light, cam);
   const put = (n: string, p: V3, expr: Expr, fo: FrontOpts = {}, o: { scale?: number; roll?: number; shadow?: number; lid?: number } = {}) => {
-    const w = who(n), pl = person(cam, w, p[0], p[1], p[2], FRONT, { mode: "stand", expr, blink: o.lid ?? lidAt(t, w.i), headTilt: 1.4 * Math.sin(t * 2.1 + w.i), ...fo }, {}, o.scale), base = pl.draw;
-    // round glasses for the mathematician, drawn over the finished face
-    if (n === "wald") { pl.key += "|gl"; pl.draw = (pen: Pen) => { base(pen); glasses(pen); }; }
+    const w = who(n), pl = person(cam, w, p[0], p[1], p[2], FRONT, { mode: "stand", expr, blink: o.lid ?? lidAt(t, w.i), headTilt: 1.4 * Math.sin(t * 2.1 + w.i), ...fo }, {}, o.scale);
     out.places.push({ ...pl, roll: o.roll }); if (o.shadow !== 0) blob(out, p[0], 0, p[2], (o.scale ?? 1) * (o.shadow ?? 1));
   };
-  const burst = (p: V3, t0: number, w = 1.4, d = 0.4) => { const k = (lt - t0) / d; if (k < 0 || k >= 1) return; const u = q(k, 12); out.fx.push({ key: `pow${u}`, cw: 500, ch: 500, draw: (g) => pow(g, u), x: p[0], y: p[1], z: p[2], w, h: w }); };
   const puff = (p: V3, k: number, w: number, c: keyof typeof PAL = "dust") => { if (k < 0 || k >= 1) return; const u = q(k, 14); out.fx.push({ key: `${c}${u}`, cw: 500, ch: 500, draw: (g) => cloud(g, u, PAL[c]), x: p[0], y: p[1] + 0.1 * u, z: p[2], w, h: w }); };
   const wave = (w: number, a = 0.45) => q(0.5 + a * Math.sin(t * w), 16), hop = (w: number, h = 0.16, ph = 0) => h * Math.abs(Math.sin(t * w + ph));
   const cheer = (ph: number) => q(0.88 + 0.12 * Math.sin(t * 7.5 + ph), 20);
-  const drop = (T: number, d = 0.28) => (lt < T - d ? -1 : (lt - T + d) / d + 0.001);
 
   switch (sc) {
     case "hook": out.planes.push({ p: [0, 0, 0], yaw: 0.28 }); put("mech", [2.1, 0, -5.9], lt < 0.9 ? "shock" : "nervous", { look: -1 }); put("officer", [0.6, 0, -6.3], "stern", { look: 1 }); break;
@@ -53,31 +44,31 @@ export const stage = (id: number, t: number, cam: CamInfo): Out => {
     case "eng": out.planes.push({ p: [0, 0, 0] }); put("mech", [3.75, 0, -4.3], "smile", { wave: wave(6, 0.3), look: -1 }); break;
     case "few": out.planes.push({ p: [0, 0, 0] }); out.crate = true; put("mech", [0.98, 0, -6.6], "nervous", { look: -1 }); put("officer", [-1.0, 0, -6.6], "stern", { look: 1, headTilt: -3 }); break;
     case "few2": out.planes.push({ p: [0, 0, 0] }); out.crate = true; put("mech", [0.98, 0, -6.6], "shock", {}); put("officer", [-1.0, 0, -6.6], "nervous", {}); break;
-    case "wrong": {
-      out.planes.push({ p: [0, 0, 0], armW: [drop(WPLATE_T[0]), drop(WPLATE_T[1])] }); const bad = lt > WRONG_T;
-      put("officer", [1.9, 0, -5.6], bad ? "shock" : "grin", { wave: bad ? 0 : wave(9, 0.3) }); put("mech", [0.4, 0, -5.9], bad ? "pained" : "neutral", {});
-      for (const [i, sx] of [[0, -1], [1, 1]] as const) for (const x of [3.6, 5.2]) puff([sx * x, AX + 0.4, -0.6], (lt - WPLATE_T[i]) / 0.5, 1.2); break;
+    case "attn": out.planes.push({ p: [0, 0, 0], spin: lt < 0.6 ? 0.4 : 1 }); put("officer", [0, 0, -6.6], "laugh", { spread: q(0.95 + 0.08 * Math.sin(t * 12), 20) }); break;
+    case "ans": out.planes.push({ p: [0, 0, 0] }); put("mech", [0.62, 0, -6.5], "shock", { wave: wave(8, 0.3) }); put("pilot", [-0.62, 0, -6.4], "nervous", { look: 1 }); break;
+    case "ans2": out.planes.push({ p: [0, 0, 0] }); put("mech", [0, hop(6, 0.05), -6.5], "grin", { wave: wave(12, 0.4), headTilt: 5 }); break;
+    case "ten": case "ten2": {
+      out.planes.push({ p: [0, 0, 1.5] }); const up = sc === "ten2";
+      for (let i = 0; i < 10; i++) { const back = i > 4, x = ((i % 5) - 2) * 0.98 + (back ? 0.3 : -0.15), k = clamp01((lt - 0.12 - i * 0.12) / 0.22); if (!up && k <= 0) continue;
+        const y = up ? hop(8, 0.3, i * 0.9) : 3.4 * (1 - k) ** 2 + (k >= 1 ? hop(7, 0.08, i) : 0);
+        put(`n${i}`, [x, y, back ? -5.1 : -6.5], up || i % 3 ? "laugh" : "grin", { spread: up || i % 2 ? cheer(i) : undefined, wave: up || i % 2 ? undefined : wave(9, 0.35) }); }
+      if (up) for (let i = 0; i < 90; i++) { const r = (n: number) => { const v = Math.sin(i * 91.7 + n * 47.3) * 9631.7; return v - Math.floor(v); }, u = (r(1) + lt * (0.22 + 0.15 * r(2))) % 1, c = Math.floor(r(3) * 4), rot = q((lt * (1 + 2 * r(4)) + r(5)) % 1, 12);
+        out.fx.push({ key: `conf${c}|${rot}`, cw: 64, ch: 64, draw: (g) => { const w = 24 * Math.abs(Math.cos(rot * Math.PI)) + 4; g.g.save(); g.g.translate(32, 32); g.g.rotate(rot * 6.28); g.g.fillStyle = ["#ff5a5f", "#ffd84a", "#3fb8ff", "#5fd07a"][c]; g.g.fillRect(-w / 2, -26, w, 52); g.g.restore(); }, x: (r(6) - 0.5) * 8 + 0.3 * Math.sin(lt * 3 + i), y: 6.4 * (1 - u), z: -9 + 5 * r(7), w: 0.17, h: 0.17 }); }
+      break;
     }
-    case "back": out.planes.push({ p: [0, 0, 1], yaw: -0.18 }); put("pilot", [0.75, hop(8, 0.26), -6.6], "laugh", { spread: cheer(0) }); put("pilot2", [-0.55, hop(8, 0.26, 1.2), -6.3], "relief_open", { spread: cheer(1.5) }); break;
-    case "hit": {
-      const k = Math.max(0, lt - HIT_T), P: PlaneState = { p: [0, 39 - 2.2 * k * k, -1.0 * lt], roll: 0.04 * Math.sin(t * 3) + 0.42 * smooth(k / 0.9), pitch: -0.32 * smooth(k / 1.0), spin: 1, gear: false, holes: false }; out.planes.push(P);
-      const e: V3 = local(P, [ENG, AX, -2.2]); burst([e[0], e[1], e[2] - 0.8], HIT_T, 4.2, 0.45);
-      for (let i = 0; i < 5; i++) { const u = (lt * 1.1 + i * 0.37) % 1; puff([[-5, 6, -8, 8, 3][i], 39 + [5, -3, 0, 6, 9][i], 8 + i * 5], 0.15 + u * 0.8, 3.2, "smoke"); }
-      if (k > 0) { for (let i = 0; i < 12; i++) { const u = (t * 1.5 + i / 12) % 1; if (u < k * 2.5) puff(local(P, [ENG + 0.3 * Math.sin(i * 9), AX + 0.5 + 1.6 * u, -1.6 + u * 8]), 0.08 + u * 0.85, 1.6 + 1.6 * u, "smoke"); }
-        for (let i = 0; i < 5; i++) { const u = (t * 2.6 + i / 5) % 1; puff(local(P, [ENG + 0.2 * Math.sin(i * 7), AX + 0.45 + 0.5 * u, -2.3 + u * 2.2]), 0.05 + u * 0.8, 1.7, "fire"); } } break;
+    case "list": {
+      out.planes.push({ p: [0, 0, 0] }); put("officer", [0.55, 0, -6.5], lt < 1.1 ? "smile" : "grin", { look: -1, wave: wave(4, 0.25) });
+      const u = easeOut(lt / 0.4); out.fx.push({ key: "list", cw: 420, ch: 620, draw: roll, x: -0.55, y: 1.45, z: -6.7, w: 1.12 * u, h: 1.65 * u, rot: 0.05 * Math.sin(t * 2.2) }); break;
     }
-    case "empty": out.mark = true; put("mech", [0.8, 0, -4.0], "pained", { headTilt: 6 }, { shadow: 1 }); put("officer", [-0.8, 0, -4.0], "nervous", { headTilt: -5 }, { shadow: 1 }); break;
-    case "arm": case "arm2": {
-      const l2 = sc === "arm" ? lt : 9, d = (T: number) => (l2 < T - 0.3 ? -1 : (l2 - T + 0.3) / 0.3 + 0.001);
-      out.planes.push({ p: [0, 0, 0], armE: [d(EPLATE_T[0]), d(EPLATE_T[1])] });
-      if (sc === "arm") { burst([-ENG, AX, -3.4], EPLATE_T[0], 3); burst([ENG, AX, -3.4], EPLATE_T[1], 3); put("officer", [0, 0, -5.6], lt > EPLATE_T[1] ? "grin" : "neutral", {}); }
-      else put("mech", [3.85, 0, -4.3], "laugh", { spread: cheer(0) }); break;
-    }
-    case "wald": put("wald", [0.65, 0, 0.8], lt < 1.2 ? "neutral" : "smile_closed", { wave: q(0.25 + 0.2 * Math.sin(t * 3), 16) }); break;
-    case "end": out.planes.push({ p: [0, 0, 0], armE: [2, 2] });
-      ([["officer", -1.05, "laugh"], ["mech", 1.05, "grin"], ["pilot", 0, "laugh"]] as const).forEach(([n, x, e], i) => put(n, [x, hop(7.5, 0.18, i * 1.1), -6.6 + (i === 2 ? 0.5 : 0)], e, i === 1 ? { wave: wave(10, 0.4) } : { spread: cheer(i) })); break;
+    case "sub": case "like": out.planes.push({ p: [0, 0, 0] }); put("pilot2", [0.6, sc === "like" ? hop(8, 0.18) : 0, -6.5], sc === "like" ? "laugh" : "smile", { wave: wave(7, 0.35) }); put("mech", [-0.6, sc === "like" ? hop(8, 0.18, 1.3) : 0, -6.5], "grin", sc === "like" ? { spread: cheer(1) } : { look: 1 }); break;
+    case "end": out.planes.push({ p: [0, 0, 0] });
+      ([["officer", -1.0, "grin"], ["mech", 1.0, "laugh"], ["pilot", 0, "laugh"]] as const).forEach(([n, x, e], i) => put(n, [x, hop(7.5, 0.13, i * 1.1), -6.6 + (i === 2 ? 0.4 : 0)], e, i === 1 ? { wave: wave(10, 0.4) } : { spread: cheer(i) })); break;
   }
   return out;
 };
-const GL = { x: 300, y: 331, dx: 32, r: 29 };
-const glasses = (p: Pen) => { for (const s of [-1, 1]) p.arc(GL.x + s * GL.dx, GL.y, GL.r, GL.r, 0, 360, 6); p.arc(GL.x, GL.y, 7, 6, 180, 360, 6); void INK; };
+/** the winners' list: ten numbered rows, names still hidden */
+const roll = (p: Pen) => {
+  const g = p.g; g.fillStyle = INK; g.beginPath(); g.roundRect(14, 14, 392, 592, 26); g.fill(); g.fillStyle = "#fff8e4"; g.beginPath(); g.roundRect(24, 24, 372, 572, 20); g.fill();
+  g.fillStyle = "#f0a52e"; g.fillRect(24, 44, 372, 72); g.fillStyle = "#fff"; g.font = '900 44px "Inter Display", Inter, sans-serif'; g.textAlign = "center"; g.fillText("ТОП 10", 210, 96);
+  for (let i = 0; i < 10; i++) { const y = 156 + i * 44; g.fillStyle = "#241726"; g.font = '900 30px "Inter Display", Inter, sans-serif'; g.textAlign = "right"; g.fillText(`${i + 1}`, 82, y + 10); g.fillStyle = i < 3 ? "#ffd06a" : "#d9cdb4"; g.beginPath(); g.roundRect(100, y - 13, 150 + ((i * 67) % 110), 25, 12); g.fill(); g.fillStyle = "#241726"; g.textAlign = "left"; g.fillText("?", 364, y + 10); }
+};

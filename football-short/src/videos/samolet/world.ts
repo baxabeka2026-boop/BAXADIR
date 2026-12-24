@@ -8,7 +8,7 @@ import { TONE, CHAR, untone } from "../penalty/shade";
 import { NOINK } from "../penalty/ink";
 import { Pool, Actor, Fx } from "./cast";
 import { stage } from "./stage";
-import { Bomber, Field, HoloPlane, makeRoom, makeSea } from "./sets";
+import { Bomber, Field, HoloPlane, makeSea } from "./sets";
 import { FPS, SHOTS, camAt, sceneAt, ShotDef } from "./story";
 
 export const loadKit = () => Promise.resolve({} as Kit);
@@ -28,7 +28,7 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 
 export class World {
   root = new THREE.Group();
-  private field = new Field(); private holo = new HoloPlane(); private room = makeRoom(); private sea = makeSea();
+  private field = new Field(); private holo = new HoloPlane(); private sea = makeSea();
   private planes = [new Bomber(), new Bomber(), new Bomber()];
   private pool = new Pool();
   private actors: Actor[] = [];
@@ -91,7 +91,7 @@ export class World {
       this.clouds.push(m); R.add(m);
     }
 
-    R.add(this.field.g, this.holo.g, this.room, this.sea, ...this.planes.map((p) => p.g));
+    R.add(this.field.g, this.holo.g, this.sea, ...this.planes.map((p) => p.g));
   }
 
   private shotSun(id: number, s: ShotDef, L: LightPreset) {
@@ -164,7 +164,7 @@ export class World {
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const st = stage(id, t, { pos: cam.position, right });
     // ---- sets ----
-    this.field.g.visible = s.set === "field"; this.holo.g.visible = s.set === "holo"; this.room.visible = s.set === "room"; this.sea.visible = s.set === "sky";
+    this.field.g.visible = s.set === "field"; this.holo.g.visible = s.set === "holo"; this.sea.visible = s.set === "sky";
     for (const c2 of this.clouds) c2.visible = s.set === "field" || s.set === "sky";
     this.field.crate.visible = !!st.crate; this.field.mark.visible = !!st.mark;
     if (s.set === "holo") this.holo.update(t - sceneAt("holo"));

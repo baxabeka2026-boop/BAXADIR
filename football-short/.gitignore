@@ -3,3 +3,4 @@ remotion-tmp/
 out/
 audio/*.wav
 deliver/
+audio/samolet/*.wav

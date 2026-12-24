@@ -18,7 +18,7 @@ import { InkPass, noInkFallback } from "../penalty/ink";
 import { LensBlur, GrainEffect } from "../penalty/lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../penalty/grade";
 import { Kit } from "../penalty/build";
-import { TOTAL, FLASHES, SHOTS, layersAt, dofAt, whipAt, WORDS, CARD_AT, COUNT_AT, FPS, WRONG_T, sceneAt, word, clamp01 } from "./story";
+import { TOTAL, FLASHES, SHOTS, layersAt, dofAt, whipAt, WORDS, CARD_AT, COUNT_AT, FPS, LIKE_T, STAMP_T, SUB_T, sceneAt, word, clamp01 } from "./story";
 import { WordCaptions } from "../../shared/WordCaptions";
 
 export const SAMOLET_FRAMES = TOTAL;
@@ -122,7 +122,7 @@ const EndCard: React.FC = () => {
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,14,30,0.78) 0%, rgba(20,14,30,0.35) 38%, rgba(20,14,30,0) 60%)", opacity: k }} />
       <div style={{ position: "absolute", top: 300, left: 70, right: 70, transform: `translateY(${(1 - k) * -60}px)`, opacity: k }}>
         <div style={{ ...st, fontSize: 124 }}>Вопрос на 5&nbsp;секунд</div>
-        <div style={{ ...st, fontSize: 54, marginTop: 26, color: "#ffd84a" }}>Подпишись, будет ещё</div>
+        <div style={{ ...st, fontSize: 50, marginTop: 26, color: "#ffd84a" }}>Ответ и 10 имён в следующем видео</div>
       </div>
     </AbsoluteFill>
   );
@@ -132,25 +132,41 @@ const EndCard: React.FC = () => {
 const CAPS = WORDS.reduce<typeof WORDS>((o, w) => { const p = o[o.length - 1]; if (p && /^[А-Яа-яё]{1,2}$/.test(p.text.split(" ").pop()!)) { p.text += " " + w.text; p.end = w.end; } else o.push({ ...w }); return o; }, []);
 const FF = '"Montserrat", "Inter Display", Inter, sans-serif';
 const pop = (f: number, at: number) => spring({ frame: f - Math.round(at * FPS), fps: FPS, config: { damping: 12, stiffness: 190 } });
+const OPC = ["#ff5a5f", "#3f8fd2", "#f0a52e", "#2fa66a"];
 const OPTS = [["А", "Крылья"], ["Б", "Хвост"], ["В", "Фюзеляж"], ["Г", "Двигатели"]];
-/** question, four options and the 5-second ring over the hologram; red cross and green tick at the answers */
+/** big title, question + options + 5-second ring, comment box, winner counter, subscribe / like buttons */
 const Quiz: React.FC = () => {
-  const f = useCurrentFrame(), { width } = useVideoConfig(), t = f / FPS, a = sceneAt("holo"), b = sceneAt("wrong"), W = sceneAt("wrong") + WRONG_T, T = word("l9", 3), T1 = sceneAt("wald");
-  const st: React.CSSProperties = { fontFamily: FF, fontWeight: 900, color: "#fff", textAlign: "center" }, sh = "0 4px 10px rgba(0,0,0,0.5)";
+  const f = useCurrentFrame(), { width } = useVideoConfig(), t = f / FPS, a = sceneAt("holo"), b = sceneAt("ans"), S = (n: string) => sceneAt(n);
+  const st: React.CSSProperties = { fontFamily: FF, fontWeight: 900, color: "#fff", textAlign: "center" }, sh = "0 4px 10px rgba(0,0,0,0.5)", box = "0 14px 34px rgba(0,0,0,0.35)";
   const el: React.ReactNode[] = [];
+  if (t >= S("attn") + STAMP_T && t < S("fly")) { const k = pop(f, S("attn") + STAMP_T), k2 = pop(f, word("l2", 1));
+    el.push(<div key="at" style={{ position: "absolute", top: 1180, left: 40, right: 40, transform: `rotate(-4deg) scale(${2 - k})`, opacity: Math.min(1, 2 * k) }}>
+      <div style={{ ...st, background: "#f0303a", border: "10px solid #fff", borderRadius: 34, fontSize: 122, lineHeight: "176px", boxShadow: box }}>ВНИМАНИЕ,</div>
+      <div style={{ ...st, background: "#ffd84a", color: "#1b1730", border: "10px solid #fff", borderRadius: 34, fontSize: 132, lineHeight: "176px", margin: "-8px 110px 0", boxShadow: box, transform: `scale(${k2})` }}>ВОПРОС!</div></div>); }
   if (t >= a && t < b) {
     const k = pop(f, a + 0.1), left = 5 - (t - COUNT_AT), n = Math.min(5, Math.max(1, Math.ceil(left))), fr = left - Math.floor(left), on = t >= COUNT_AT && left > 0, R = 118, C = 2 * Math.PI * R;
     el.push(<div key="q" style={{ ...st, position: "absolute", top: 150, left: 50, right: 50, fontSize: 84, lineHeight: 1.05, textShadow: sh, transform: `scale(${k})` }}>Куда ставить броню?</div>);
     if (on) el.push(<div key="c" style={{ position: "absolute", top: 275, left: 400, width: 280, height: 280, transform: `scale(${1 + 0.16 * Math.max(0, fr - 0.8) / 0.2})` }}>
       <svg width="280" height="280"><circle cx="140" cy="140" r={R} fill="rgba(8,16,36,0.72)" stroke="rgba(255,255,255,0.25)" strokeWidth="20" /><circle cx="140" cy="140" r={R} fill="none" stroke={n <= 2 ? "#ff4a4a" : "#ffd84a"} strokeWidth="20" strokeLinecap="round" strokeDasharray={`${C * clamp01(left / 5)} ${C}`} transform="rotate(-90 140 140)" /></svg>
       <div style={{ ...st, position: "absolute", inset: 0, lineHeight: "280px", fontSize: 170 }}>{n}</div></div>);
-    OPTS.forEach(([l, x], i) => { const p = pop(f, COUNT_AT - 0.25 + i * 0.09); if (t < COUNT_AT - 0.25) return;
+    OPTS.forEach(([l, x], i) => { if (t < COUNT_AT - 0.25) return; const p = pop(f, COUNT_AT - 0.25 + i * 0.09);
       el.push(<div key={l} style={{ ...st, position: "absolute", top: 1310 + Math.floor(i / 2) * 142, left: i % 2 ? 552 : 60, width: 468, height: 122, borderRadius: 30, background: "#fffaf0", color: "#1b1730", display: "flex", alignItems: "center", gap: 20, paddingLeft: 18, boxSizing: "border-box", fontSize: 54, transform: `scale(${p})`, boxShadow: "0 10px 24px rgba(0,0,0,0.35)" }}>
-        <span style={{ width: 86, height: 86, borderRadius: 22, background: ["#ff5a5f", "#3f8fd2", "#f0a52e", "#2fa66a"][i], color: "#fff", lineHeight: "86px", fontSize: 58 }}>{l}</span>{x}</div>); });
+        <span style={{ width: 86, height: 86, borderRadius: 22, background: OPC[i], color: "#fff", lineHeight: "86px", fontSize: 58 }}>{l}</span>{x}</div>); });
   }
-  if (t >= W && t < sceneAt("back")) { const k = pop(f, W); el.push(<svg key="x" width="620" height="620" viewBox="0 0 100 100" style={{ position: "absolute", left: 230, top: 520, transform: `scale(${2.2 - 1.2 * k}) rotate(-6deg)`, opacity: Math.min(1, k * 2) }}>
-    <path d="M18 18 L82 82 M82 18 L18 82" stroke="#fff" strokeWidth="21" strokeLinecap="round" /><path d="M18 18 L82 82 M82 18 L18 82" stroke="#f0303a" strokeWidth="14" strokeLinecap="round" /></svg>); }
-  if (t >= T && t < T1) { const k = pop(f, T); el.push(<div key="ok" style={{ ...st, position: "absolute", top: 250, left: 130, right: 130, height: 150, lineHeight: "150px", borderRadius: 40, background: "#2fa66a", border: "10px solid #fff", fontSize: 88, transform: `scale(${k})`, boxShadow: "0 12px 30px rgba(0,0,0,0.35)" }}>Двигатели!</div>); }
+  const comment = (at: number) => { const full = "Мой ответ: ", n = Math.floor(clamp01((t - at - 0.3) / 0.7) * full.length), let4 = Math.floor(t * 5) % 4;
+    return <div key="cm" style={{ position: "absolute", top: 300, left: 70, right: 70, height: 190, borderRadius: 95, background: "#fff", boxShadow: box, display: "flex", alignItems: "center", gap: 30, paddingLeft: 36, transform: `scale(${pop(f, at)})` }}>
+      <div style={{ width: 118, height: 118, borderRadius: 60, background: "#3f8fd2", ...st, lineHeight: "118px", fontSize: 66 }}>Я</div>
+      <div style={{ ...st, color: "#1b1730", fontSize: 66, textAlign: "left", whiteSpace: "pre" }}>{full.slice(0, n)}{n >= full.length ? <span style={{ color: OPC[let4] }}>{OPTS[let4][0]}</span> : null}{Math.floor(t * 3) % 2 ? "|" : ""}</div></div>; };
+  if (t >= S("ans2") && t < S("ten")) el.push(comment(S("ans2") + 0.05));
+  if (t >= S("ten") && t < S("list")) { const n = Math.min(10, Math.max(1, Math.floor((t - S("ten") - 0.12) / 0.12) + 1)), up = t >= S("ten2"), k = pop(f, up ? S("ten2") : S("ten"));
+    el.push(<div key="tn" style={{ ...st, position: "absolute", top: 210, left: 0, right: 0, transform: `scale(${up ? 0.7 + 0.3 * k : k})` }}><div style={{ fontSize: 270, lineHeight: 0.95, color: "#ffd84a", WebkitTextStroke: "14px #241726", paintOrder: "stroke fill" }}>{n}</div>
+      {up ? <div style={{ fontSize: 96, lineHeight: 1.1, WebkitTextStroke: "14px #241726", paintOrder: "stroke fill" }}>ПОБЕДИТЕЛЕЙ</div> : null}</div>); }
+  if (t >= S("sub") && t < S("like")) { const k = pop(f, S("sub") + 0.05), done = t > S("sub") + SUB_T, pr = 1 - 0.1 * Math.max(0, 1 - Math.abs(t - S("sub") - SUB_T) / 0.12);
+    el.push(<div key="sb" style={{ ...st, position: "absolute", top: 310, left: 130, right: 130, height: 170, lineHeight: "170px", borderRadius: 85, background: done ? "#5b5f6e" : "#f0303a", fontSize: 76, boxShadow: box, transform: `scale(${k * pr})` }}>{done ? "Ты с нами ✓" : "Подписаться"}</div>); }
+  if (t >= S("like") && t < S("end")) { const k = pop(f, S("like") + 0.02), hit = pop(f, S("like") + LIKE_T), on = t >= S("like") + LIKE_T;
+    el.push(<div key="lk" style={{ position: "absolute", top: 220, left: 390, width: 300, height: 300, borderRadius: 150, background: on ? "#3f8fff" : "#ffffff", boxShadow: box, transform: `scale(${k * (on ? 0.8 + 0.25 * hit : 1)}) rotate(${on ? -10 * hit : 0}deg)` }}>
+      <svg width="300" height="300" viewBox="0 0 24 24"><path d="M5.2 10.6h2.6v7.6H5.2zM8.8 17.4v-6.6l3.2-5.4c1.4 0 2.1 1 1.8 2.3l-.6 2.5h4.4c1 0 1.6.9 1.4 1.8l-1.2 4.8c-.2.8-.8 1.4-1.7 1.4h-5.2c-.8 0-1.5-.3-2.1-.8z" fill={on ? "#fff" : "#1b1730"} /></svg></div>); }
+  if (t >= word("l12", 2) - 0.05 && t < CARD_AT) el.push(comment(word("l12", 2) - 0.05));
   return <AbsoluteFill style={{ width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: "0 0" }}>{el}</AbsoluteFill>;
 };
 
@@ -166,7 +182,7 @@ export const Samolet: React.FC = () => {
         {layersAt(f).map((l) => <ShotView key="base" id={l.id} kit={kit} alpha={l.alpha} />)}
       </AbsoluteFill>
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
-      <WordCaptions words={CAPS} hide={[[CARD_AT, 1e9]]} />
+      <WordCaptions stroke={12} size={80} words={CAPS} hide={[[CARD_AT, 1e9], [sceneAt("attn"), sceneAt("fly")]]} />
       <Quiz />
       <EndCard />
     </AbsoluteFill>

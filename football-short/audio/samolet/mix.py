@@ -52,18 +52,21 @@ def groove(t0, t1, lv, prog, drums=1.0, dens=1):
         t += B / 2; k += 1
 END = E["total"] / 30; L = E["lines"]; C = E["count"]; H = E["hits"]
 groove(0.1, L["l2"] - 0.1, 0.8, PROG_m, 0.6)
-put(mus, L["l2"], brass([38, 45, 50, 53], 2.2), 0.5)
-groove(L["l2"] + 1.4, L["l5"] - 0.1, 0.8, PROG_m, 0.8)
-put(mus, L["l5"], brass([38, 45, 50], 2.0), 0.4)
+for t, c in ((0, [50, 57, 62, 65]), (0.95, [53, 58, 62, 70])): put(mus, L["l2"] + t, brass(c, 0.85), 0.7)
+put(mus, L["l3"], brass([38, 45, 50, 53], 2.2), 0.5)
+groove(at["land"], L["l5"] - 0.6, 0.75, PROG_m, 0.7)
+put(mus, L["l5"] - 0.5, brass([36, 43, 48, 51], 2.2), 0.4)
+for t in np.arange(L["l5"] + 1.3, L["l6"] - 0.3, B): put(mus, t, P(50, 0.8, 0.4), 0.6)
+put(mus, L["l6"], brass([38, 45, 50], 2.4), 0.4)
+for t in np.arange(L["l6"], C - 0.3, 1.0): put(mus, t, kick(45, 0.25, 60), 0.6); put(mus, t + 0.2, kick(42, 0.2, 40), 0.35)
 for k in range(5):  # countdown: a tick every half second, heartbeat, rising pluck
     for h in (0, 0.5): put(sfx, C + k + h, flt(noise(0.05), 1800, 7000) * np.exp(-np.arange(int(0.05 * SR)) / SR / 0.007), 0.5 if h == 0 else 0.28); put(sfx, C + k + h, tone(1150 if h == 0 else 880, 0.09, 0.018), 0.22)
     put(mus, C + k, kick(45, 0.25, 60), 0.7 + 0.07 * k); put(mus, C + k + 0.2, kick(42, 0.2, 40), 0.4)
     put(mus, C + k, P([62, 63, 65, 66, 69][k], 0.8, 0.8), 0.6); put(mus, C + k + 0.5, P([57, 57, 58, 60, 61][k], 0.5, 0.8), 0.4)
 put(sfx, C + 5.0, tone(660, 0.9, 0.3, (1, .5, .3)), 0.3); put(sfx, C + 5.0, tone(990, 0.9, 0.3, (1, .4, .2)), 0.2)
-groove(L["l7"], L["l8"] - 0.1, 0.8, PROG_M, 0.6)
-put(mus, L["l8"], brass([36, 43, 48, 51], 2.0), 0.5); put(mus, at["empty"], brass([38, 45, 50, 53], 1.9), 0.45)
-groove(L["l9"] + 0.2, END - 1.0, 1.0, PROG_M, 0.9)
-for t, c in ((0, [50, 57, 62, 66]), (B, [55, 59, 62, 67]), (B * 2, [57, 61, 64, 69]), (B * 3, [62, 66, 69, 74])): put(mus, E["card"] + t, brass(c, 0.6 if t < B * 3 else 1.1), 0.5)
+groove(L["l8"], END - 1.0, 0.95, PROG_M, 1.0)
+for t, c in ((0, [50, 57, 62, 66]), (B * 0.5, [55, 59, 62, 67]), (B, [62, 66, 69, 74])): put(mus, at["ten2"] + t, brass(c, 0.4 if t < B else 1.0), 0.55)
+for t, c in ((0, [50, 57, 62, 66]), (B, [55, 59, 62, 67]), (B * 2, [57, 61, 64, 69]), (B * 3, [62, 66, 69, 74])): put(mus, E["card"] + t, brass(c, 0.6 if t < B * 3 else 0.9), 0.5)
 # ---------- effects ----------
 def engine(t0, t1, g, f=62, fall=0.0, cut=None):
     n = int((t1 - t0) * SR); t = np.arange(n) / SR; u = t / t[-1]; F = f * (1 + fall * u); x = 0
@@ -77,15 +80,15 @@ for s in ("wing", "tail", "fus"): put(sfx, at[s] + 0.04, thump(), 0.55)
 put(sfx, at["eng"] + 0.15, tone(1568, 0.6, 0.16), 0.13); put(sfx, at["few"] + 0.05, clang(520), 0.22)
 for i in range(8): put(sfx, at["holo"] + 0.12 + i * 0.08, tone(700 + 90 * i, 0.16, 0.04), 0.09)
 for i in range(4): put(sfx, C - 0.25 + i * 0.09, tone(520 + 120 * i, 0.1, 0.03), 0.12)
-for t in H["wrong"][:2]: put(sfx, t, clang(330), 0.5)
-bz = lambda f: np.sign(np.sin(2 * np.pi * f * np.arange(int(0.42 * SR)) / SR)); z = flt(bz(110) + bz(116), hi=1400); put(sfx, H["wrong"][2], z * np.minimum(1, np.linspace(8, 0, len(z))), 0.24)
-engine(at["hit"], at["empty"], 0.36, 64, 0.5); put(sfx, H["hit"][0], boom(), 1.1)
-for t, g in ((0.1, .22), (0.62, .28), (1.0, .2)): put(sfx, at["hit"] + t, boom(0.5), g)
-w = flt(rng.standard_normal(int((at["arm"] - at["empty"]) * SR)), 250, 900); put(sfx, at["empty"], w * np.sin(np.linspace(0, np.pi, len(w))) ** 0.7, 0.1)
-put(sfx, H["arm"][0], clang(392), 0.75); put(sfx, H["arm"][1], clang(494), 0.85)
-for i, f in enumerate((1047, 1319, 1568, 2093)): put(sfx, at["arm2"] + 0.03 + i * 0.07, tone(f, 0.8, 0.25), 0.1)
-for t in np.arange(at["wald"] + 0.15, at["wald"] + 1.2, 0.21): x = flt(noise(0.09), 1500, 5000); put(sfx, t, x * np.sin(np.linspace(0, np.pi, len(x))), 0.12)
-pts = [(0, 0), (at["back"] - .05, 0), (at["back"] + .15, .16), (at["hit"] - .1, .1), (at["hit"], 0), (at["end"] - .05, 0), (at["end"] + .2, .2), (E["card"] + .6, .26), (END, 0)]
+put(sfx, H["attn"][0], boom(), 1.0)
+for t in np.arange(at["ans2"] + 0.35, at["ans2"] + 1.05, 0.085): x = flt(noise(0.03), 1500, 6000); put(sfx, t, x * np.exp(-np.arange(len(x)) / SR / 0.006), 0.3)
+for t in np.arange(E["w12"] + 0.25, E["w12"] + 0.95, 0.085): x = flt(noise(0.03), 1500, 6000); put(sfx, t, x * np.exp(-np.arange(len(x)) / SR / 0.006), 0.3)
+for i in range(10): put(sfx, at["ten"] + 0.12 + i * 0.12, tone(520 * 2 ** (i / 12 * 1.6), 0.18, 0.05), 0.14); put(sfx, at["ten"] + 0.3 + i * 0.12, thump(), 0.16)
+x = flt(noise(0.7), lo=2500); put(sfx, H["ten2"][0], x * np.exp(-np.arange(len(x)) / SR / 0.14), 0.28); put(sfx, H["ten2"][0], boom(0.6), 0.6)
+x = flt(noise(0.35), 1500, 7000); put(sfx, at["list"] + 0.05, x * np.sin(np.linspace(0, np.pi, len(x))), 0.2)
+put(sfx, at["sub"] + E["sub"], tone(1800, 0.05, 0.01), 0.4); put(sfx, at["sub"] + E["sub"] + 0.06, tone(1568, 0.9, 0.3), 0.16); put(sfx, at["sub"] + E["sub"] + 0.18, tone(2093, 0.9, 0.3), 0.14)
+put(sfx, H["like"][0], tone(880, 0.25, 0.06), 0.28); put(sfx, H["like"][0] + 0.08, tone(1319, 0.5, 0.14), 0.24)
+pts = [(0, 0), (at["ten"], 0), (at["ten"] + .6, .06), (at["ten2"], .1), (at["ten2"] + .12, .3), (at["list"], .12), (at["list"] + .3, .02), (at["end"] - .05, .02), (at["end"] + .3, .07), (E["card"] + .3, .22), (END, 0)]
 c = np.stack([flt(rng.standard_normal(N), 300, 2300, 2) for _ in range(2)], 1); px, py = zip(*pts); crowd = c * np.interp(T, px, py)[:, None]
 # ---------- mix ----------
 v, sr = sf.read(voice); v = resample_poly(v, SR // sr, 1); v = flt(v, lo=70); v = np.pad(v, (0, max(0, N - len(v))))[:N]
