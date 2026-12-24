@@ -1,5 +1,5 @@
 // All 3D shots of the Tenerife film. One set (airport, two 747s, flight deck, tower cab, memorial), one switch over the shots.
-import React, { useEffect, useMemo } from "react";
+import React, { useRef, useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
@@ -72,13 +72,13 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = ({ s
   let near = 1, far = 120000;
 
   switch (shot) {
-    case "hookTwo": { mood("fog", 0.0042, DUSK); put(klm, -66, 0, 0, { land: 0.9 }); put(pan, 66, 6, Math.PI, { land: 0.8 }); lampOn = 1; lampR = 420; wisps(0.55, 0, 8, -40, 300, 26, 120, 60, "#8a96a4"); look(V3(lerp(-8, 5, k), 2.0, lerp(-98, -90, k)), V3(0, 13.5, 0), 63, 0.15); streak(0, -40, 0, 1, 50, 9, 0.35); streak(1, 40, 6, -1, 50, 9, 0.3); break; }
+    case "hookTwo": { mood("fog", 0.0042, DUSK); put(klm, lerp(-54, -51, k), 0, 0, { land: 0.9, v: 5 }); put(pan, lerp(56, 53, k), 5, Math.PI, { land: 0.9, v: 5 }); lampOn = 1; lampR = 420; wisps(0.5, 0, 7, 30, 240, 24, 60, 46, "#8a96a4"); look(V3(lerp(-6, 4, k), 2.2, lerp(-66, -54, e)), V3(0, 9.6, 0), 54, 0.12); streak(0, -30, 0, 1, 44, 8, 0.35); streak(1, 32, 5, -1, 44, 8, 0.3); break; }
     case "hookRunway": { mood("fog", 0.0048, DUSK); lampOn = 1; lampR = 330; lampK = 1.15; const x = lerp(-760, -640, k); wisps(0.5, x + 160, 6, 0, 260, 16, 90, 46, "#8a96a4"); look(V3(x, 2.2, 0), V3(x + 120, 5, 0), 58, 0.25); break; }
     case "hookFog": { mood("fog", lerp(0.0055, 0.0105, e), DUSK); put(klm, 0, 0, 0, { land: 1, lk: 1.5 }); lampOn = 1; lampR = 200; wisps(1.0, 90, 9, 0, 200, 26, 130, 58, "#93a0ad"); look(V3(lerp(150, 142, k), 3.2, -13), V3(0, 9, 0), 40, 0.25); streak(0, 30, 0, 1, 110, 16, 0.4); break; }
     case "hookDeck": case "engineer": case "clue4a": { // engineer leans forward between the pilots
       mood("fog", 0.0055, DUSK); const v = shot === "clue4a" ? 0 : 40, x = -1200 + gt * 0 + t * v; deck.quad.rotation.x = -0.75; const C = inDeck(x, 0, 0, 0); lampOn = 1; lampR = 260; deckLight(1.25, 0.95, 0); const lean = ease((t - 0.25) / 0.9); C.fe.g.rotation.x = -0.24 * lean; C.fe.g.position.z = 1.12 - 0.16 * lean; const talk = t > (shot === "hookDeck" ? 0.7 : cue) && t < d - 0.35; C.fe.talk(gt, talk); face(C.fe, 0.18 * lean, -0.05); face(C.cap, shot === "hookDeck" ? 0 : -0.1); near = 0.03;
       const j = shot === "engineer" ? 0.006 : 0.002; dl([lerp(-0.12, -0.03, e), lerp(1.36, 1.33, e), lerp(-0.62, -0.3, e)], [0.15, 1.27, 1.1], lerp(56, 46, e), j); if (shot === "clue4a") deckLight(0.9, 0.7); break; }
-    case "hookRush": { mood("fog", 0.0052, DUSK); const D = lerp(430, 62, Math.pow(k, 0.92)); put(klm, -D, 0, 0, { land: 1, lk: lerp(4.2, 1.9, k), v: 80, fan: 40, pitch: 0.012 * Math.sin(gt * 5) }); lampOn = 1; lampR = 260; wisps(0.7, -60, 8, 0, 200, 22, 90, 44, "#8f9caa"); look(V3(6, 2.6, -5), V3(-120, 7, 0), 36, 0.25 + k * 1.1); streak(0, -D + 24, 0, 1, Math.max(20, D - 40), 12 + 8 * k, 0.5); break; }
+    case "hookRush": { mood("fog", 0.0052, DUSK); const D = lerp(330, 60, Math.pow(k, 0.92)); put(klm, -D, 0, 0, { land: 1, lk: lerp(4.2, 1.9, k), v: 80, fan: 40, pitch: 0.012 * Math.sin(gt * 5) }); lampOn = 1; lampR = 260; wisps(0.7, -60, 8, 0, 200, 22, 90, 44, "#8f9caa"); look(V3(6, 2.6, -5), V3(-120, 7, 0), 36, 0.25 + k * 1.1); streak(0, -D + 24, 0, 1, Math.max(20, D - 40), 12 + 8 * k, 0.5); break; }
     case "title": { mood("gold", 0.000032, "#dfc09a"); klm.group.visible = false; put(klm, 760, 330, -2.2); put(pan, 700, 262, -2.0); lampOn = 0.9; lampR = 5000; lampK = 1.6; look(V3(lerp(3100, 2350, e), lerp(640, 470, e), lerp(-1900, -1450, e)), V3(lerp(500, 300, e), 60, 420), 42); F.setWisps(0.35, t * 0.3 + 40, 0, 300, 2400, 6500, 500, 2600, 1300, "#f3dcc2"); break; }
     case "klm": { mood("gold", 0.00009, "#d8c3a6"); const x = lerp(1050, 1010, k); put(klm, x, 0, Math.PI, { v: 9, land: 0.35 }); look(V3(x - lerp(86, 60, e), lerp(5.2, 8.5, e), lerp(-62, -50, e)), V3(x - lerp(4, 10, e), 6.2, 0), 42, 0.08); break; }
     case "pan": { mood("gold", 0.00009, "#d8c3a6"); const x = lerp(1010, 1000, k); put(pan, x, 0, Math.PI, { v: 9, land: 0.35 }); look(V3(x - 54, 6, -lerp(44, 38, k)), V3(x - 14, 7, 0), 42, 0.08); break; }
@@ -117,11 +117,14 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = ({ s
   }
   cam.updateMatrixWorld(); for (const J of [klm, pan]) { const p = J.group.position, fw = V3(1, 0, 0).applyQuaternion(J.group.quaternion), dir = cam.position.clone().sub(p).normalize(), q = 0.06 + 0.94 * Math.pow(c01(fw.dot(dir)), 3); J.head.forEach((s, i) => { s.material.opacity *= i < 2 ? q * q : q; if (i < 2) s.scale.multiplyScalar(0.45 + 0.55 * q); }); J.beams.forEach((b) => ((b.material as THREE.ShaderMaterial).uniforms.k.value *= 0.12 + 0.88 * Math.pow(q, 5))); }
   if (W.out.visible) F.setLamps(cam.position, lampOn, lampR, lampK); 
-  cam.near = near; cam.far = far; cam.updateProjectionMatrix(); W.sky.position.copy(cam.position);
-  useEffect(() => { const h = delayRender(`teneriffa ${f}`); const raf = requestAnimationFrame(() => { advance(performance.now()); requestAnimationFrame(() => continueRender(h)); }); return () => { cancelAnimationFrame(raf); continueRender(h); }; }, [f, advance]);
+  cam.near = near; cam.far = far; cam.aspect = 1920 / 1080; cam.setViewOffset(1920, 1080, 0, BAND, 1920, 1080 - 2 * BAND); /* only the visible 2.39:1 band is drawn */ cam.updateProjectionMatrix(); W.sky.position.copy(cam.position);
+  const drawn = useRef(0);
+  // ThreeCanvas already draws every frame once; the extra draw is only needed right after mounting, when the composer has just been built
+  useEffect(() => { const h = delayRender(`teneriffa ${f}`); const raf = requestAnimationFrame(() => { if (drawn.current++ < 1) advance(performance.now()); requestAnimationFrame(() => continueRender(h)); }); return () => { cancelAnimationFrame(raf); continueRender(h); }; }, [f, advance]);
   return (<EffectComposer multisampling={4}><primitive object={post.bloom} dispose={null} /><primitive object={post.tone} dispose={null} /></EffectComposer>);
 };
 export const Field3D: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = (p) => { const { width, height: h } = useVideoConfig();
-  return (<ThreeCanvas width={width} height={h} camera={{ fov: 46, near: 1, far: 120000, position: [0, 0, 100] }} gl={{ antialias: false, logarithmicDepthBuffer: true, toneMapping: THREE.NoToneMapping, outputColorSpace: THREE.SRGBColorSpace }}><Inner {...p} /></ThreeCanvas>); };
+  return (<div style={{ position: "absolute", left: 0, top: (BAND * width) / 1920, width, height: h - (2 * BAND * width) / 1920 }}><ThreeCanvas width={width} height={h - (2 * BAND * width) / 1920} camera={{ fov: 46, near: 1, far: 120000, position: [0, 0, 100] }} gl={{ antialias: false, logarithmicDepthBuffer: true, toneMapping: THREE.NoToneMapping, outputColorSpace: THREE.SRGBColorSpace }}><Inner {...p} /></ThreeCanvas></div>); };
+const BAND = 138;
 /** dev helper: frame 2i / 2i+1 = shot i early / late */
 export const TeShotTest: React.FC = () => { const f = useCurrentFrame(), i = Math.floor(f / 2) % SHOTS.length, d = 3.5; return <Field3D shot={SHOTS[i]} t={d * [0.3, 0.9][f % 2]} d={d} cue={1} />; };
