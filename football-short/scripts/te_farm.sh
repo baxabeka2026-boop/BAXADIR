@@ -1,0 +1,29 @@
+#!/bin/bash
+# Render Teneriffa with several browsers at once: the software GL process uses one core, so N workers are ~N times faster.
+# Bundles once (BUNDLE dir), workers take free chunks via lock dirs. COMP, STEP, WORKERS, CRF, REBUNDLE=1. Then joins, finds glitch frames, re-renders them.
+cd "$(dirname "$0")/.."
+COMP=${COMP:-Teneriffa1080}; STEP=${STEP:-90}; WORKERS=${WORKERS:-3}; CRF=${CRF:-16}
+CH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+OUT=$PWD/out/teneriffa/$COMP; BUNDLE=$PWD/out/teneriffa/bundle; LOG=$OUT/render.log; mkdir -p $OUT/chunks $OUT/locks
+rmdir $OUT/locks/* 2>/dev/null
+[ -n "$REBUNDLE" -o ! -s $BUNDLE/index.html ] && npx remotion bundle src/index.ts --out-dir=$BUNDLE --log=error >> $LOG 2>&1
+TOTAL=$(npx tsx -e "import {TOTAL_FRAMES} from './src/videos/teneriffa/timeline.ts'; console.log(TOTAL_FRAMES)")
+echo "start $(date +%T) total $TOTAL workers $WORKERS" >> $LOG
+worker() {
+  export REMOTION_TMP=$PWD/remotion-tmp/te_w$1; export TEMP=$REMOTION_TMP TMP=$REMOTION_TMP TMPDIR=$REMOTION_TMP; mkdir -p $REMOTION_TMP
+  for ((a=0; a<TOTAL; a+=STEP)); do
+    b=$((a+STEP-1)); [ $b -ge $TOTAL ] && b=$((TOTAL-1)); n=$(printf %05d $a); o=$OUT/chunks/c_$n.mp4
+    [ -s "$o" ] && continue; mkdir $OUT/locks/$n 2>/dev/null || continue
+    for try in 1 2 3; do
+      npx remotion render $BUNDLE $COMP "$OUT/chunks/t_$n.mp4" --frames=$a-$b --codec=h264 --crf=$CRF --muted --browser-executable=$CH --gl=swangle --concurrency=${CONC:-2} --timeout=600000 --log=error >> $LOG 2>&1 \
+        && mv "$OUT/chunks/t_$n.mp4" "$o" && echo "w$1 done $a-$b $(date +%T)" >> $LOG && break
+      echo "w$1 retry $a-$b ($try)" >> $LOG
+    done
+  done
+}
+for ((w=1; w<=WORKERS; w++)); do worker $w & sleep 3; done; wait
+ls $OUT/chunks/c_*.mp4 | sed "s|^|file '|;s|$|'|" > $OUT/list.txt
+ffmpeg -y -loglevel error -f concat -safe 0 -i $OUT/list.txt -c copy $OUT/master.mp4
+python3 scripts/la_badframes.py $OUT/master.mp4 > $OUT/bad.txt; echo "bad frames: $(wc -w < $OUT/bad.txt)" >> $LOG
+[ -n "$(tr -d ' \n' < $OUT/bad.txt)" ] && node scripts/ba_fix_frames.mjs $COMP $OUT/fix_png $OUT/bad.txt >> $LOG 2>&1
+echo "ALLDONE $TOTAL $(date +%T)" >> $LOG

@@ -91,6 +91,9 @@ for k, f in enumerate((392., 440., 523.3, 587.3, 523.3, 440.)): add(T["modern"][
 for k, f in enumerate((392., 329.6, 293.7, 261.6)): add(T["memorial"][0] + 1 + k * 2.6, pluck(f, 4.5), db(-26))
 def bell(f=196.): x = tv(6.); return (np.sin(2 * np.pi * f * x) + .4 * np.sin(2 * np.pi * f * 2.003 * x) + .2 * np.sin(2 * np.pi * f * 2.99 * x)) * np.exp(-x * .8)
 add(at("toll", "583") - .4, bell(), db(-14)); add(at("toll", "61") - .1, bell(261.6), db(-18)); add(at("end", "583") - .3, bell(), db(-15)); add(max(x["end"] for x in W) + .5, bell(147.), db(-15))
+# the last line belongs to the voice alone: the roar falls away before "Es reicht nicht"
+i, j = int((at("lift", "Es") - .45) * SR), int(at("lift", "Es") * SR)
+for ch in (L, R): ch[i:j] *= np.linspace(1, .16, j - i); ch[j:int(J["black"] * SR)] *= .16
 # silences
 def mute(a, b, f):
     i, j, k = int(a * SR), int(b * SR), int(f * SR)
@@ -106,5 +109,5 @@ for i, c in enumerate([g[0] for g in G] + [len(v) / SR]):
 rad = np.tanh(sosfiltfilt(butter(3, [420, 3300], "band", fs=SR, output="sos"), out) * 5) / 2.6; m = np.zeros(N)
 for a, b in Q: m[int((a - .03) * SR):int((b + .06) * SR)] = 1
 m = np.clip(sosfiltfilt(butter(2, 25, "low", fs=SR, output="sos"), m), 0, 1); vr = np.sqrt(np.mean(out[np.abs(out) > .01] ** 2)); rr = np.sqrt(np.mean(rad[(m > .9) & (np.abs(rad) > .01)] ** 2)); out = out * (1 - .8 * m) + rad * m * .8 * vr / rr
-e = np.sqrt(lp(out ** 2, 8, 2).clip(0)); e /= e.max(); duck = lp(1 - .66 * np.clip(e * 3, 0, 1), 3, 2); bed = np.stack([L, R], 1); bed = np.tanh(bed / np.abs(bed).max() * 2.4) / 2.4
+e = np.sqrt(lp(out ** 2, 8, 2).clip(0)); e /= e.max(); duck = np.clip(sosfiltfilt(butter(2, 3, "low", fs=SR, output="sos"), 1 - .8 * np.clip(e * 5, 0, 1)), .15, 1); bed = np.stack([L, R], 1); bed = np.tanh(bed / np.abs(bed).max() * 2.4) / 2.4
 bed *= vr / np.sqrt(np.mean(bed ** 2)) * db(-4.5); mix = bed * duck[:, None] + out[:, None]; mix /= np.abs(mix).max() / .9; wavfile.write("out/teneriffa/mix.wav", SR, (mix * 32767).astype(np.int16)); print("mix.wav", round(N / SR, 2), "s; radio calls:", [(round(a, 1), round(b, 1)) for a, b in Q])
