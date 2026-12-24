@@ -182,7 +182,7 @@ export const Samolet: React.FC = () => {
         {layersAt(f).map((l) => <ShotView key="base" id={l.id} kit={kit} alpha={l.alpha} />)}
       </AbsoluteFill>
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
-      <WordCaptions stroke={12} size={80} words={CAPS} hide={[[CARD_AT, 1e9], [sceneAt("attn"), sceneAt("fly")]]} />
+      <WordCaptions stroke={12} size={80} words={CAPS} hide={[[CARD_AT, 1e9], [sceneAt("attn"), sceneAt("fly")], [COUNT_AT - 0.27, COUNT_AT + 1]]} />
       <Quiz />
       <EndCard />
     </AbsoluteFill>
