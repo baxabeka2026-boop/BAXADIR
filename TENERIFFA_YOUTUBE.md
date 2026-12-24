@@ -41,7 +41,7 @@ Hinweis: Rekonstruktion auf Grundlage des Untersuchungsberichts und veröffentli
 ## Teglar (vergul bilan, ~500 belgi)
 
 ```
-Teneriffa 1977, Flugzeugunglück Teneriffa, Teneriffa Flugzeugkatastrophe, Los Rodeos, KLM 4805, Pan Am 1736, Boeing 747, Jumbo Jet, schwerstes Flugzeugunglück, 583 Tote, Flugzeugabsturz Doku, Flugunfall Rekonstruktion, 3D Rekonstruktion, Luftfahrt Doku, Katastrophen Doku, Unglück Doku deutsch, Tenerife airport disaster, Crew Resource Management, Funkverkehr Cockpit, Die Sekunde Davor
+Teneriffa 1977, Flugzeugunglück Teneriffa, Teneriffa Flugzeugkatastrophe, Los Rodeos, KLM 4805, Pan Am 1736, Boeing 747, Jumbo Jet, schwerstes Flugzeugunglück, 583 Tote, Flugzeugabsturz Doku, Flugunfall Rekonstruktion, 3D Rekonstruktion, Luftfahrt Doku, Katastrophen Doku, Unglück Doku deutsch, Tenerife airport disaster, Crew Resource Management, Funkverkehr Cockpit, Startbahn Nebel, Flugsicherheit, Lotse Tower, Flugzeugkollision, wahre Geschichte, 27 März 1977, Die Sekunde Davor
 ```
 
 ## Thumbnail prompt 16:9
