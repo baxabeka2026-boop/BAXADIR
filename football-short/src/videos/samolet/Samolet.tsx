@@ -1,4 +1,4 @@
-// SAMOLET: Russian quiz short in the history-reels-3d style (engine: denmark92). Adds the countdown, answer options and stamps.
+// SAMOLET: Russian quiz short in the history-reels-3d style (engine: denmark92). Adds the countdown, comment, winner, subscribe and like overlays.
 // One three.js world (world.ts) posed per frame from the story timeline (story.ts). Post chain (look-match pass):
 //   InkPass (world ink lines, own pass) -> lens blur pre + main (thin-lens DOF per shot from dofAt) ->
 //   [bloom (emissive only) + NEUTRAL tone mapping + colour grade] (one merged EffectPass), MSAA 4.
@@ -132,9 +132,7 @@ const EndCard: React.FC = () => {
 const CAPS = WORDS.reduce<typeof WORDS>((o, w) => { const p = o[o.length - 1]; if (p && /^[А-Яа-яё]{1,2}$/.test(p.text.split(" ").pop()!)) { p.text += " " + w.text; p.end = w.end; } else o.push({ ...w }); return o; }, []);
 const FF = '"Montserrat", "Inter Display", Inter, sans-serif';
 const pop = (f: number, at: number) => spring({ frame: f - Math.round(at * FPS), fps: FPS, config: { damping: 12, stiffness: 190 } });
-const OPC = ["#ff5a5f", "#3f8fd2", "#f0a52e", "#2fa66a"];
-const OPTS = [["А", "Крылья"], ["Б", "Хвост"], ["В", "Фюзеляж"], ["Г", "Двигатели"]];
-/** big title, question + options + 5-second ring, comment box, winner counter, subscribe / like buttons */
+/** big title, question + 5-second ring, comment box, winner counter, subscribe / like buttons */
 const Quiz: React.FC = () => {
   const f = useCurrentFrame(), { width } = useVideoConfig(), t = f / FPS, a = sceneAt("holo"), b = sceneAt("ans"), S = (n: string) => sceneAt(n);
   const st: React.CSSProperties = { fontFamily: FF, fontWeight: 900, color: "#fff", textAlign: "center" }, sh = "0 4px 10px rgba(0,0,0,0.5)", box = "0 14px 34px rgba(0,0,0,0.35)";
@@ -149,14 +147,11 @@ const Quiz: React.FC = () => {
     if (on) el.push(<div key="c" style={{ position: "absolute", top: 275, left: 400, width: 280, height: 280, transform: `scale(${1 + 0.16 * Math.max(0, fr - 0.8) / 0.2})` }}>
       <svg width="280" height="280"><circle cx="140" cy="140" r={R} fill="rgba(8,16,36,0.72)" stroke="rgba(255,255,255,0.25)" strokeWidth="20" /><circle cx="140" cy="140" r={R} fill="none" stroke={n <= 2 ? "#ff4a4a" : "#ffd84a"} strokeWidth="20" strokeLinecap="round" strokeDasharray={`${C * clamp01(left / 5)} ${C}`} transform="rotate(-90 140 140)" /></svg>
       <div style={{ ...st, position: "absolute", inset: 0, lineHeight: "280px", fontSize: 170 }}>{n}</div></div>);
-    OPTS.forEach(([l, x], i) => { if (t < COUNT_AT - 0.25) return; const p = pop(f, COUNT_AT - 0.25 + i * 0.09);
-      el.push(<div key={l} style={{ ...st, position: "absolute", top: 1310 + Math.floor(i / 2) * 142, left: i % 2 ? 552 : 60, width: 468, height: 122, borderRadius: 30, background: "#fffaf0", color: "#1b1730", display: "flex", alignItems: "center", gap: 20, paddingLeft: 18, boxSizing: "border-box", fontSize: 54, transform: `scale(${p})`, boxShadow: "0 10px 24px rgba(0,0,0,0.35)" }}>
-        <span style={{ width: 86, height: 86, borderRadius: 22, background: OPC[i], color: "#fff", lineHeight: "86px", fontSize: 58 }}>{l}</span>{x}</div>); });
   }
-  const comment = (at: number) => { const full = "Мой ответ: ", n = Math.floor(clamp01((t - at - 0.3) / 0.7) * full.length), let4 = Math.floor(t * 5) % 4;
+  const comment = (at: number) => { const full = "Мой ответ: ", n = Math.floor(clamp01((t - at - 0.3) / 0.7) * full.length);
     return <div key="cm" style={{ position: "absolute", top: 300, left: 70, right: 70, height: 190, borderRadius: 95, background: "#fff", boxShadow: box, display: "flex", alignItems: "center", gap: 30, paddingLeft: 36, transform: `scale(${pop(f, at)})` }}>
       <div style={{ width: 118, height: 118, borderRadius: 60, background: "#3f8fd2", ...st, lineHeight: "118px", fontSize: 66 }}>Я</div>
-      <div style={{ ...st, color: "#1b1730", fontSize: 66, textAlign: "left", whiteSpace: "pre" }}>{full.slice(0, n)}{n >= full.length ? <span style={{ color: OPC[let4] }}>{OPTS[let4][0]}</span> : null}{Math.floor(t * 3) % 2 ? "|" : ""}</div></div>; };
+      <div style={{ ...st, color: "#1b1730", fontSize: 66, textAlign: "left", whiteSpace: "pre" }}>{full.slice(0, n)}{n >= full.length ? <span style={{ color: "#f0303a" }}>???</span> : null}{Math.floor(t * 3) % 2 ? "|" : ""}</div></div>; };
   if (t >= S("ans2") && t < S("ten")) el.push(comment(S("ans2") + 0.05));
   if (t >= S("ten") && t < S("list")) { const n = Math.min(10, Math.max(1, Math.floor((t - S("ten") - 0.12) / 0.12) + 1)), up = t >= S("ten2"), k = pop(f, up ? S("ten2") : S("ten"));
     el.push(<div key="tn" style={{ ...st, position: "absolute", top: 210, left: 0, right: 0, transform: `scale(${up ? 0.7 + 0.3 * k : k})` }}><div style={{ fontSize: 270, lineHeight: 0.95, color: "#ffd84a", WebkitTextStroke: "14px #241726", paintOrder: "stroke fill" }}>{n}</div>
@@ -182,7 +177,7 @@ export const Samolet: React.FC = () => {
         {layersAt(f).map((l) => <ShotView key="base" id={l.id} kit={kit} alpha={l.alpha} />)}
       </AbsoluteFill>
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
-      <WordCaptions stroke={12} size={80} words={CAPS} hide={[[CARD_AT, 1e9], [sceneAt("attn"), sceneAt("fly")], [COUNT_AT - 0.27, COUNT_AT + 1]]} />
+      <WordCaptions stroke={12} size={80} words={CAPS} hide={[[CARD_AT, 1e9], [sceneAt("attn"), sceneAt("fly")]]} />
       <Quiz />
       <EndCard />
     </AbsoluteFill>
