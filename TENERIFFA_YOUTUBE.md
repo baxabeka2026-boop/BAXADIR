@@ -59,3 +59,13 @@ Ultra-detailed cinematic vertical YouTube Shorts cover, 9:16, 1080x1920. A foggy
 ## Yuklash
 
 Yakshanba, 27-dekabr 2026, Toshkent 18:30 (Berlin 14:30).
+
+## Mahkamlangan izoh (Pinned comment)
+
+```
+Vier Spuren, eine Katastrophe: die Zeit, die Worte, das Pfeifen, die Frage. Welche war für dich die entscheidende? 👇
+```
+
+## Studio sozlamalari
+
+Toifa: Образование. Til: Немецкий. Bolalar uchun: yo'q. Yakuniy ekran: 2:52 dan boshlab obuna tugmasi va oxirgi video.
