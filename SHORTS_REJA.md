@@ -5,7 +5,7 @@
 | Überlingen 2002 | tayyor, oxirida thumbnail bor | juma 25.12, 18:30 |
 | Eschede 1998 | video tayyor, thumbnail rasmi kutilyapti | shanba 26.12, 18:30 |
 | (uzun video) Teneriffa 1977 | tayyor, thumbnail rasmi kutilyapti | yakshanba 27.12, 18:30 |
-| Bad Aibling 2016 | matn tayyor, ovoz kutilyapti | dushanba 28.12, 20:00 |
+| Bad Aibling 2016 | video tayyor (50 s), 9:16 thumbnail rasmi kutilyapti | dushanba 28.12, 20:00 |
 | Teneriffa 1977 | matn tayyor, ovoz kutilyapti | seshanba 29.12, 20:00 |
 | Lathen 2006 | uzun video ovozi kutilyapti, Shorts undan keyin | - |
 
@@ -76,3 +76,25 @@ Text, spelled exactly as written: at the top, huge heavy white sans-serif capita
 
 High contrast, cold blue tones against warm headlights. Keep all text away from the edges and keep the bottom 15 percent free of text. No blood, no wreckage, no visible faces, no logos, no other text, no watermark.
 ```
+
+## Bad Aibling Shorts: YouTube ma'lumotlari
+
+Nomi: `Ein Handyspiel. Dann ein Fehler. 12 Tote | Bad Aibling 2016`
+
+Tavsif:
+```
+Bad Aibling, 9. Februar 2016: Ein Gleis, zwei Züge, ein rotes Signal. Der Fahrdienstleiter schaltet das Ersatzsignal Zs 1 ein. Kurz darauf stoßen zwei Regionalzüge frontal zusammen. 12 Menschen sterben.
+
+Wer trägt die Schuld: der Mensch oder das System? Schreib es in die Kommentare.
+
+Die ganze Geschichte: im langen Video auf unserem Kanal.
+Abonniere Die Sekunde Davor für neue 3D-Rekonstruktionen.
+
+3D-Rekonstruktion, vereinfachte Darstellung.
+
+#shorts #BadAibling #Zugunglück
+```
+
+Teglar: `Bad Aibling, Zugunglück Bad Aibling, Bad Aibling 2016, Zugunglück, Eisenbahnunfall, Ersatzsignal, Zs 1, Fahrdienstleiter, Stellwerk, Meridian, Mangfalltalbahn, Zugunfall Deutschland, Bahnunglück, Frontalzusammenstoß, 3D Rekonstruktion, Unglücke Deutschland, Katastrophen Doku, Doku deutsch, Die Sekunde Davor`
+
+Biriktirilgan izoh: `Mensch oder System: Wer trägt für dich die Schuld? Das lange Video findest du auf unserem Kanal.`
