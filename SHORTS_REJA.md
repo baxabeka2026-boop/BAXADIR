@@ -14,9 +14,11 @@
 ```
 [leise, unheilvoll] Dichter Nebel. Eine Startbahn. Zwei Jumbojets.
 
-[ernst] Teneriffa, 27. März 1977. Eine Boeing 747 beschleunigt. Vor ihr, unsichtbar im Nebel, rollt eine zweite.
+[ernst] Teneriffa, 27. März 1977. Eine Boeing 747 der KLM steht am Ende der Bahn. Vor ihr, unsichtbar im Nebel, rollt eine zweite: die Pan Am.
 
-[angespannt] Der Lotse sieht nichts. Im Funk: nur ein Pfeifen.
+[angespannt] Der Lotse sieht nichts. Ein Bodenradar gibt es nicht. Eine Startfreigabe auch nicht. Trotzdem löst der Kapitän die Bremsen.
+
+[schneller, panisch] Die Pan Am funkt: „Wir rollen noch auf der Startbahn!" [gedrückt] Bei der KLM kommt nur ein Pfeifen an.
 
 [eindringlich] Da fragt der Flugingenieur: „Ist er denn nicht runter, der Pan American?"
 
@@ -24,7 +26,7 @@
 
 [gedrückt, langsam] Rund 15 Sekunden später sterben 583 Menschen.
 
-[nachdenklich, fragend] Sein Verdacht war richtig. Warum hörte niemand auf ihn? Und hättest du noch einmal gefragt?
+[nachdenklich, fragend] Sein Verdacht war richtig. Warum hörte niemand auf ihn? Und hättest du deinem Kapitän widersprochen?
 
 [ruhig, direkt] Die ganze Geschichte im langen Video auf unserem Kanal. Abonnier „Die Sekunde Davor".
 ```
@@ -32,19 +34,21 @@
 ## Bad Aibling Shorts: ovoz matni (25.12 qayta yozildi: tomoshabin izohi bo'yicha, Zs 1 miltillamaydi)
 
 ```
-[leise, unheilvoll] Er spielt auf seinem Handy. Minuten später sterben zwölf Menschen.
+[leise, unheilvoll] Ein Mann spielt auf seinem Handy. Minuten später sterben zwölf Menschen.
 
 [ernst] Bad Aibling, 9. Februar 2016. Ein Gleis. Zwei Züge.
 
-[angespannt] Das Signal steht auf Rot. Doch der Mann im Stellwerk glaubt, die Strecke sei frei.
+[angespannt] Das Signal steht auf Rot. Die Technik verweigert die Fahrt. Doch der Mann im Stellwerk glaubt, die Strecke sei frei.
 
-[eindringlich] Er schaltet das Ersatzsignal ein: drei weiße Lichter. Der Zug darf trotz Rot fahren.
+[eindringlich] Er schaltet das Ersatzsignal ein: drei weiße Lichter. Damit darf der Zug trotz Rot fahren. Der Lokführer fährt los.
 
-[schneller, panisch] Dann bemerkt er den Fehler. Notruf! [geschockt] Falsche Taste!
+[flüsternd] Aus der anderen Richtung kommt der zweite Zug. Dazwischen: eine Kurve.
 
-[gedrückt, langsam] Die Lokführer hören nichts.
+[schneller, panisch] Dann bemerkt der Mann seinen Fehler. Notruf! [geschockt] Falsche Taste!
 
-[nachdenklich, fragend] Warum konnte ein einziger Mensch ein rotes Signal überstimmen?
+[gedrückt, langsam] Die Lokführer hören nichts. In der Kurve stoßen die Züge frontal zusammen.
+
+[nachdenklich, fragend] Warum konnte ein einziger Mensch ein rotes Signal überstimmen? Wer trägt die Schuld: der Mensch oder das System?
 
 [ruhig, direkt] Die ganze Geschichte im langen Video auf unserem Kanal. Abonnier „Die Sekunde Davor".
 ```

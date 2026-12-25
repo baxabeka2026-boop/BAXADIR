@@ -40,8 +40,8 @@ Foydalanuvchi (2026-12-19): har bir thumbnail kanal uslubida (namuna: `football-
 
 ## Shorts uzunligi - HAR DOIM
 
-Foydalanuvchi (2026-12-25): Shorts 1 daqiqaga yetmasin. "Die Sekunde Davor" Shorts: ovoz bilan 35-40 s (~80 so'z),
-oxiridagi 2 s thumbnail bilan ham 60 s dan ancha kam. MP3 kelganda uzunligini tekshiring.
+Foydalanuvchi (2026-12-25): Shorts 50 soniya - 1 daqiqa atrofida bo'lsin, lekin 1 daqiqaga yetmasin.
+"Die Sekunde Davor" Shorts: ovoz ~50-54 s (~115-122 so'z), oxiridagi 2 s thumbnail bilan 53-58 s. MP3 kelganda uzunligini tekshiring.
 
 ## Video oxirida thumbnail - HAR DOIM
 
