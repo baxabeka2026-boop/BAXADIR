@@ -39,7 +39,7 @@ Style: deep blue night with moonlight on the metal, high contrast, dramatic ligh
 ```
 Create a YouTube thumbnail image, landscape 16:9 aspect ratio (1920x1080). Photorealistic cinematic 3D render.
 
-Scene: a single railway track curves through a dark snowy forest in Bavaria just before dawn, light fog, overhead wires. On the right, very large and close, a modern blue and white regional train with warm lit windows seen diagonally from the front, its headlights shining into the fog. Further along the same track, coming out of the curve, the bright headlights of a second train move straight towards it. They have not met yet. Beside the track a railway signal glows red.
+Scene: a single railway track curves through a dark winter forest in Bavaria just before dawn, no snow, light fog, overhead wires. On the right, very large and close, a modern blue and white regional train with warm lit windows seen diagonally from the front, its headlights shining into the fog. Further along the same track, coming out of the curve, the bright headlights of a second train move straight towards it. They have not met yet. Beside the track a railway signal glows red.
 
 Graphics: a thick bright red ellipse outline around the headlights of the second train, and one bold curved red arrow pointing from the title to the ellipse.
 
