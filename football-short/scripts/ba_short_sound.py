@@ -80,7 +80,7 @@ add(C["toll"] + .25, pluck(220, 3), db(-20)); add(C["toll"] + .25, pluck(261.6, 
 # questions
 d = seg("why", "who"); add(C["why"], fade(hum(d), .1, .1), db(-26))
 for j, (at, f) in enumerate(((C["why"] + .1, 220.0), (C["why"] + 1.2, 261.6), (C["why"] + 2.4, 246.9), (C["who"] + .1, 196.0))): add(at, pluck(f), db(-18), (-.25, .25)[j % 2])
-add(Q["man"] - .1, whoosh(.4), db(-14), -.4); add(Q["man"] + .15, norm(thump()), db(-6), -.2); add(Q["sys"] - .1, whoosh(.4), db(-14), .4); add(Q["sys"] + .15, norm(thump()), db(-6), .2); add(Q["sys"] + .2, pluck(174.6), db(-17))
+add(C["who"] + .02, whoosh(.45), db(-14), -.4); add(C["who"] + .2, whoosh(.45), db(-15), .4); add(Q["man"], norm(thump()), db(-5), -.2); add(Q["sys"], norm(thump()), db(-5), .2); add(Q["sys"] + .2, pluck(174.6), db(-17))
 # long video, subscribe
 add(C["long"] - .25, whoosh(.55), db(-15)); add(C["long"] + .1, boom(1.2, 55), db(-16)); add(C["sub"] - .2, whoosh(.45), db(-18))
 add(Q["click"], norm(bp(noise(.03), 1500, 6000) * np.exp(-T(.03) * 200)), db(-10))

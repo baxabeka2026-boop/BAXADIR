@@ -65,25 +65,27 @@ export const TollScene: React.FC<{ t: number }> = ({ t }) => (
 
 /** human or system: the question as a split screen */
 export const WhoScene: React.FC<{ t: number; man: number; sys: number }> = ({ t, man, sys }) => {
-  const a = pop(t, man, 0.35), b = pop(t, sys, 0.35), q = pop(t, 0.1, 0.35);
+  const a = pop(t, 0.12, 0.4), b = pop(t, 0.3, 0.4), q = pop(t, 0.45, 0.35), dA = 0.72 * (1 - ramp(t, man, man + 0.22)), dB = 0.72 * (1 - ramp(t, sys, sys + 0.22)), za = 1 + 0.08 * pop(t, man, 0.3), zb = 1 + 0.08 * pop(t, sys, 0.3);
   return (
     <svg viewBox="0 0 1080 1920" width="1080" height="1920" style={{ position: "absolute", inset: 0, background: BG, fontFamily: FONT }}>
       <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5a3a12" /><stop offset="1" stopColor="#140c04" /></linearGradient><linearGradient id="bs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#050c16" /><stop offset="1" stopColor="#143a66" /></linearGradient></defs>
       <g transform={`translate(${-600 * (1 - a)} 0)`}>
         <path d="M0 0 L620 0 L460 1920 L0 1920 Z" fill="url(#bm)" />
-        <g transform="translate(262 760) scale(1.12)">
+        <g transform={`translate(262 760) scale(${1.12 * za})`}>
           <path d="M-170 250 C-170 110 -90 78 0 78 C90 78 170 110 170 250 Z" fill="#5f7f9e" /><path d="M-60 84 L0 170 L60 84 L36 250 L-36 250 Z" fill="#2b3947" /><path d="M-14 104 L14 104 L20 200 L0 222 L-20 200 Z" fill="#8c1f2b" /><rect x={-36} y={40} width={72} height={60} rx={24} fill="#d9a98a" />
           <ellipse cx={0} cy={-34} rx={88} ry={104} fill="#e3b596" /><path d="M-92 -40 C-98 -172 98 -172 92 -40 C70 -94 -40 -100 -92 -40 Z" fill="#3b2a1e" /><circle cx={-32} cy={-28} r={10} fill="#1a1a1a" /><circle cx={32} cy={-28} r={10} fill="#1a1a1a" /><path d="M-20 34 C-8 26 8 26 20 34" stroke="#5a2520" strokeWidth={8} fill="none" strokeLinecap="round" />
           <g transform="translate(96 168) rotate(14)"><rect x={-34} y={-62} width={68} height={124} rx={12} fill="#10141a" /><rect x={-27} y={-52} width={54} height={104} rx={5} fill="#6a35e0" />{[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={-14 + (i % 2) * 28} cy={-32 + Math.floor(i / 2) * 30} r={9} fill={["#ffd23f", "#ff4d6d", "#45b6ff", "#3fe0a0", "#ff8c42", "#ffd23f"][i]} />)}</g>
         </g>
         <text x={262} y={470} textAnchor="middle" fill="#fff" fontSize={82} fontWeight={900}>MENSCH</text>
+        <path d="M0 0 L640 0 L480 1920 L0 1920 Z" fill="#04080d" opacity={dA} />
       </g>
       <g transform={`translate(${600 * (1 - b)} 0)`}>
         <path d="M640 0 L1080 0 L1080 1920 L480 1920 Z" fill="url(#bs)" />
-        <g transform="translate(822 790)"><rect x={-13} y={150} width={26} height={190} fill="#6a727b" /><rect x={-104} y={-220} width={208} height={380} rx={26} fill="#0a0d11" stroke="#8d9aa8" strokeWidth={6} /><circle cy={-130} r={78} fill={RED} opacity={0.22} /><circle cy={-130} r={46} fill="#ff4a3a" /><circle cy={-22} r={38} fill="#16241b" />{[[0, 58], [-44, 116], [44, 116]].map(([x, y]) => <g key={x}><circle cx={x} cy={y} r={32} fill="#fff" opacity={0.2} /><circle cx={x} cy={y} r={18} fill="#fff" /></g>)}</g>
+        <g transform={`translate(822 790) scale(${zb})`}><rect x={-13} y={150} width={26} height={190} fill="#6a727b" /><rect x={-104} y={-220} width={208} height={380} rx={26} fill="#0a0d11" stroke="#8d9aa8" strokeWidth={6} /><circle cy={-130} r={78} fill={RED} opacity={0.22} /><circle cy={-130} r={46} fill="#ff4a3a" /><circle cy={-22} r={38} fill="#16241b" />{[[0, 58], [-44, 116], [44, 116]].map(([x, y]) => <g key={x}><circle cx={x} cy={y} r={32} fill="#fff" opacity={0.2} /><circle cx={x} cy={y} r={18} fill="#fff" /></g>)}</g>
         <text x={838} y={470} textAnchor="middle" fill="#fff" fontSize={82} fontWeight={900}>SYSTEM</text>
+        <path d="M640 0 L1080 0 L1080 1920 L480 1920 Z" fill="#04080d" opacity={dB} />
       </g>
-      <path d="M630 0 L470 1920" stroke="#fff" strokeWidth={10} opacity={a} />
+      <path d="M630 0 L470 1920" stroke="#fff" strokeWidth={10} opacity={Math.min(1, a)} />
       <g transform={`translate(545 ${lerpY(a)}) scale(${q * (1.35 - 0.35 * Math.min(1, a))}) rotate(${Math.sin(t * 5) * 4})`}><circle r={104} fill="#fff" /><text y={56} textAnchor="middle" fill="#0a0f14" fontSize={168} fontWeight={900}>?</text></g>
     </svg>
   );
