@@ -38,6 +38,11 @@ Foydalanuvchi (2026-12-19): har bir thumbnail kanal uslubida (namuna: `football-
 - **asosiy obyekt qizil doira (ellips) bilan belgilanadi + qizil strelka** sarlavhadan unga qarab;
 - pastda logo (LogoMark) + "JOY YIL" mono shriftda. Kod: `football-short/src/videos/lathen/Brand.tsx`, render: `node scripts/thumb_still.mjs <CompId> <out.jpg>`.
 
+## Shorts uzunligi - HAR DOIM
+
+Foydalanuvchi (2026-12-25): Shorts 1 daqiqaga yetmasin. "Die Sekunde Davor" Shorts: ovoz bilan 35-40 s (~80 so'z),
+oxiridagi 2 s thumbnail bilan ham 60 s dan ancha kam. MP3 kelganda uzunligini tekshiring.
+
 ## Video oxirida thumbnail - HAR DOIM
 
 Foydalanuvchi (2026-12-23): thumbnail rasmni o'zi yuboradi; **har bir video oxiriga o'sha rasm 2 soniyaga qo'yiladi**:
