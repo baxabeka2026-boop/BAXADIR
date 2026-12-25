@@ -37,16 +37,13 @@ Style: deep blue night with moonlight on the metal, high contrast, dramatic ligh
 ## 3. Bad Aibling 2016
 
 ```
-Create a YouTube thumbnail image, landscape 16:9 aspect ratio (1920x1080). Photorealistic cinematic 3D render.
+Create a YouTube thumbnail, landscape 16:9 aspect ratio (1920x1080). It must look like a real photograph: ultra photorealistic, shot on a full-frame DSLR with a 135mm lens at f/2.8, natural film grain, true-to-life metal, glass and wet rails, real light and shadow. Not a cartoon, not an illustration, not a video game look.
 
-Scene: a single railway track curves through a dark winter forest in Bavaria just before dawn, no snow, light fog, overhead wires. On the right, very large and close, a modern blue and white regional train with warm lit windows seen diagonally from the front, its headlights shining into the fog. Further along the same track, coming out of the curve, the bright headlights of a second train move straight towards it. They have not met yet. Beside the track a railway signal glows red.
+Scene: just before dawn in February in Bavaria, blue hour, light fog, bare brown grass, no snow. A single railway track with overhead wires curves through a dark spruce forest. On the right, very large and close, a modern white regional train with a dark blue stripe and warm lit windows, seen diagonally from the front, its headlights shining into the fog. Further along the SAME track, coming out of the curve, the bright headlights of a second train come straight towards it. They have not met yet. Beside the track stands a German railway signal showing one steady red light and, below it, three small white lights arranged in a triangle.
 
-Graphics: a thick bright red ellipse outline around the headlights of the second train, and one bold curved red arrow pointing from the title to the ellipse.
+Graphics on top of the photo: one thick bright red ellipse outline around the headlights of the second train, and one bold curved red arrow pointing from the title to the ellipse.
 
-Text, spelled exactly like this:
-- Left side, huge bold white sans-serif capitals in two lines: "NUR EIN GLEIS."
-- Below it, a solid red rectangle with bold white text: "12 TOTE · 2 ZÜGE"
-- Bottom left, small white monospaced text: "BAD AIBLING 2016"
+Text, spelled exactly as written: on the left side, huge heavy white sans-serif capital letters in two lines: "NUR EIN GLEIS." Directly below it a solid red rectangle with bold white text: "12 TOTE · 2 ZÜGE". At the bottom left, small white monospaced text: "BAD AIBLING 2016".
 
-Style: dark blue morning light against warm yellow windows, high contrast, volumetric light in the fog, sharp details. Dark left side so the text is easy to read. Keep all text and graphics away from the edges. No logos, no people, no crash, no fire, no other text, no watermark.
+Dark left side so the text is easy to read, high contrast, cold blue tones against warm windows. Keep all text and graphics away from the edges. No people, no crash, no fire, no blood, no logos, no other text, no watermark.
 ```
