@@ -1,0 +1,722 @@
+[
+{
+"seg": "hook",
+"text": "Ein",
+"start": 0,
+"end": 0.206
+},
+{
+"seg": "hook",
+"text": "Mann",
+"start": 0.206,
+"end": 0.456
+},
+{
+"seg": "hook",
+"text": "spielt",
+"start": 0.456,
+"end": 0.795
+},
+{
+"seg": "hook",
+"text": "auf",
+"start": 0.795,
+"end": 1.001
+},
+{
+"seg": "hook",
+"text": "seinem",
+"start": 1.001,
+"end": 1.34
+},
+{
+"seg": "hook",
+"text": "Handy.",
+"start": 1.34,
+"end": 1.68
+},
+{
+"seg": "toll0",
+"text": "Minuten",
+"start": 1.96,
+"end": 2.439
+},
+{
+"seg": "toll0",
+"text": "später",
+"start": 2.439,
+"end": 2.863
+},
+{
+"seg": "toll0",
+"text": "sterben",
+"start": 2.863,
+"end": 3.342
+},
+{
+"seg": "toll0",
+"text": "zwölf",
+"start": 3.342,
+"end": 3.709
+},
+{
+"seg": "toll0",
+"text": "Menschen.",
+"start": 3.709,
+"end": 4.3
+},
+{
+"seg": "date",
+"text": "Bad Aibling,",
+"start": 4.94,
+"end": 5.65
+},
+{
+"seg": "date",
+"text": "9. Februar",
+"start": 5.8,
+"end": 6.985
+},
+{
+"seg": "date",
+"text": "2016.",
+"start": 6.985,
+"end": 7.66
+},
+{
+"seg": "track",
+"text": "Ein",
+"start": 8.17,
+"end": 8.415
+},
+{
+"seg": "track",
+"text": "Gleis.",
+"start": 8.415,
+"end": 8.82
+},
+{
+"seg": "track",
+"text": "Zwei",
+"start": 9.06,
+"end": 9.409
+},
+{
+"seg": "track",
+"text": "Züge.",
+"start": 9.409,
+"end": 9.82
+},
+{
+"seg": "red",
+"text": "Das",
+"start": 10.05,
+"end": 10.277
+},
+{
+"seg": "red",
+"text": "Signal",
+"start": 10.277,
+"end": 10.652
+},
+{
+"seg": "red",
+"text": "steht",
+"start": 10.652,
+"end": 10.977
+},
+{
+"seg": "red",
+"text": "auf",
+"start": 10.977,
+"end": 11.204
+},
+{
+"seg": "red",
+"text": "Rot.",
+"start": 11.204,
+"end": 11.48
+},
+{
+"seg": "tech",
+"text": "Die",
+"start": 11.65,
+"end": 11.859
+},
+{
+"seg": "tech",
+"text": "Technik",
+"start": 11.859,
+"end": 12.249
+},
+{
+"seg": "tech",
+"text": "verweigert",
+"start": 12.249,
+"end": 12.776
+},
+{
+"seg": "tech",
+"text": "die",
+"start": 12.776,
+"end": 12.985
+},
+{
+"seg": "tech",
+"text": "Fahrt.",
+"start": 12.985,
+"end": 13.33
+},
+{
+"seg": "man",
+"text": "Doch",
+"start": 13.57,
+"end": 13.795
+},
+{
+"seg": "man",
+"text": "der",
+"start": 13.795,
+"end": 13.98
+},
+{
+"seg": "man",
+"text": "Mann",
+"start": 13.98,
+"end": 14.205
+},
+{
+"seg": "man",
+"text": "im",
+"start": 14.205,
+"end": 14.349
+},
+{
+"seg": "man",
+"text": "Stellwerk",
+"start": 14.349,
+"end": 14.775
+},
+{
+"seg": "man",
+"text": "glaubt,",
+"start": 14.775,
+"end": 15.12
+},
+{
+"seg": "man",
+"text": "die",
+"start": 15.12,
+"end": 15.305
+},
+{
+"seg": "man",
+"text": "Strecke",
+"start": 15.305,
+"end": 15.65
+},
+{
+"seg": "man",
+"text": "sei",
+"start": 15.65,
+"end": 15.835
+},
+{
+"seg": "man",
+"text": "frei.",
+"start": 15.835,
+"end": 16.1
+},
+{
+"seg": "zs",
+"text": "Er",
+"start": 16.27,
+"end": 16.44
+},
+{
+"seg": "zs",
+"text": "schaltet",
+"start": 16.44,
+"end": 16.894
+},
+{
+"seg": "zs",
+"text": "das",
+"start": 16.894,
+"end": 17.112
+},
+{
+"seg": "zs",
+"text": "Ersatzsignal",
+"start": 17.112,
+"end": 17.755
+},
+{
+"seg": "zs",
+"text": "ein:",
+"start": 17.755,
+"end": 18.02
+},
+{
+"seg": "zs",
+"text": "drei",
+"start": 18.27,
+"end": 18.568
+},
+{
+"seg": "zs",
+"text": "weiße",
+"start": 18.568,
+"end": 18.919
+},
+{
+"seg": "zs",
+"text": "Lichter.",
+"start": 18.919,
+"end": 19.43
+},
+{
+"seg": "darf",
+"text": "Damit",
+"start": 19.58,
+"end": 19.899
+},
+{
+"seg": "darf",
+"text": "darf",
+"start": 19.899,
+"end": 20.169
+},
+{
+"seg": "darf",
+"text": "der",
+"start": 20.169,
+"end": 20.391
+},
+{
+"seg": "darf",
+"text": "Zug",
+"start": 20.391,
+"end": 20.614
+},
+{
+"seg": "darf",
+"text": "trotz",
+"start": 20.614,
+"end": 20.932
+},
+{
+"seg": "darf",
+"text": "Rot",
+"start": 20.932,
+"end": 21.155
+},
+{
+"seg": "darf",
+"text": "fahren.",
+"start": 21.155,
+"end": 21.57
+},
+{
+"seg": "go",
+"text": "Der",
+"start": 21.82,
+"end": 22.043
+},
+{
+"seg": "go",
+"text": "Lokführer",
+"start": 22.043,
+"end": 22.558
+},
+{
+"seg": "go",
+"text": "fährt",
+"start": 22.558,
+"end": 22.878
+},
+{
+"seg": "go",
+"text": "los.",
+"start": 22.878,
+"end": 23.15
+},
+{
+"seg": "other",
+"text": "Aus",
+"start": 23.35,
+"end": 23.542
+},
+{
+"seg": "other",
+"text": "der",
+"start": 23.542,
+"end": 23.734
+},
+{
+"seg": "other",
+"text": "anderen",
+"start": 23.734,
+"end": 24.092
+},
+{
+"seg": "other",
+"text": "Richtung",
+"start": 24.092,
+"end": 24.493
+},
+{
+"seg": "other",
+"text": "kommt",
+"start": 24.493,
+"end": 24.768
+},
+{
+"seg": "other",
+"text": "der",
+"start": 24.768,
+"end": 24.96
+},
+{
+"seg": "other",
+"text": "zweite",
+"start": 24.96,
+"end": 25.276
+},
+{
+"seg": "other",
+"text": "Zug.",
+"start": 25.276,
+"end": 25.51
+},
+{
+"seg": "curve",
+"text": "Dazwischen:",
+"start": 25.6,
+"end": 26.352
+},
+{
+"seg": "curve",
+"text": "eine",
+"start": 26.352,
+"end": 26.686
+},
+{
+"seg": "curve",
+"text": "Kurve.",
+"start": 26.686,
+"end": 27.14
+},
+{
+"seg": "err",
+"text": "Dann",
+"start": 27.3,
+"end": 27.518
+},
+{
+"seg": "err",
+"text": "bemerkt",
+"start": 27.518,
+"end": 27.853
+},
+{
+"seg": "err",
+"text": "der",
+"start": 27.853,
+"end": 28.032
+},
+{
+"seg": "err",
+"text": "Mann",
+"start": 28.032,
+"end": 28.25
+},
+{
+"seg": "err",
+"text": "seinen",
+"start": 28.25,
+"end": 28.545
+},
+{
+"seg": "err",
+"text": "Fehler.",
+"start": 28.545,
+"end": 28.88
+},
+{
+"seg": "call",
+"text": "Notruf!",
+"start": 29.06,
+"end": 29.62
+},
+{
+"seg": "call",
+"text": "Falsche",
+"start": 29.72,
+"end": 30.187
+},
+{
+"seg": "call",
+"text": "Taste!",
+"start": 30.187,
+"end": 30.6
+},
+{
+"seg": "deaf",
+"text": "Die",
+"start": 30.7,
+"end": 30.933
+},
+{
+"seg": "deaf",
+"text": "Lokführer",
+"start": 30.933,
+"end": 31.47
+},
+{
+"seg": "deaf",
+"text": "hören",
+"start": 31.47,
+"end": 31.804
+},
+{
+"seg": "deaf",
+"text": "nichts.",
+"start": 31.804,
+"end": 32.24
+},
+{
+"seg": "hit",
+"text": "In",
+"start": 32.4,
+"end": 32.582
+},
+{
+"seg": "hit",
+"text": "der",
+"start": 32.582,
+"end": 32.815
+},
+{
+"seg": "hit",
+"text": "Kurve",
+"start": 32.815,
+"end": 33.149
+},
+{
+"seg": "hit",
+"text": "stoßen",
+"start": 33.149,
+"end": 33.533
+},
+{
+"seg": "hit",
+"text": "die",
+"start": 33.533,
+"end": 33.766
+},
+{
+"seg": "hit",
+"text": "Züge",
+"start": 33.766,
+"end": 34.049
+},
+{
+"seg": "hit",
+"text": "frontal",
+"start": 34.049,
+"end": 34.484
+},
+{
+"seg": "hit",
+"text": "zusammen.",
+"start": 34.484,
+"end": 35.02
+},
+{
+"seg": "why",
+"text": "Warum",
+"start": 36.2,
+"end": 36.535
+},
+{
+"seg": "why",
+"text": "konnte",
+"start": 36.535,
+"end": 36.92
+},
+{
+"seg": "why",
+"text": "ein",
+"start": 36.92,
+"end": 37.154
+},
+{
+"seg": "why",
+"text": "einziger",
+"start": 37.154,
+"end": 37.641
+},
+{
+"seg": "why",
+"text": "Mensch",
+"start": 37.641,
+"end": 38.026
+},
+{
+"seg": "why",
+"text": "ein",
+"start": 38.026,
+"end": 38.26
+},
+{
+"seg": "why",
+"text": "rotes",
+"start": 38.26,
+"end": 38.595
+},
+{
+"seg": "why",
+"text": "Signal",
+"start": 38.595,
+"end": 38.98
+},
+{
+"seg": "why",
+"text": "überstimmen?",
+"start": 38.98,
+"end": 39.67
+},
+{
+"seg": "who",
+"text": "Wer",
+"start": 39.92,
+"end": 40.131
+},
+{
+"seg": "who",
+"text": "trägt",
+"start": 40.131,
+"end": 40.434
+},
+{
+"seg": "who",
+"text": "die",
+"start": 40.434,
+"end": 40.645
+},
+{
+"seg": "who",
+"text": "Schuld:",
+"start": 40.645,
+"end": 41.04
+},
+{
+"seg": "who",
+"text": "der",
+"start": 41.34,
+"end": 41.547
+},
+{
+"seg": "who",
+"text": "Mensch",
+"start": 41.547,
+"end": 41.89
+},
+{
+"seg": "who",
+"text": "oder",
+"start": 42.12,
+"end": 42.364
+},
+{
+"seg": "who",
+"text": "das",
+"start": 42.364,
+"end": 42.565
+},
+{
+"seg": "who",
+"text": "System?",
+"start": 42.565,
+"end": 42.94
+},
+{
+"seg": "long",
+"text": "Die",
+"start": 43.38,
+"end": 43.578
+},
+{
+"seg": "long",
+"text": "ganze",
+"start": 43.578,
+"end": 43.862
+},
+{
+"seg": "long",
+"text": "Geschichte",
+"start": 43.862,
+"end": 44.36
+},
+{
+"seg": "long",
+"text": "im",
+"start": 44.36,
+"end": 44.515
+},
+{
+"seg": "long",
+"text": "langen",
+"start": 44.515,
+"end": 44.842
+},
+{
+"seg": "long",
+"text": "Video",
+"start": 44.842,
+"end": 45.126
+},
+{
+"seg": "long",
+"text": "auf",
+"start": 45.126,
+"end": 45.323
+},
+{
+"seg": "long",
+"text": "unserem",
+"start": 45.323,
+"end": 45.693
+},
+{
+"seg": "long",
+"text": "Kanal.",
+"start": 45.693,
+"end": 46.02
+},
+{
+"seg": "sub",
+"text": "Abonnier",
+"start": 46.22,
+"end": 46.744
+},
+{
+"seg": "sub",
+"text": "Die",
+"start": 46.744,
+"end": 46.995
+},
+{
+"seg": "sub",
+"text": "Sekunde",
+"start": 46.995,
+"end": 47.465
+},
+{
+"seg": "sub",
+"text": "Davor.",
+"start": 47.465,
+"end": 47.88
+}
+]

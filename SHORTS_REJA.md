@@ -62,3 +62,17 @@ Graphics: a thick bright red ellipse outline around the crack, and one bold curv
 Text, spelled exactly: top, huge bold white sans-serif capitals in two lines "EIN RISS." Below it a solid red rectangle with bold white text "101 TOTE · 200 KM/H". Under it small white monospaced text "ESCHEDE 1998".
 High contrast, cold steel blue and warm orange. Keep the bottom 20 percent free of text and all text away from the edges. No logos, no people, no wreckage, no other text, no watermark.
 ```
+
+## Bad Aibling Shorts: thumbnail prompt (9:16, fotorealistik)
+
+```
+Create a vertical YouTube Shorts cover, 9:16 aspect ratio (1080x1920). It must look like a real photograph: ultra photorealistic, shot on a full-frame DSLR with a 200mm telephoto lens at f/2.8, natural film grain, true-to-life materials, real light and shadow. Not a cartoon, not an illustration, not a video game look.
+
+Scene: blue hour before sunrise in February in southern Germany, light ground fog, bare brown grass, no snow. A single railway track with wet shiny rails runs through a dark spruce forest in a gentle curve. Two modern white regional trains with a dark blue stripe face each other head-on on the SAME single track, about 60 meters apart, bright white headlights cutting through the fog. In the lower foreground, large and sharp, a man's hand holds a glowing smartphone that shows a colorful puzzle game with gem tiles; the screen lights his fingers in purple. The trains behind are slightly softer but clearly recognizable.
+
+Graphics on top of the photo: one thick bright red ellipse outline around the empty gap between the two trains, and one bold curved red arrow that points from the red label down to that ellipse.
+
+Text, spelled exactly as written: at the top, huge heavy white sans-serif capital letters in two lines: "EIN HANDYSPIEL." Directly below it a solid red rectangle with bold white text: "12 TOTE · 1 GLEIS". Under it, small white monospaced text: "BAD AIBLING 2016".
+
+High contrast, cold blue tones against warm headlights. Keep all text away from the edges and keep the bottom 15 percent free of text. No blood, no wreckage, no visible faces, no logos, no other text, no watermark.
+```

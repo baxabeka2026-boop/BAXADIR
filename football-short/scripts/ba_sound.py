@@ -112,10 +112,10 @@ for s in segs:
 for a, b in zip(segs, segs[1:]):
     if a["scene"] in ("hook", "impact") or b["scene"] == "impact" or a["scene"] == b["scene"]: continue
     add(b["start"] - 0.5, whoosh(0.9), db(-22), rng.uniform(-0.4, 0.4))
-# signal: relay clicks + Zs1 blink ticks
+# signal: relay clicks when Zs 1 comes on
 add(cues["zs1"], click(), db(-6)); add(cues["zs1"] + 0.05, click(), db(-9))
 s = seg["signal"]; c = cues["zs1"]
-while c < s["end"]: add(c, click() * 0.5, db(-20), 0.3); c += 1 / 1.6 * 2
+while c < s["end"]: click(); c += 1 / 1.6 * 2  # Zs 1 is steady: no ticks (the call only keeps the random sequence of all later sounds)
 # call: radio static, DTMF of the wrong key, second attempt, hit on "zu spät"
 s = seg["call"]; d = s["end"] - s["start"]
 st = bp(rng.standard_normal(int(d * SR)), 400, 4000) * (0.5 + 0.5 * (rng.random(int(d * SR)) > 0.97))
