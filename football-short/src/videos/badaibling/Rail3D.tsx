@@ -89,8 +89,7 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = ({ s
     case "signal": {
       W.a.place(SIGNAL_U - 0.0035 + (k > 0.9 ? SPEED * 0.15 * (t - 0.9 * d) ** 2 : 0), 1);
       W.b.place(0.75 - SPEED * t, -1);
-      const blink = k > 0.5 && Math.floor((t * 1.6) % 2) === 0;
-      zsOn(blink);
+      zsOn(k > 0.5); // Zs 1 is a steady light; a blinking one would be Zs 8 (wrong-line running)
       const sp = W.sig.group.position;
       const tg = tangentAt(SIGNAL_U), out = V(-tg.z, 0, tg.x);
       const p = trackAt(SIGNAL_U - 0.0058, 0, 0).addScaledVector(out, lerp(4.2, 3.6, k)).add(V(0, lerp(3.4, 3.8, k), 0));

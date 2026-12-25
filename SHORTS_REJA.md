@@ -29,22 +29,22 @@
 [ruhig, direkt] Die ganze Geschichte im langen Video auf unserem Kanal. Abonnier „Die Sekunde Davor".
 ```
 
-## Bad Aibling Shorts: ovoz matni
+## Bad Aibling Shorts: ovoz matni (25.12 qayta yozildi: tomoshabin izohi bo'yicha, Zs 1 miltillamaydi)
 
 ```
 [leise, unheilvoll] Er spielt auf seinem Handy. Minuten später sterben zwölf Menschen.
 
 [ernst] Bad Aibling, 9. Februar 2016. Ein Gleis. Zwei Züge.
 
-[angespannt] Das Signal steht auf Rot. Das System sagt: Halt! Doch der Mann im Stellwerk glaubt, die Strecke sei frei.
+[angespannt] Das Signal steht auf Rot. Doch der Mann im Stellwerk glaubt, die Strecke sei frei.
 
-[eindringlich] Ein Handgriff, und der Zug darf trotzdem fahren.
+[eindringlich] Er schaltet das Ersatzsignal ein: drei weiße Lichter. Der Zug darf trotz Rot fahren.
 
-[schneller, panisch] Dann bemerkt er den Fehler. Er setzt einen Notruf ab. [geschockt] Falsche Taste!
+[schneller, panisch] Dann bemerkt er den Fehler. Notruf! [geschockt] Falsche Taste!
 
 [gedrückt, langsam] Die Lokführer hören nichts.
 
-[nachdenklich, fragend] Warum konnte ein einziger Mensch das rote Signal aufheben? Und wer trägt die Schuld?
+[nachdenklich, fragend] Warum konnte ein einziger Mensch ein rotes Signal überstimmen?
 
 [ruhig, direkt] Die ganze Geschichte im langen Video auf unserem Kanal. Abonnier „Die Sekunde Davor".
 ```
