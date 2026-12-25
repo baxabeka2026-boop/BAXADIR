@@ -5,6 +5,7 @@ import { PenaltyShort, PENALTY_FRAMES } from "./videos/penalty/Penalty";
 import { Ueberlingen, UEBERLINGEN_FRAMES } from "./videos/ueberlingen/Ueberlingen";
 import { BadAibling, BADAIBLING_FRAMES } from "./videos/badaibling/BadAibling";
 import { BaShotTest } from "./videos/badaibling/ShortRail3D";
+import { BadAiblingShort, BA_SHORT_FRAMES } from "./videos/badaibling/Short";
 import { Thumbnail as UeberlingenThumb } from "./videos/ueberlingen/Thumbnail";
 import { ShotTest as LathenShotTest } from "./videos/lathen/ShotTest";
 import { Lathen, LATHEN_FRAMES } from "./videos/lathen/Lathen";
@@ -32,6 +33,7 @@ export const Root: React.FC = () => (
     <Composition id="BadAibling1080" component={BadAibling} durationInFrames={BADAIBLING_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Lathen4K" component={Lathen} durationInFrames={LATHEN_FRAMES} fps={30} width={3840} height={2160} />
     <Composition id="Lathen1080" component={Lathen} durationInFrames={LATHEN_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="BadAiblingShort" component={BadAiblingShort} durationInFrames={BA_SHORT_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BaShotTest" component={BaShotTest} durationInFrames={32} fps={30} width={540} height={960} />
     <Composition id="BadAiblingThumb" component={BadAiblingThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="UeberlingenThumb2" component={UeberlingenThumb2} durationInFrames={1} fps={30} width={1280} height={720} />
