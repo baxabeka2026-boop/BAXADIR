@@ -1,6 +1,6 @@
 # Archadagi yangi yil chirog'i - "Vaqtni orqaga qaytaramiz"
 
-Holat: **matn tasdig'i kutilmoqda** (2026-12-26, 3-variant). "Tayyorla" deyilmaguncha ovoz ham, video ham qilinmaydi.
+Holat: matn tasdiqlangan ("Qayta tayyorla", 2026-12-26). Ovoz: Gemini TTS, Charon. Tasvir: qoralama 3D; foydalanuvchi haqiqiydek odamlar so'radi.
 Foydalanuvchi talabi: tarix kerak emas; yong'in xavfsizligi o'qituvchisi odamlarga saboq beryotgandek; kuchli hook;
 boshida yonayotgan archa; soat orqaga aylanadi; "bunday bo'lmasligi mumkin edi". Archa tirik emas, bozordan olingan sun'iy archa (suv quyilmaydi).
 9:16, ~70 s. Ovoz: butun matn bitta yaxlit yozuv, o'zbekcha.
