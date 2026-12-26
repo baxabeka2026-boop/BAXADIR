@@ -70,10 +70,10 @@ groove(ST["teach"] + .05, ST["clock3"] - .15)
 for k in range(8): put(MUS, pad([(45, 52, 57), (41, 48, 53), (43, 50, 55), (40, 47, 52)][k % 4], 4.8, 1.), ST["teach"] + k * 4.44, .13) if ST["teach"] + k * 4.44 < ST["clock3"] - 4 else None
 # mistakes: buzz + pop; fixes: ding
 B5 = word("beshta"); [put(SFX, pop(1, 420 + 60 * k), B5 + .11 * k, .22, -.4 + .2 * k) for k in range(5)]
-MIS = [ST["market"], ST["heater"], ST["wire"], ST["strip"], ST["five"]]; FIX = [word("chidamli") + .1, ST["meter"] + .85, word("almashtiring") + .1, ST["outlet"] + 1.2, word("uzing") + .2]
+MIS = [ST["market"], ST["heater"], ST["wire"], ST["strip"], ST["five"]]; FIX = [ST["heater"] - 1.35, ST["meter"] + .85, word("almashtiring") + .1, ST["outlet"] + 1.2, word("uzing") + .2]
 for t in MIS: put(SFX, buzz(), t + .12, .13); put(SFX, whoosh(.28), t - .16, .13)
 for t in FIX: put(SFX, ding(), t, .17)
-for s in ("wide", "label", "clock6", "melt", "meter", "newwire", "outlet", "unplug"): put(SFX, whoosh(.24), ST[s] - .15, .08)
+for s in ("wide", "clock6", "melt", "meter", "newwire", "outlet", "unplug"): put(SFX, whoosh(.24), ST[s] - .15, .08)
 for k in range(5): put(SFX, tick(1, k % 2 == 0), ST["clock6"] + .1 + .28 * k, .16)
 d = EN["melt"] - word("Issiqda"); put(SFX, fade(crackle(d), d * .5, .15), word("Issiqda"), .13)
 put(SFX, filt(noise(.8), 200, 900) * np.sin(np.linspace(0, np.pi, int(.8 * SR))), ST["meter"] + .05, .12)

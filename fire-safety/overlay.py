@@ -60,7 +60,7 @@ def bulb(state):                                                             # c
         if state == 2: d.line([(24 * s, 58 * s), (35 * s, 70 * s), (53 * s, 45 * s)], fill=WHITE, width=9 * s, joint="curve")
         if state == 1: d.line([(38 * s, 40 * s), (38 * s, 62 * s)], fill=WHITE, width=9 * s); d.ellipse((33 * s, 70 * s, 43 * s, 80 * s), fill=WHITE)
     return shadowed(("b", state), draw_sprite(("bulb", state), 76, 94, f))
-MIS = [ST["market"] + .12, ST["heater"] + .12, ST["wire"] + .12, ST["strip"] + .12, ST["five"] + .12]; FIX = [word("chidamli") + .1, ST["meter"] + .85, word("almashtiring") + .1, ST["outlet"] + 1.2, word("uzing") + .2]
+MIS = [ST["market"] + .12, ST["heater"] + .12, ST["wire"] + .12, ST["strip"] + .12, ST["five"] + .12]; FIX = [ST["heater"] - 1.35, ST["meter"] + .85, word("almashtiring") + .1, ST["outlet"] + 1.2, word("uzing") + .2]
 def counter(im, t):
     a, b = word("beshta"), ST["clock3"]; c = ST["final"]
     if a - .05 < t < b: base = a; out = 1 - ease((t - b + .25) / .25) if t > b - .25 else 1
@@ -93,7 +93,6 @@ def frame(f):
     n = {"market": 1, "heater": 2, "wire": 3, "strip": 4, "five": 5}.get(s)
     if n: pill(im, f"{n}-XATO", W / 2, 372, RED, pop((T - .1) / .22))
     if s in ("heater", "wire") and "c" in an: ring(im, *an["c"], 215 if s == "heater" else 190, (T - .5) / .45)
-    if s == "label" and "lab" in an: stamp(im, tick_sprite(66), an["lab"][0] + 130, an["lab"][1] + 20, pop((t - word("chidamli")) / .22))
     if s == "meter" and "a" in an:
         u = ease((T - .75) / .35)
         if u > 0:

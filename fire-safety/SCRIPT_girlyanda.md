@@ -1,5 +1,6 @@
 # Archadagi yangi yil chirog'i - "Vaqtni orqaga qaytaramiz"
 
+2026-12-26: foydalanuvchi so'rovi bilan bozordagi "olovga chidamli" gapi va yorlig'i olib tashlandi (tayyor yozuvdan kesildi, qayta yozilmadi).
 Holat: matn tasdiqlangan ("Qayta tayyorla", 2026-12-26). Ovoz: Gemini TTS, Charon. Tasvir: qoralama 3D; foydalanuvchi haqiqiydek odamlar so'radi.
 Foydalanuvchi talabi: tarix kerak emas; yong'in xavfsizligi o'qituvchisi odamlarga saboq beryotgandek; kuchli hook;
 boshida yonayotgan archa; soat orqaga aylanadi; "bunday bo'lmasligi mumkin edi". Archa tirik emas, bozordan olingan sun'iy archa (suv quyilmaydi).
@@ -10,7 +11,7 @@ boshida yonayotgan archa; soat orqaga aylanadi; "bunday bo'lmasligi mumkin edi".
 Tungi soat uch. Archa yonyapti. Uydagilar esa uxlab yotibdi.
 To'xtang! Vaqtni orqaga qaytaramiz.
 Bunday bo'lmasligi mumkin edi. Bu xonada beshta xato qilingan. Sanab boring: sizning uyingizda nechtasi bor?
-Birinchi xato bozorda qilingan: archani tekshirmay olishgan. Sotuvchidan so'rang: olovga chidamli degan belgisi yoki sertifikati bormi?
+Birinchi xato bozorda qilingan: archani tekshirmay olishgan.
 Kechki soat olti. Ikkinchi xato: archa isitgich yonida. Bu plastik! Issiqda u eriydi va yonib ketishi mumkin. Kamida bir metr nari suring.
 Uchinchi xato: girlyandaning simi yorilgan. Mana shu joy qiziydi va uchqun beradi. Yamamang, almashtiring!
 To'rtinchi xato: bitta uzaytirgichda girlyanda ham, televizor ham, isitgich ham. U bunchasini ko'tarolmaydi, erib ketadi. Isitgichni alohida rozetkaga ulang.
@@ -26,7 +27,7 @@ Xo'sh, sizda nechta xato chiqdi? Izohga yozing. Lekin avval borib, rozetkani tek
 | 0-4 s | 03:00. Archa alangada, tutun shiftga ko'tariladi, eshik ortida oila uxlayapti. Tutun datchigi chinqiradi |
 | 4-7 s | O'qituvchi (o't o'chiruvchi kiyimida) kadrga kirib, qo'lini ko'taradi: olov havoda qotadi. Katta soat orqaga aylanadi, alanga ichiga tortiladi, erigan plastik shoxlar yana butun archaga aylanadi |
 | 7-13 s | O'qituvchi kameraga qaraydi, ekranda "0 / 5" hisoblagichi |
-| 13-45 s | Avval bozor: archa qutisi, belgisi yo'q. Keyin 18:00, xona. Beshta xato: har biri qizil doira bilan belgilanadi, sim va uzaytirgich ichi rentgenda ko'rinadi, tuzatilgach yashil belgi va hisoblagich oshadi |
+| 13-45 s | Avval bozor: archa qutisi olinadi. Keyin 18:00, xona. Beshta xato: har biri qizil doira bilan belgilanadi, sim va uzaytirgich ichi rentgenda ko'rinadi, tuzatilgach yashil belgi va hisoblagich oshadi |
 | 45-52 s | Soat oldinga aylanib yana 03:00 ga keladi. Musiqa to'xtaydi. Qorong'i xona, butun archa, uxlayotgan oila |
 | 52-62 s | Yonsa nima qilish: chiqish, eshikni yopish, 101 |
 | 62-70 s | O'qituvchi rozetkani ko'rsatib, tomoshabinga qosh qoqadi. "Izohga yozing" |
