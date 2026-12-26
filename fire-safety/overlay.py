@@ -53,6 +53,17 @@ def pill(im, s, x, y, col, scale=1., size=58, fg=WHITE):
     if k not in _c:
         f = font(size); tw = int(f.getlength(s)); w, h = tw + 72, size + 42; sp = draw_sprite(k + (0,), w, h, lambda d, q: d.rounded_rectangle((0, 0, w * q - 1, h * q - 1), h * q // 2, fill=col)).copy(); ImageDraw.Draw(sp).text((w / 2, h / 2), s, font=f, fill=fg, anchor="mm"); _c[k] = shadowed(k + (1,), sp)
     stamp(im, _c[k], x, y, scale)
+def card(im, T, press):
+    """the user's own channel: avatar, name, join button, bell"""
+    w, h = 720, 250; q = pop((T - .15) / .28)
+    if q <= .02: return
+    if "card" not in _c:
+        def f(d, s): d.rounded_rectangle((0, 0, w * s - 1, h * s - 1), 54 * s, fill=WHITE)
+        sp = draw_sprite("card0", w, h, f).copy(); av = Image.open(os.path.join(H, "assets", "qutqaruvuz.jpg")).convert("RGB").resize((190, 190), Image.LANCZOS); m = Image.new("L", (380, 380), 0); ImageDraw.Draw(m).ellipse((0, 0, 379, 379), fill=255); sp.paste(av, (30, 30), m.resize((190, 190), Image.LANCZOS)); ImageDraw.Draw(sp).text((250, 78), "QutqaruvUZ", font=font(70), fill=INK, anchor="lm"); _c["card"] = shadowed("cardS", sp)
+        _c["btn"] = draw_sprite("btn0", 320, 88, lambda d, s: d.rounded_rectangle((0, 0, 320 * s - 1, 88 * s - 1), 44 * s, fill=RED)).copy(); ImageDraw.Draw(_c["btn"]).text((160, 44), "A'ZO BO'LING", font=font(40), fill=WHITE, anchor="mm")
+        _c["bell"] = draw_sprite("bell0", 84, 92, lambda d, s: [d.ellipse((36 * s, 2 * s, 48 * s, 14 * s), fill=INK), d.pieslice((14 * s, 8 * s, 70 * s, 64 * s), 180, 360, fill=INK), d.polygon([(14 * s, 35 * s), (70 * s, 35 * s), (74 * s, 64 * s), (82 * s, 72 * s), (2 * s, 72 * s), (10 * s, 64 * s)], fill=INK), d.pieslice((30 * s, 64 * s, 54 * s, 88 * s), 0, 180, fill=INK)])
+    x, y = W / 2, 330; stamp(im, _c["card"], x, y, q)
+    if q > .9: b = 1 - .12 * math.exp(-((press - .05) / .07) ** 2) + .05 * math.sin(press * 9) * (press > .2); stamp(im, _c["btn"], x + 50, y + 48, b); stamp(im, _c["bell"], x + 272, y + 48, 1, 1, 16 * math.sin(press * 26) * math.exp(-press * 2.2) if press > .1 else 0)
 def bulb(state):                                                             # counter lamp: 0 grey, 1 red, 2 green
     col = ((120, 128, 140), RED, GREEN)[state]
     def f(d, s):
@@ -109,9 +120,10 @@ def frame(f):
     if st: pill(im, f"{st[0]}  {st[1]}", W / 2, 300, RED if s == "call" else (24, 84, 200), pop(T / .2), 84 if s == "call" else 70)
     if s == "final" and t > word("Izohga") - .05: bubble(im, W / 2 + 250, 470, pop((t - word("Izohga") + .05) / .25))
     if s == "socket":
-        off = TL["dur"] - .95
+        off = TL["off"]
         if "o" in an and t < off - .3: ring(im, *an["o"], 88, (T - .55) / .4, YEL, 13)
         if t > off: stamp(im, tick_sprite(84), an["o"][0], an["o"][1], pop((t - off) / .2))
+    if s == "sub": card(im, t - ST["sub"], t - word("a'zo"))
     counter(im, t)
     for c in TL["captions"]:
         if c["s"] - .02 <= t < c["e"]: stamp(im, text_sprite(c["t"], 80 if len(c["t"]) < 16 else 72), W / 2, 1325, .8 + .2 * pop((t - c["s"] + .04) / .12)); break

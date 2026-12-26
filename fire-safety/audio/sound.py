@@ -100,8 +100,9 @@ put(SFX, boom(1., 75), ST["door"] + .58, .5); put(SFX, click(1.), ST["door"] + .
 for k, (f1, f2) in enumerate(((697, 1209), (941, 1336), (697, 1209))): x = tt(.11); put(SFX, fade(np.sin(2 * np.pi * f1 * x) + np.sin(2 * np.pi * f2 * x), .004, .01), ST["call"] + .28 + .17 * k, .1)
 put(SFX, filt(siren(1.7), 0, 1500), ST["call"] + .8, .035, .5)
 # ---- 6. ending
-e = DUR - .95; groove(ST["final"] + .02, e - .1, .9); put(SFX, pop(), word("Izohga"), .25); put(SFX, whoosh(.24), ST["socket"] - .14, .1); put(SFX, click(1.2), e, .6)
+e = TL["off"]; groove(ST["final"] + .02, e - .1, .9); put(SFX, pop(), word("Izohga"), .25); put(SFX, whoosh(.24), ST["socket"] - .14, .1); put(SFX, click(1.2), e, .6)
 for m in (57, 64, 69, 73, 76): put(MUS, bell(m, .8, 1.6), e + .05, .1)
+groove(ST["sub"], DUR - .5, .7); put(SFX, whoosh(.24), ST["sub"] - .12, .1); put(SFX, pop(), ST["sub"] + .2, .25); put(SFX, click(1.2), word("a'zo"), .5); [put(SFX, bell(m, .5, .9), word("a'zo") + .16 + .09 * k, .12) for k, m in enumerate((88, 93))]
 # ---- mix: duck under the voice, limit, normalise
 def load(p): w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768; return x[:N] if len(x) >= N else np.pad(x, (0, N - len(x)))
 vo = load(os.path.join(R0, "voice", "voice_final.wav")); hop = 480; e_ = np.sqrt(np.convolve(vo ** 2, np.ones(2400) / 2400, "same"))[::hop]; g = np.where(e_ > .012, 1., 0.); s = np.zeros(len(g)); y = 0.

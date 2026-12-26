@@ -39,3 +39,7 @@ Xo'sh, sizda nechta xato chiqdi? Izohga yozing. Lekin avval borib, rozetkani tek
 - 101 raqami: https://kun.uz/news/2020/09/10/yongin-xavfsizligi-qoidalari-tasdiqlanadi
 - Isitgich faqat devordagi rozetkaga ulanadi, uzaytirgichga emas: https://www.mass.gov/info-details/space-heater-safety
 - Plastikning erishi, yorilgan sim, tokka suv sepmaslik va eshikni yopish: umumiy xavfsizlik qoidalari, alohida manba bilan tekshirilmagan.
+
+## Qo'shimcha (foydalanuvchi so'rovi, 2026-12-26)
+
+Oxirgi gap: "QutqaruvUZ kanaliga a'zo bo'lishni ham unutmang!" (Charon ovozi) va ekranda kanal kartochkasi. Uzunligi 70,5 s.
