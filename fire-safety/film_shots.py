@@ -76,15 +76,15 @@ def room(t, hour, I=0, tf=None, on=True, heat=HBAD, hon=True, big=False, bucket=
 room.people = ()
 EYE = {"stop": 9, "teach": 9, "wide": 16, "meter": 14, "five": 8, "bucket": 12, "run": 8, "door": 3, "call": 8, "final": 9, "socket": 14}
 def bedroom(f, t, fire):
-    show("bed", "dad", "mom", "kid"); quilt(t); DG.default_value = (5 + 1.6 * math.sin(t * 19) + 1 * math.sin(t * 31)) if fire else .015; [h.set(t, p, (1, .8)[k] if fire else 0) for k, (h, p) in enumerate(zip(BHZ, ((21.15, .55, .9), (20.9, .2, 1.3))))]; lights(b_door=(58 + 16 * math.sin(t * 19) + 10 * math.sin(t * 31)) if fire else 0, b_moon=16 if fire else 34, b_fill=1.5 if fire else 8); world("#1c2b55", .35)
-    for k, (h, x, hy, z) in enumerate(((DAD, -.68, 1.70, .345), (MOM, 0, 1.63, .34), (KID, .58, 1.30, .32))):
+    show("bed", "dad", "mom", "kid"); quilt(t); DG.default_value = (5 + .5 * math.sin(t * 8.3) + .35 * math.sin(t * 13.1)) if fire else .015; [h.set(t, p, (1, .8)[k] if fire else 0) for k, (h, p) in enumerate(zip(BHZ, ((21.15, .55, .9), (20.9, .2, 1.3))))]; lights(b_door=(58 + 5 * math.sin(t * 8.3) + 3.5 * math.sin(t * 13.1)) if fire else 0, b_moon=16 if fire else 34, b_fill=1.5 if fire else 8); world("#1c2b55", .35)
+    for k, (h, x, hy, z) in enumerate(((DAD, -.68, 1.70, .345), (MOM, 0, 1.63, .34), (KID, .58, KIDL, .32))):
         h.root.location = B + V((x, .93 - hy, z)); h.root.rotation_euler = (-pi / 2, 0, 0); br = .012 * math.sin(t * 1.5 + k); dn = (lambda s: dict(p=(s * .26 * (1 if k < 2 else .8), -.02, .82 if k < 2 else .6), f="relax", pole=(s, .2, 0)))
         h.pose("m_idle_neutral_01", .5 + k, face={**MOOD["sleep"], "AA_VI_10_aa": (.10, .0, .16)[k] * (1 + .5 * math.sin(t * 1.5 + k))}, lh=dn(1), rh=dn(-1), look=((-.42, .22, -.30)[k] + br, .16), tilt=(.10, -.06, .12)[k])
 def update(f):
     t = f / FPS; s = next(q for q in SH if q["a"] <= f <= q["b"]); i = s["id"]; u = (f - s["a"]) / max(1, s["b"] - s["a"] + 1); T = t - s["a"] / FPS; e = ease(u); sh = lambda a, k=0: a * (math.sin(t * 13.7 + k) + .6 * math.sin(t * 23.1 + k * 2)); hh = lambda a=.004, k=0: a * (math.sin(t * 1.9 + k) + .6 * math.sin(t * 3.1 + 2 * k))   # hh: hand-held drift
     ANCH.clear(); sc.view_settings.exposure = EV; [q.o.__setattr__("hide_render", True) for q in FL + LICK + [WISP, WSM, WFL, SFL] + SSM + HF + HZ + BHZ + HHZ]
     if i == "fire": k = u ** .8; cam((mix(-.25, .2, k), mix(-3.1, -2.0, k), mix(.85, 1.15, k) + sh(.006)), (mix(.35, .5, k), 1, mix(1.35, 1.32, k) + sh(.008, 2)), mix(25, 27, k), .02 * math.sin(t)); room(t, 3, 1, preset="night", tvon=False, on=False); sc.view_settings.exposure = EV - .5
-    elif i == "sleep": cam(B + V((mix(-.30, -.12, e) + hh(), mix(-1.15, -.85, e), 2.5)), B + V((-.05, .54, .3)), 34); bedroom(f, t, True)
+    elif i == "sleep": cam(B + V((mix(-.18, -.08, e) + hh(), mix(-.42, -.22, e), 2.62)), B + V((-.075, .56, .3)), 32); bedroom(f, t, True)
     elif i == "stop":
         cam((.0, mix(-3.15, -3.0, u), 1.52), (-.02, 0, 1.44), 34, dof=(-.05, -1.45, 1.5), fst=2.8); room.people = ("teacher",); room(t, 3, 1, tf=START["stop"] + .06, preset="night", on=False, tvon=False); relight(front=30); p = ease(T / .20); sc.view_settings.exposure = EV - .3
         teacher(f, t, (mix(-.75, -.10, p), -1.15, 0), 0, "m_gestic_talk_angry_01", 1, "warn", rh=lambda h: hand(h, V((mix(-.35, -.30, p), mix(-1.3, -1.72, p), mix(1.0, 1.44, p))), (0, -.12, 1), (0, -1, -.1), "flat", (-1, .2, -.6)))
@@ -130,7 +130,7 @@ def update(f):
         LIGHTS["hglow"].location = (-.62, .95, 1.05); LIGHTS["hglow"].data.color = lin("#ffd9ac")[:3]; relight(hglow=6 if not off else 3.5); person(DAD, (-.62, 1.50, 0), pi - .60, "m_crouch_idle", t, face(f), ("at", o, .8), z=-.24, rh=lambda h: hand(h, vmix((-.30, 1.42, .50), o + V((-.012, y - .150, .030)), g), (.05, 1, -.20), (-.10, -.2, -1), "pinch", (.6, -.3, -.4))); ANCH.update(ok=(-.18, 1.88, .47))
     elif i == "clock3": k = ease(T / .95); cam((-.14, mix(.80, 1.15, e), 2.06), (-.145, 1.88, 2.11), 36, dof=(-.15, 1.86, 2.12), fst=2); room(t, mix(23, 27, k), 0, preset="night", on=False, heat=HGOOD, hon=False, tvon=False); relight(front=26, moon=40)
     elif i == "quiet": cam((mix(-.15, .05, u), mix(-3.2, -2.7, u), 1.2), (.22, 1, 1.22), 26); room(t, 3.02, 0, preset="night", on=False, heat=HGOOD, hon=False, tvon=False); relight(front=16, moon=44); sc.view_settings.exposure = EV + .75
-    elif i == "sleep2": cam(B + V((mix(-.2, -.02, e) + hh(), mix(-.85, -1.0, e), 2.5)), B + V((-.05, .54, .3)), 34); bedroom(f, t, False)
+    elif i == "sleep2": cam(B + V((mix(-.12, -.02, e) + hh(), mix(-.22, -.40, e), 2.62)), B + V((-.075, .56, .3)), 32); bedroom(f, t, False); sc.view_settings.exposure = EV + .45
     elif i == "bucket":
         st = ease((t - word("suv") + .05) / .3); cam((mix(.12, .0, e) + sh(.004), mix(-3.55, -3.25, e), 1.45), (-.02, .3, 1.20), 28); room.people = ("teacher", "dad"); room(t, 3.1, .8, preset="night", on=False, heat=HGOOD, hon=False, tvon=False, spark=.9, bucket=True, smoke=.9); relight(front=22, rim=8); sc.view_settings.exposure = EV - .25
         dw = clamp(T / .55); DAD.root.location = V((mix(-1.15, -.72, ease(dw)), -.62, 0)); DAD.turn(2.15); fw = DAD.root.matrix_basis.to_3x3() @ V((0, -1, 0)); sd_ = DAD.root.matrix_basis.to_3x3() @ V((1, 0, 0)); bk = DAD.root.location + fw * .40 + V((0, 0, .74)); BUCKET.location = bk; BUCKET.rotation_euler = (0, mix(.20, .04, st), 2.15)

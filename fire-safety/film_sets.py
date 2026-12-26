@@ -102,22 +102,23 @@ B = V((20, 0, 0))
 with Set("bed"):
     box((4, 5, .1), B + V((0, 0, -.05)), floorm, bevel=0); bw = pbr("bwall", "#9fb0bd", .85, "wallp", (4, 2.8), "wallp_h", .15, tint="#8fa9bd"); box((4, .1, 2.8), B + V((0, 1.75, 1.4)), bw, bevel=0); box((.1, 5, 2.8), B + V((-1.7, 0, 1.4)), bw, bevel=0); box((4, 5, .1), B + V((0, 0, 2.8)), ceilm, bevel=0)
     soft((2.15, 2.15, .20), B + V((-.05, .12, .10)), pbr("korpa", "#7a1f3a", .7, "ikat2", (1.2, 1.2), "ikat_h", .5, (1, 1)), puff=0); soft((2.02, 2.02, .06), B + V((-.05, .14, .205)), pbr("sheet", "#d9d4c8", .9, noise=(7, .5, 5, .03)), puff=0)
-    for i, x in enumerate((-.68, 0, .58)): soft((.60, .42, .17), B + V((x, .93, .30)), pbr("pil%d" % i, ("#dcd8cd", "#d7ccb8", "#c3cfdb")[i], .92, noise=(6, .6, 5, .03)), puff=.25)
+    for i, x in enumerate((-.68, 0, .58)): soft((.60, .44, .13), B + V((x, .93, .235)), pbr("pil%d" % i, ("#dcd8cd", "#d7ccb8", "#c3cfdb")[i], .92, noise=(6, .6, 5, .03)), puff=.25)
     GX, GY = 150, 110; bm = bmesh.new(); uv = bm.loops.layers.uv.new(); gr = [[bm.verts.new((0, 0, 0)) for i in range(GX + 1)] for j in range(GY + 1)]
     for j in range(GY):
         for i in range(GX):
             f = bm.faces.new((gr[j][i], gr[j][i + 1], gr[j + 1][i + 1], gr[j + 1][i]))
             for l, (a, b) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))): l[uv].uv = (a / GX * 2.3, b / GY * 1.65)
-    qm_ = pbr("quilt", "#a3164a", .62, "ikat2", (1, 1), "ikat_h", .9, (1, 1)); QUILT = from_bm(bm, "quilt", qm_, None, B + V((-.05, 0, 0))); from tex import fbm; WR = fbm(GY + 1, GX + 1, 31, 1.5, 1.3, .8); WR2 = fbm(GY + 1, GX + 1, 33, 1.0, 2.2, .7)
+    qm_ = pbr("quilt", "#a3164a", .62, "ikat3", (1, 1), "ikat_h", .9, (1, 1)); QUILT = from_bm(bm, "quilt", qm_, None, B + V((-.05, 0, 0))); from tex import fbm; WR = fbm(GY + 1, GX + 1, 31, 1.5, 1.3, .8); WR2 = fbm(GY + 1, GX + 1, 33, 1.0, 2.2, .7)
+    KIDL = 1.50
     def quilt(t):
         x = np.linspace(-1.16, 1.16, GX + 1)[None]; y = np.linspace(-1.06, .60, GY + 1)[:, None]; h = 0
-        for k, (cx, w, top, feet) in enumerate(((-.63, .42, .315, 1.7), (.05, .41, .305, 1.62), (.63, .36, .27, 1.22))): b = np.exp(-(np.abs(x - cx) / w) ** 4); h = np.maximum(h, top * (1 + .035 * math.sin(t * 1.5 + k) * np.exp(-((y - .35) / .3) ** 2)) * b * (1 - .22 * np.clip((.25 - y) / .5, 0, 1) + .26 * np.exp(-((y - .93 + feet) / .13) ** 2)) * np.clip((y + feet - .55) / .15, .12, 1))
+        for k, (cx, w, top, feet) in enumerate(((-.63, .42, .315, 1.7), (.05, .41, .305, 1.62), (.63, .36, .27, KIDL))): b = np.exp(-(np.abs(x - cx) / w) ** 4); h = np.maximum(h, top * (1 + .035 * math.sin(t * 1.5 + k) * np.exp(-((y - .35) / .3) ** 2)) * b * (1 - .22 * np.clip((.25 - y) / .5, 0, 1) + (.26 if k < 2 else .95) * np.exp(-((y - .93 + feet) / (.13 if k < 2 else .17)) ** 2)) * np.clip((y + feet - .55) / .15, .12, 1))
         z = .235 + h + .011 * WR * (.5 + 1.6 * h) + .0035 * WR2 - .24 * np.clip((np.abs(x) - 1.04) / .10, 0, 1) - .2 * np.clip((-y - .98) / .08, 0, 1) + .03 * np.exp(-((y - .56) / .035) ** 2) - .05 * np.clip((y - .575) / .025, 0, 1)
         co = np.stack([np.broadcast_to(x, z.shape) + .006 * WR2, np.broadcast_to(y, z.shape) + .010 * WR, z], -1); QUILT.data.vertices.foreach_set("co", co.astype(np.float32).ravel()); QUILT.data.update()
     box((.04, .95, 2.05), B + V((1.72, .55, 1.02)), mat("doorglow", "#201008", .5, emit="#ff8a2c", strength=1), bevel=0); DG = inp(bpy.data.materials["doorglow"], "Emission Strength")
     for y in (.03, 1.07): box((.10, .08, 2.12), B + V((1.63, y, 1.06)), trim, bevel=.006)
     box((.10, 1.12, .08), B + V((1.63, .55, 2.12)), trim, bevel=.006); BHZ = [Haze(1.7, 1.6, 5, "bh0", (.09, .035, .016)), Haze(1.8, 1.4, 12, "bh1", (.04, .022, .016))]
-    light("b_door", "AREA", B + V((1.5, .4, 1.4)), B + V((-.5, .5, .3)), .9, "#ff9242"); light("b_moon", "AREA", B + V((-1.4, -1.6, 2.3)), B + V((0, .6, .3)), .9, "#86a8ff"); light("b_fill", "AREA", B + V((0, -1.5, 2.6)), B + V((0, .6, .2)), 1.6, "#ffcf9e")
+    light("b_door", "AREA", B + V((1.5, .4, 1.4)), B + V((-.5, .5, .3)), .9, "#ff9242"); light("b_moon", "AREA", B + V((-1.0, -.1, 2.6)), B + V((0, .6, .3)), .9, "#86a8ff"); light("b_fill", "AREA", B + V((0, -1.5, 2.6)), B + V((0, .6, .2)), 1.6, "#ffcf9e")
 
 # ================================================================== WIRE MACRO (10x scale)
 Wi = V((60, 0, 0))
