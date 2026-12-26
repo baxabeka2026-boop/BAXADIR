@@ -2,17 +2,15 @@
 
 [shouts] To'xtang! [excited] Vaqtni orqaga qaytaramiz.
 
-[sighs] Bunday bo'lmasligi mumkin edi! [serious] Bu xonada beshta xato qilingan. [curious] Sanab boring: sizning uyingizda nechtasi bor?
+[sighs] Bunday bo'lmasligi mumkin edi! [serious] Bu xonada to'rtta xato qilingan. [curious] Sanab boring: sizning uyingizda nechtasi bor?
 
-Birinchi xato bozorda qilingan: archani tekshirmay olishgan. [curious] Sotuvchidan so'rang: olovga chidamli degan belgisi yoki sertifikati bormi?
+Kechki soat olti. Birinchi xato: archa isitgich yonida. [surprised] Bu plastik! [serious] Issiqda u eriydi va yonib ketishi mumkin. [calm] Kamida bir metr nari suring.
 
-Kechki soat olti. Ikkinchi xato: archa isitgich yonida. [surprised] Bu plastik! [serious] Issiqda u eriydi va yonib ketishi mumkin. [calm] Kamida bir metr nari suring.
+Ikkinchi xato: girlyandaning simi yorilgan. [serious] Mana shu joy qiziydi va uchqun beradi. [excited] Yamamang, almashtiring!
 
-Uchinchi xato: girlyandaning simi yorilgan. [serious] Mana shu joy qiziydi va uchqun beradi. [excited] Yamamang, almashtiring!
+Uchinchi xato: [surprised] bitta uzaytirgichda girlyanda ham, televizor ham, isitgich ham! [serious] U bunchasini ko'tarolmaydi, erib ketadi. [calm] Isitgichni alohida rozetkaga ulang.
 
-To'rtinchi xato: [surprised] bitta uzaytirgichda girlyanda ham, televizor ham, isitgich ham! [serious] U bunchasini ko'tarolmaydi, erib ketadi. [calm] Isitgichni alohida rozetkaga ulang.
-
-Beshinchisi esa bitta harakat: [slowly] uxlashdan oldin girlyandani rozetkadan uzing.
+To'rtinchisi esa bitta harakat: [slowly] uxlashdan oldin girlyandani rozetkadan uzing.
 
 [whispers] Endi yana tungi soat uch... Jimjit... Archa joyida. Hamma tinch uxlayapti.
 

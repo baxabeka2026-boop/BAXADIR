@@ -60,17 +60,17 @@ def bulb(state):                                                             # c
         if state == 2: d.line([(24 * s, 58 * s), (35 * s, 70 * s), (53 * s, 45 * s)], fill=WHITE, width=9 * s, joint="curve")
         if state == 1: d.line([(38 * s, 40 * s), (38 * s, 62 * s)], fill=WHITE, width=9 * s); d.ellipse((33 * s, 70 * s, 43 * s, 80 * s), fill=WHITE)
     return shadowed(("b", state), draw_sprite(("bulb", state), 76, 94, f))
-MIS = [ST["market"] + .12, ST["heater"] + .12, ST["wire"] + .12, ST["strip"] + .12, ST["five"] + .12]; FIX = [ST["heater"] - 1.35, ST["meter"] + .85, word("almashtiring") + .1, ST["outlet"] + 1.2, word("uzing") + .2]
+MIS = [ST["heater"] + .12, ST["wire"] + .12, ST["strip"] + .12, ST["five"] + .12]; FIX = [ST["meter"] + .85, word("almashtiring") + .1, ST["outlet"] + 1.2, word("uzing") + .2]
 def counter(im, t):
-    a, b = word("beshta"), ST["clock3"]; c = ST["final"]
+    a, b = word("to'rtta"), ST["clock3"]; c = ST["final"]
     if a - .05 < t < b: base = a; out = 1 - ease((t - b + .25) / .25) if t > b - .25 else 1
     elif c + .1 < t < ST["socket"] + .1: base = c + .1; out = 1
     else: return
-    y = 205; xs = [W / 2 + (k - 2) * 112 for k in range(5)]
+    y = 205; xs = [W / 2 + (k - 1.5) * 124 for k in range(4)]
     if a <= t < b or t > c:
         d = ImageDraw.Draw(im); P = [(xs[0] - 90 + i * (xs[-1] - xs[0] + 180) / 40, y - 52 + 10 * math.sin(i * math.pi / 40 * 5.0)) for i in range(41)]; n = int(40 * ease((t - base) / .5)) + 1
         if n > 1 and out > .9: d.line(P[:n], fill=(24, 66, 40, 255), width=8, joint="curve")
-    for k in range(5):
+    for k in range(4):
         s = pop((t - base - .11 * k) / .25)
         if base == a: st = 2 if t > FIX[k] else 1 if t > MIS[k] else 0; q = [z for z in (MIS[k], FIX[k]) if 0 < t - z < .35]; s *= 1 + (.55 * math.sin(math.pi * (t - q[0]) / .35) if q else 0)
         else: st = 1
@@ -78,6 +78,7 @@ def counter(im, t):
 def frame(f):
     d = arg("--dir", "frames"); hold = int(arg("--hold", 1)); src = os.path.join(H, "out", d, f"f_{f // hold * hold:04d}.png"); im = Image.open(src).convert("RGBA")
     if im.size != (W, HH): im = im.resize((W, HH), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 55, 2))
+    im = film_look(im, f)
     t = f / FPS; an = {k: (v[0] * W, v[1] * HH) for k, v in AN[f].items()}; s = next(q["id"] for q in TL["shots"] if q["a"] <= f <= q["b"]); T = t - ST[s]; D = EN[s] - ST[s]
     if s == "stop" and T < .13: im = Image.blend(im, Image.new("RGBA", im.size, (255, 255, 255, 255)), .75 * (1 - T / .13))
     if s == "rewind":
@@ -87,18 +88,18 @@ def frame(f):
         for k in range(2): x = W / 2 - 40 - 92 * k + 46; dr.polygon([(x + 78, 300), (x + 78, 420), (x, 360)], fill=(255, 255, 255, int(255 * a)))
         h = 27 - 9 * ease2((T - .1) / 1.55); hh = int(h) % 24; stamp(im, text_sprite(f"{hh:02d}:{int(h % 1 * 60):02d}", 120), W / 2, 500, pop(T / .25))
     if s == "wide":
-        for k in range(5):
-            u = (t - word("beshta") - .12 * k) / .22
-            if u > 0 and f"p{k + 1}" in an: x, y = an[f"p{k + 1}"]; stamp(im, qmark(), x, y - 8 * abs(math.sin(t * 4 + k)), pop(u) * .8)
-    n = {"market": 1, "heater": 2, "wire": 3, "strip": 4, "five": 5}.get(s)
+        for k, p in enumerate((1, 2, 4, 5)):
+            u = (t - word("to'rtta") - .12 * k) / .22
+            if u > 0 and f"p{p}" in an: x, y = an[f"p{p}"]; y += 125 * (p == 4); stamp(im, qmark(), x, y - 8 * abs(math.sin(t * 4 + k)), pop(u) * .8)
+    n = {"heater": 1, "wire": 2, "strip": 3, "five": 4}.get(s)
     if n: pill(im, f"{n}-XATO", W / 2, 372, RED, pop((T - .1) / .22))
     if s in ("heater", "wire") and "c" in an: ring(im, *an["c"], 215 if s == "heater" else 190, (T - .5) / .45)
     if s == "meter" and "a" in an:
         u = ease((T - .75) / .35)
         if u > 0:
-            (x0, y0), (x1, y1) = an["a"], an["b"]; y = max(y0, y1) + 150; m = (x0 + x1) / 2; h = (x1 - x0) / 2 * u; dr = ImageDraw.Draw(im); dr.line([(m - h, y), (m + h, y)], fill=WHITE, width=12); [dr.polygon([(m + q * (h + 16), y), (m + q * (h - 16), y - 24), (m + q * (h - 16), y + 24)], fill=WHITE) for q in (-1, 1)]; pill(im, "1 METR", m, y - 74, GREEN, pop((T - .9) / .22), 54)
+            (x0, y0), (x1, y1) = an["a"], an["b"]; y = max(y0, y1, 1410) + 150; m = (x0 + x1) / 2; h = (x1 - x0) / 2 * u; dr = ImageDraw.Draw(im); dr.line([(m - h, y), (m + h, y)], fill=WHITE, width=12); [dr.polygon([(m + q * (h + 16), y), (m + q * (h - 16), y - 24), (m + q * (h - 16), y + 24)], fill=WHITE) for q in (-1, 1)]; pill(im, "1 METR", m, y - 74, GREEN, pop((T - .9) / .22), 54)
     if s in ("newwire", "outlet", "unplug") and "ok" in an:
-        k = {"newwire": 2, "outlet": 3, "unplug": 4}[s]; stamp(im, tick_sprite(84), an["ok"][0], an["ok"][1], pop((t - FIX[k]) / .22))
+        k = {"newwire": 1, "outlet": 2, "unplug": 3}[s]; stamp(im, tick_sprite(84), an["ok"][0], an["ok"][1], pop((t - FIX[k]) / .22))
     if s == "strip":
         for k, (w, z) in enumerate((("GIRLYANDA", word("girlyanda")), ("TELEVIZOR", word("televizor")), ("ISITGICH", word("isitgich", 1)))): pill(im, w, W / 2, 520 + 0 * k, (40, 44, 54) if k < 2 else (214, 84, 20), pop((t - z + .08) / .2) if (t < [word("televizor"), word("isitgich", 1), 1e9][k] - .08) else 0, 60)
     if s == "bucket" and "x" in an:
@@ -116,6 +117,14 @@ def frame(f):
         if c["s"] - .02 <= t < c["e"]: stamp(im, text_sprite(c["t"], 80 if len(c["t"]) < 16 else 72), W / 2, 1325, .8 + .2 * pop((t - c["s"] + .04) / .12)); break
     if t > TL["dur"] - .12: im = Image.blend(im, Image.new("RGBA", im.size, (0, 0, 0, 255)), clamp((t - TL["dur"] + .12) / .12) * .5)
     im = im.convert("RGB"); return im if OW == W else im.resize((OW, OH), Image.LANCZOS)
+_g = []
+def film_look(im, f):
+    """fine grain and a soft vignette, under the graphics"""
+    import numpy as np
+    if not _g:
+        r = np.random.default_rng(4); y, x = np.mgrid[0:HH, 0:W]; v = 1 - .20 * np.clip(np.hypot((x / W - .5) * 1.15, (y / HH - .5) * 1.0) * 1.55 - .45, 0, 1) ** 1.6; _g.append((v * 256).astype(np.uint16)[..., None])
+        for k in range(5): n = Image.fromarray(np.clip(128 + 30 * r.standard_normal((HH // 1, W // 1)), 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.7)); _g.append(((np.asarray(n).astype(np.int16) - 128) // 4)[..., None])
+    a = np.asarray(im.convert("RGB")).astype(np.uint16); a = (a * _g[0] >> 8).astype(np.int16) + _g[1 + (f * 3) % 5]; return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
 def ease2(u): u = clamp(u); return u * u * u * (u * (u * 6 - 15) + 10)
 def qmark():
     def f(d, s): d.ellipse((0, 0, 120 * s - 1, 120 * s - 1), fill=RED)
@@ -123,7 +132,7 @@ def qmark():
     return _c["qm"]
 def bubble(im, x, y, s):
     def f(d, q): d.rounded_rectangle((0, 0, 300 * q, 170 * q), 60 * q, fill=WHITE); d.polygon([(60 * q, 150 * q), (130 * q, 150 * q), (50 * q, 215 * q)], fill=WHITE)
-    if "bub" not in _c: sp = draw_sprite("bub0", 302, 220, f).copy(); ImageDraw.Draw(sp).text((150, 86), "? / 5", font=font(82), fill=INK, anchor="mm"); _c["bub"] = shadowed("bub1", sp)
+    if "bub" not in _c: sp = draw_sprite("bub0", 302, 220, f).copy(); ImageDraw.Draw(sp).text((150, 86), "? / 4", font=font(82), fill=INK, anchor="mm"); _c["bub"] = shadowed("bub1", sp)
     stamp(im, _c["bub"], x, y, s)
 def job(f): return frame(f).tobytes()
 if __name__ == "__main__":

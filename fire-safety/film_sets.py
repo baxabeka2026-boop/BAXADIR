@@ -93,10 +93,8 @@ with Set("room"):
 def tame(h, spec=.32):
     for m in h.mesh.data.materials:
         b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Specular IOR Level"].default_value = spec if "helmet" not in m.name else .5
-TE, DAD, MOM, KID, SEL = [Human(n) for n in ("teacher", "dad", "mom", "kid", "seller")]
-for n, h in (("teacher", TE), ("dad", DAD), ("mom", MOM), ("kid", KID), ("seller", SEL)): tame(h); SETS[n] = list(h.objs)
-dp = pbr("dopm", "#0d0d10", .85, "doppi", (1, 1), "cloth_h", .4, (10, 10)); K.textures(); dop = empty((0, 0, 0)); box((.178, .196, .075), (0, 0, .03), dp, dop, .016, 4)
-SETS["seller"] += [dop, *dop.children]
+TE, DAD, MOM, KID = [Human(n) for n in ("teacher", "dad", "mom", "kid")]
+for n, h in (("teacher", TE), ("dad", DAD), ("mom", MOM), ("kid", KID)): tame(h); SETS[n] = list(h.objs)
 PHONE = empty((0, 0, 0)); box((.074, .155, .009), (0, 0, 0), black, PHONE, .004, 4); PSCR = mat("pscr", "#05070a", .1, emit="#0c2a18", strength=1); box((.069, .149, .0006), (0, 0, .0048), PSCR, PHONE, 0); text("101", .040, (0, .030, .0056), mat("w", "#ffffff", .4, emit="#ffffff", strength=2.4), PHONE, (0, 0, 0), .0001); cyl(.011, .0006, (0, -.045, .0054), mat("callb", "#24d15a", .4, emit="#24d15a", strength=2), PHONE, seg=32); SETS["phone"] = [PHONE, *PHONE.children]
 
 # ================================================================== BEDROOM
@@ -121,31 +119,6 @@ with Set("bed"):
     box((.10, 1.12, .08), B + V((1.63, .55, 2.12)), trim, bevel=.006); BHZ = [Haze(1.7, 1.6, 5, "bh0", (.09, .035, .016)), Haze(1.8, 1.4, 12, "bh1", (.04, .022, .016))]
     light("b_door", "AREA", B + V((1.5, .4, 1.4)), B + V((-.5, .5, .3)), .9, "#ff9242"); light("b_moon", "AREA", B + V((-1.4, -1.6, 2.3)), B + V((0, .6, .3)), .9, "#86a8ff"); light("b_fill", "AREA", B + V((0, -1.5, 2.6)), B + V((0, .6, .2)), 1.6, "#ffcf9e")
 
-# ================================================================== BAZAAR (winter evening)
-M = V((40, 0, 0))
-with Set("market"):
-    box((12, 16, .1), M + V((0, 4, -.05)), pbr("ground", "#6d6a66", .5, "concrete", (6, 8), "plaster", .5, (9, 12), smudge=.32), bevel=0); sky = mat("sky", "#05070d", .9, emit="#101a30", strength=1.1); box((26, .1, 14), M + V((0, 11.5, 5)), sky, bevel=0)
-    cloth = pbr("ccl", "#7c1822", .9, "ikat2", (4, 1), "cloth_h", .4, (60, 20), tint="#d0a0a0"); box((2.9, .62, .84), M + V((.25, .32, .42)), pbr("cnt", "#5b3b24", .6, "floor", (2, .5), "floor_h", .4), bevel=.01); drape(M.x - 1.2, M.x + 1.7, -.03, .12, .87, cloth, 16, .012, 5); box((2.94, .70, .03), M + V((.25, .32, .875)), pbr("cnt2", "#8a6238", .5, "floor", (2.2, .5), "floor_h", .5), bevel=.006)
-    for x in (-1.35, 1.85): cyl(.028, 2.6, M + V((x, .85, 1.3)), steel)
-    aw = pbr("awn", "#e2dccb", .8, None, (1, 1), "cloth_h", .3, (40, 30)); awr = pbr("awnr", "#8c1c26", .8, None, (1, 1), "cloth_h", .3, (40, 30)); r = np.random.default_rng(4)
-    for i in range(15): box((.245, 1.9, .008), M + V((-1.45 + .243 * i, .35, 2.52)), awr if i % 2 == 0 else aw, bevel=0, rot=(.2, 0, 0)); box((.243, .008, .20), M + V((-1.45 + .243 * i, -.585, 2.24 + .004 * (i % 3))), awr if i % 2 == 0 else aw, bevel=0)
-    MT = [real_tree(M + V((-1.95, 1.0, 0)), 21, 1.02, False, 150, 16), real_tree(M + V((2.35, 1.25, 0)), 22, 1.12, False, 150, 16)]
-    for i, (x, y, s) in enumerate(((-3.0, 4.2, 1.2), (-1.6, 5.4, 1.3), (1.0, 5.2, 1.15), (3.2, 4.6, 1.3), (.2, 6.6, 1.4))):
-        e = empty(M + V((x, y, 0))); e.scale = (s,) * 3
-        for o in MT[i % 2]["root"].children: c = o.copy(); c.parent = e; link_ = bpy.context.scene.collection.objects.link(c)
-    bl = [mat("bulbw%d" % i, "#ffd08a", .4, emit=c, strength=16) for i, c in enumerate(("#ffb35c", "#ffc67e", "#ff9a40"))]; cw = mat("cwire", "#0c0c0e", .6)
-    for k, (y, z, sag) in enumerate(((-.62, 2.42, .10), (2.6, 3.0, .5), (4.6, 3.3, .6), (6.8, 3.6, .7), (8.8, 3.9, .8))):
-        P = [M + V((-3.6 + 7.2 * i / 24, y, z - sag * (1 - ((i / 12) - 1) ** 2))) for i in range(25)]; cable(P, .004, cw, None, 2, 5)
-        for i in range(0, 25, 1 if k else 2): ball(.028 if k else .022, P[i] - V((0, 0, .035)), bl[(i + k) % 3], seg=12)
-    cb = pbr("cardbox", "#a8824f", .85, "cardb", (1, 1), noise=None); st = pbr("stall", "#3b2c22", .7, "floor", (1, 1)); goods = [mat("gd%d" % i, c, .5) for i, c in enumerate(("#8c1c26", "#b8882e", "#1f4a7a", "#2c6b42", "#cfc6b2", "#6e2f6b"))]
-    for sx in (-1, 1):
-        for j in range(3):
-            x, y = sx * (2.7 + .2 * j), 3.0 + 2.4 * j; box((1.7, .9, .9), M + V((x, y, .45)), st, bevel=.01); box((2.0, 1.5, .05), M + V((x, y, 2.5)), awr if j % 2 else aw, bevel=0, rot=(.1, 0, 0))
-            for q in range(16): box((.2, .2, .1 + .25 * r.random()), M + V((x - .75 + .1 * (q % 8) * 2, y - .3 + .28 * (q // 8), 1.05)), goods[r.integers(0, 6)], bevel=.01)
-    BOX = empty(M + V((-.05, .12, .89))); bm = box((.26, .22, .92), (0, 0, .46), cb, BOX, .004); box((.265, .05, .002), (0, 0, .9215), mat("tape", "#c9a877", .3), BOX, 0); pl = pbr("lab1", "#efe9dc", .45, "label_box", (1, 1)); box((.235, .003, .336), (0, -.1115, .56), pl, BOX, 0)
-    for x, y, z, rr in ((1.02, .34, .89, .1), (1.34, .40, .89, -.12), (1.62, .30, .89, .05), (-1.0, .45, .89, .2)): b = empty(M + V((x, y, z))); b.rotation_euler = (0, 0, rr); box((.26, .22, .84 if x < 1.5 else .5), (0, 0, .42 if x < 1.5 else .25), cb, b, .004); box((.235, .003, .30), (0, -.1115, .5 if x < 1.5 else .25), pl, b, 0)
-    light("m_key", "AREA", M + V((-2.2, -2.9, 3.1)), M + V((0, 0, 1.2)), 1.1, "#ffd6a6"); light("m_fill", "AREA", M + V((2.6, -2.6, 2.2)), M + V((0, 0, 1.1)), 1.8, "#8fb0ff"); light("m_top", "AREA", M + V((.2, .5, 2.4)), M + V((.2, .3, 0)), 1.2, "#ffb668"); light("m_back", "AREA", M + V((0, 5, 3.6)), M + V((0, 1, 1)), 2.5, "#ffb060")
-
 # ================================================================== WIRE MACRO (10x scale)
 Wi = V((60, 0, 0))
 with Set("wire"):
@@ -154,7 +127,7 @@ with Set("wire"):
         a = np.random.default_rng(i).uniform(0, 1, 3); c = ("#ffb35c", "#ff3020", "#ffb35c", "#25c050", "#ffc070", "#3a7bff")[i % 6]; ball(.05 + .03 * a[2], Wi + V((-3.6 + 7.2 * a[0], 3.6 + 1.2 * a[2], .2 + 4.6 * a[1])), mat("bk%d" % (i % 6), c, .4, emit=c, strength=7), seg=40)
     wp = lambda x: (x, .06 * math.sin(x * 2.2), .30 + .07 * math.cos(x * 1.7)); INS = pbr("ins", "#16402a", .40, noise=(9, .16, 5, .03), smudge=0); INA = inp(INS, "Alpha"); tw = lambda x, a: V(wp(x)) + V((0, .125 * math.cos(a), .125 * math.sin(a))); an_ = lambda x: x * 1.5 + 2.55
     OLD, NEW = empty(Wi), empty(Wi); cable([tw(-2.6 + .1 * i, an_(-2.6 + .1 * i)) for i in range(24)], .105, INS, OLD, 3, 24); cable([tw(.28 + .1 * i, an_(.28 + .1 * i)) for i in range(24)], .105, INS, OLD, 3, 24); INS2 = pbr("insb", "#16402a", .40, noise=(9, .16, 5, .03)); cable([tw(-2.6 + .1 * i, an_(-2.6 + .1 * i) + pi) for i in range(53)], .105, INS2, OLD, 3, 24)
-    HOTM = mat("copper", "#b8683a", .28, 1, emit="#ff7a20", strength=0); HOT = inp(HOTM, "Emission Strength"); cop = mat("copper2", "#b8683a", .28, 1); r = np.random.default_rng(6)
+    HOTM = mat("copper", "#b8683a", .28, 1, emit="#ff5408", strength=0); HOT = inp(HOTM, "Emission Strength"); cop = mat("copper2", "#b8683a", .28, 1); r = np.random.default_rng(6)
     for k in range(19):
         a = k * 2.4; q = .068 * math.sqrt(k / 19); fr_ = r.uniform(-1, 1, 3); o = lambda x, w=0: tw(x, an_(x)) + V((0, q * math.cos(a + x * 3), q * math.sin(a + x * 3))) + V((0, fr_[0] * .035, fr_[1] * .045)) * w; cable([o(-.45), o(-.32), o(-.18, .4), o(0, 1), o(.12, .6), o(.24, .1), o(.4)] if k % 4 else [o(-.45), o(-.32), o(-.15, .7), o(.0, 1.6) + V((0, -.05 * fr_[2], .07))], .0135, HOTM, OLD, 6, 8)
     for sx, x0 in ((-1, -.31), (1, .29)):                                                        # torn insulation lips
