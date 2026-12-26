@@ -36,4 +36,5 @@ Xo'sh, sizda nechta xato chiqdi? Izohga yozing. Lekin avval borib, rozetkani tek
 - Quruq archa va suv quyilgan archa farqi: https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2131.pdf
 - Uxlashdan oldin o'chirish, har kuni suv, issiqlikdan ~1 m: https://portal.ct.gov/cfpc/_old/state-fire-administrator/general/nfpa-offers-tips-to-keep-holidays-festive-and-fire-safe-this-season , https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/holiday/
 - 101 raqami: https://kun.uz/news/2020/09/10/yongin-xavfsizligi-qoidalari-tasdiqlanadi
-- Sim, uzaytirgich, tokka suv sepmaslik va eshikni yopish: umumiy xavfsizlik qoidalari, alohida manba bilan tekshirilmagan.
+- Isitgich faqat devordagi rozetkaga ulanadi, uzaytirgichga emas: https://www.mass.gov/info-details/space-heater-safety
+- Yorilgan sim, tokka suv sepmaslik va eshikni yopish: umumiy xavfsizlik qoidalari, alohida manba bilan tekshirilmagan.
