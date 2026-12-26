@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight lab · astra-animation</title>
+<style>
+  :root { --ink: #1d1a24; --muted: #6f6a7a; --line: #e6e1ea; --accent: #e8452c; --violet: #7b5cff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #f6f2ee; color: var(--ink);
+    font: 14px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .panel { position: fixed; left: 16px; bottom: 16px; right: 16px; max-width: 760px; margin: 0 auto;
+    background: rgba(255,255,255,.86); backdrop-filter: blur(14px); border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(40,20,60,.08); }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .row + .row { margin-top: 10px; }
+  label { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 12px; }
+  label b { color: var(--ink); font-weight: 600; min-width: 36px; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 110px; accent-color: var(--accent); }
+  button { border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 600;
+    background: var(--ink); color: #fff; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .clock { margin-left: auto; font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  .clock b { color: var(--ink); }
+  .bar { position: relative; flex: 1; height: 28px; cursor: pointer; }
+  .bar .track { position: absolute; inset: 12px 0; height: 4px; background: var(--line); border-radius: 2px; }
+  .bar .tick { position: absolute; top: 8px; width: 1px; height: 12px; background: #c9c2d2; }
+  .bar .tick.bar1 { height: 16px; top: 6px; background: var(--muted); }
+  .bar .hit { position: absolute; top: 5px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--accent); }
+  .bar .head { position: absolute; top: 2px; width: 2px; height: 24px; background: var(--violet); }
+  .title { position: fixed; top: 18px; left: 20px; }
+  .title h1 { margin: 0; font-size: 15px; letter-spacing: -.01em; }
+  .title p { margin: 2px 0 0; color: var(--muted); font-size: 12px; max-width: 420px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div class="title">
+  <h1>Flight lab</h1>
+  <p>beatFrame, samplePath and flight from scripts/motion.mjs. Every pose is sampled from one clock, so scrubbing, pausing and a slow tab all show the same frame.</p>
+</div>
+<div class="panel">
+  <div class="row">
+    <button id="play">Pause</button>
+    <button id="sound" class="ghost">Sound off</button>
+    <label>BPM <input id="bpm" type="range" min="80" max="160" step="1" value="120"><b id="bpmv">120</b></label>
+    <label>Height <input id="height" type="range" min="0" max="1.6" step="0.05" value="0.7"><b id="heightv">0.70</b></label>
+    <label>Side <input id="side" type="range" min="-0.6" max="0.6" step="0.02" value="-0.12"><b id="sidev">-0.12</b></label>
+    <label>Bounce <input id="bounce" type="range" min="0" max="0.3" step="0.01" value="0.06"><b id="bouncev">0.06</b></label>
+  </div>
+  <div class="row">
+    <div class="bar" id="bar"><div class="track"></div></div>
+    <div class="clock">frame <b id="frame">0</b> · beat <b id="beat">0.00</b></div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three'
+import { beatFrame, samplePath, flight } from '../scripts/motion.mjs'
+
+const FPS = 60, BEATS = 8                       // one loop is two bars of 4/4
+const $ = id => document.getElementById(id)
+const params = { bpm: 120, height: 0.7, side: -0.12, bounce: 0.06 }
+
+// ---- scene -------------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({ antialias: true })
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+renderer.shadowMap.enabled = true
+renderer.shadowMap.type = THREE.PCFSoftShadowMap
+renderer.toneMapping = THREE.ACESFilmicToneMapping
+document.body.prepend(renderer.domElement)
+
+const scene = new THREE.Scene()
+scene.background = new THREE.Color('#f6f2ee')
+scene.fog = new THREE.Fog('#f6f2ee', 9, 18)
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50)
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#e9dfd6', 1.6))
+const key = new THREE.DirectionalLight('#fff4ea', 2.4)
+key.position.set(3, 6, 4); key.castShadow = true
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 })
+scene.add(key)
+const rim = new THREE.DirectionalLight('#c9b8ff', 1.2); rim.position.set(-4, 3, -5); scene.add(rim)
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.12 }))
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor)
+
+function card(color, x, z) {
+  const g = new THREE.Group()
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.16, 1.1),
+    new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.35, clearcoat: 0.6 }))
+  body.position.y = 0.08; body.castShadow = body.receiveShadow = true
+  const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.04, 48),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.6 }))
+  socket.position.y = 0.17
+  g.add(body, socket); g.position.set(x, 0, z); scene.add(g)
+  return g
+}
+const SENDER = [-1.6, 0.26, 0.4], RECEIVER = [1.6, 0.26, -0.6]
+card('#ffd9d2', SENDER[0], SENDER[2]); card('#e3dcff', RECEIVER[0], RECEIVER[2])
+
+const badge = new THREE.Group()
+const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.12, 64),
+  new THREE.MeshPhysicalMaterial({ color: '#e8452c', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.15 }))
+coin.castShadow = true
+const face = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.13, 48),
+  new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.3, clearcoat: 1 }))
+badge.add(coin, face); scene.add(badge)
+
+const trail = new THREE.Line(new THREE.BufferGeometry(),
+  new THREE.LineDashedMaterial({ color: '#7b5cff', dashSize: 0.06, gapSize: 0.05, transparent: true, opacity: 0.55 }))
+scene.add(trail)
+
+// ---- timing: everything below is a pure function of the frame ----------
+function timing() {
+  const beat = n => beatFrame(n, params.bpm, FPS)
+  const loop = beat(BEATS)
+  // Contact on beat 2 going out, beat 6 coming back. Launch 24 frames before contact.
+  const flights = [
+    { contact: beat(2), from: SENDER, to: RECEIVER },
+    { contact: beat(6), from: RECEIVER, to: SENDER },
+  ].map(f => ({ ...f, launch: f.contact - 24, span: params.bounce > 0 ? 30 : 24 }))
+  return { beat, loop, flights }
+}
+
+function badgeAt(frame, T) {
+  let pos = SENDER, spin = 0
+  for (const f of T.flights) {
+    if (frame < f.launch) break
+    const u = Math.min(1, (frame - f.launch) / f.span)
+    pos = flight(u, f.from, f.to, { height: params.height, side: params.side, bounce: params.bounce })
+    spin = u < 1 ? Math.sin(Math.PI * Math.min(1, u / 0.8)) * 0.6 : 0
+  }
+  return { pos, spin }
+}
+
+function cameraAt(frame, T) {
+  // A slow drift with non-zero through-velocity, so the loop never stops dead.
+  const L = T.loop / FPS
+  const keys = [
+    { t: 0,        p: [-1.4, 3.0, 8.2] },
+    { t: L * 0.35, p: [ 0.5, 2.6, 7.4] },
+    { t: L * 0.7,  p: [ 1.6, 3.1, 7.8] },
+    { t: L,        p: [-1.4, 3.0, 8.2] },
+  ]
+  const eye = samplePath(keys, frame / FPS)
+  const look = samplePath([{ t: 0, p: [-0.3, 0.2, 0] }, { t: L * 0.5, p: [0.3, 0.3, -0.2] },
+                           { t: L, p: [-0.3, 0.2, 0] }], frame / FPS)
+  return { eye, look }
+}
+
+function drawTrail(T) {
+  const pts = []
+  for (const f of T.flights) for (let i = 0; i <= 40; i++) {
+    const p = flight(i / 40 * (params.bounce > 0 ? 0.8 : 1), f.from, f.to,
+      { height: params.height, side: params.side, bounce: params.bounce })
+    pts.push(new THREE.Vector3(...p))
+  }
+  trail.geometry.dispose()
+  trail.geometry = new THREE.BufferGeometry().setFromPoints(pts.slice(0, 41))
+  trail.computeLineDistances()
+}
+
+function pose(frame) {
+  const T = timing()
+  const b = badgeAt(frame, T)
+  badge.position.set(...b.pos)
+  badge.rotation.set(b.spin, 0, b.spin * 0.4)
+  const c = cameraAt(frame, T)
+  camera.position.set(...c.eye)
+  camera.lookAt(...c.look)
+}
+
+// ---- clock: audio time when sound is on, else wall time. Never frame-to-frame deltas.
+let playing = true, origin = performance.now(), pausedAt = 0, audio = null, lastBeat = -1
+const now = () => playing ? (performance.now() - origin) / 1000 : pausedAt
+function frameNow() {
+  const T = timing()
+  return Math.floor(now() * FPS) % T.loop
+}
+
+function click(accent) {
+  if (!audio) return
+  const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain()
+  o.frequency.value = accent ? 1320 : 880
+  g.gain.setValueAtTime(accent ? 0.25 : 0.12, t)
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06)
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.07)
+}
+
+// ---- UI ----------------------------------------------------------------
+function buildBar() {
+  const bar = $('bar'), T = timing()
+  bar.querySelectorAll('.tick,.hit,.head').forEach(n => n.remove())
+  for (let n = 0; n <= BEATS; n++) {
+    const d = document.createElement('div')
+    d.className = 'tick' + (n % 4 === 0 ? ' bar1' : '')
+    d.style.left = (T.beat(n) / T.loop * 100) + '%'
+    bar.append(d)
+  }
+  for (const f of T.flights) {
+    const h = document.createElement('div'); h.className = 'hit'
+    h.style.left = (f.contact / T.loop * 100) + '%'; h.title = 'contact, frame ' + f.contact
+    bar.append(h)
+  }
+  const head = document.createElement('div'); head.className = 'head'; head.id = 'head'; bar.append(head)
+  drawTrail(T)
+}
+for (const id of ['bpm', 'height', 'side', 'bounce']) {
+  $(id).addEventListener('input', e => {
+    params[id] = +e.target.value
+    $(id + 'v').textContent = id === 'bpm' ? params.bpm : (+params[id]).toFixed(2)
+    buildBar()
+  })
+}
+$('play').onclick = () => {
+  if (playing) { pausedAt = now(); playing = false; $('play').textContent = 'Play' }
+  else { origin = performance.now() - pausedAt * 1000; playing = true; $('play').textContent = 'Pause' }
+}
+$('sound').onclick = () => {
+  if (audio) { audio.close(); audio = null; $('sound').textContent = 'Sound off' }
+  else { audio = new AudioContext(); $('sound').textContent = 'Sound on' }
+}
+$('bar').addEventListener('pointerdown', e => {
+  const scrub = ev => {
+    const r = $('bar').getBoundingClientRect()
+    const x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width))
+    const s = x * timing().loop / FPS
+    pausedAt = s; origin = performance.now() - s * 1000
+  }
+  scrub(e)
+  const up = () => removeEventListener('pointermove', scrub)
+  addEventListener('pointermove', scrub); addEventListener('pointerup', up, { once: true })
+})
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false)
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix()
+}
+addEventListener('resize', resize); resize(); buildBar()
+
+renderer.setAnimationLoop(() => {
+  const T = timing(), f = frameNow()
+  pose(f)
+  const beatNow = f / (T.loop / BEATS)
+  $('frame').textContent = f
+  $('beat').textContent = beatNow.toFixed(2)
+  $('head').style.left = (f / T.loop * 100) + '%'
+  const whole = Math.floor(beatNow)
+  if (playing && whole !== lastBeat) { click(whole % 4 === 0); lastBeat = whole }
+  renderer.render(scene, camera)
+})
+</script>
+</body>
+</html>

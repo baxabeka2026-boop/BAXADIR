@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""`blender` buyrug'i o'rnini bosuvchi kichik o'tkazgich (bulut muhiti uchun).
+
+Bulutda blender.org yopiq, lekin PyPI'dagi `bpy` (Blender'ning o'zi, Python moduli) ochiq:
+    python3 -m pip install bpy
+    export BLENDER=$PWD/.claude/skills/_shared/scripts/blender      # yoki PATH'ga qo'shing
+Qo'llab-quvvatlanadi: -b, fayl.blend, --factory-startup, -P/--python, --python-expr, --python-exit-code,
+-o, -E, -s, -e, -t, -f, -a, --version, -- argumentlar. Buyruqlar yozilgan tartibda bajariladi.
+"""
+import os, runpy, sys, traceback
+
+import bpy
+
+NOOP0 = {"-b", "--background", "--factory-startup", "-noaudio", "--enable-autoexec", "-y", "--disable-autoexec", "-Y",
+         "--quiet", "-q", "--offline-mode", "--online-mode"}
+NOOP1 = {"--log", "--log-level", "--debug-value", "--gpu-backend", "--addons"}
+
+
+def main():
+    argv = sys.argv[1:]
+    sys.argv = ["blender", *argv]                       # skriptlar argumentni "--" dan keyin o'qiydi
+    own = argv[:argv.index("--")] if "--" in argv else argv
+    code, i = 0, 0
+    bpy.app.binary_path = os.path.abspath(__file__)     # skriptlar Blender'ni qayta shu yo'l bilan chaqiradi
+
+    def run(fn):
+        try:
+            fn()
+        except SystemExit:
+            raise
+        except BaseException:
+            traceback.print_exc()
+            if code:
+                sys.stdout.flush(); sys.stderr.flush(); os._exit(code)
+
+    if "--factory-startup" in own:
+        bpy.ops.wm.read_factory_settings()
+    while i < len(own):
+        a = own[i]; i += 1
+        sc = bpy.context.scene
+        if a in NOOP0:
+            continue
+        if a in ("-v", "--version"):
+            print("Blender", bpy.app.version_string); return
+        if a.endswith(".blend") and not a.startswith("-"):
+            bpy.ops.wm.open_mainfile(filepath=os.path.abspath(a)); continue
+        if a == "-a":
+            bpy.ops.render.render(animation=True); continue
+        if i >= len(own):
+            sys.exit(f"blender (bpy): '{a}' uchun qiymat yo'q yoki bu buyruq qo'llanmaydi")
+        v = own[i]; i += 1
+        if a in NOOP1:
+            continue
+        if a in ("-P", "--python"):
+            sys.path.insert(0, os.path.dirname(os.path.abspath(v)))
+            run(lambda: runpy.run_path(v, run_name="__main__"))
+        elif a == "--python-expr":
+            run(lambda: exec(compile(v, "<python-expr>", "exec"), {"__name__": "__main__"}))
+        elif a == "--python-exit-code":
+            code = int(v)
+        elif a in ("-o", "--render-output"):
+            sc.render.filepath = os.path.abspath(v) if not v.startswith("//") else v
+        elif a in ("-E", "--engine"):
+            sc.render.engine = v
+        elif a in ("-t", "--threads"):
+            if int(v):
+                sc.render.threads_mode, sc.render.threads = "FIXED", int(v)
+        elif a in ("-s", "--frame-start"):
+            sc.frame_start = int(v)
+        elif a in ("-e", "--frame-end"):
+            sc.frame_end = int(v)
+        elif a in ("-f", "--render-frame"):
+            base = sc.render.filepath
+            for part in v.split(","):
+                lo, _, hi = part.partition("..")
+                for f in range(int(lo), int(hi or lo) + 1):
+                    sc.frame_set(f)
+                    sc.render.filepath = f"{base}{f:04d}"
+                    bpy.ops.render.render(write_still=True)
+            sc.render.filepath = base
+        else:
+            sys.exit(f"blender (bpy): '{a}' qo'llanmaydi")
+
+
+main()
+sys.stdout.flush(); sys.stderr.flush()
