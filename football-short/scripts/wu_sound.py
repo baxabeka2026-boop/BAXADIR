@@ -66,7 +66,7 @@ for k in ("hookClaw", "hookHang", "title", "nightWide", "oneLeft", "gap26", "clu
 add(0.02, clank(.62), db(-9)); add(0.02, boom(2.4, 44), db(-6)); add(at("hook", "Rund") - .05, stamp(), db(-13))
 for a, p in ((.25, -.4), (.95, .3), (1.5, -.2)): add(T["hookNight"][0] + a, ratchet(4), db(-17), p)
 add(T["hookNight"][0] + 1.9, clank(1.15), db(-23), .3); add(J["lampOff"] - .02, click(900), db(-4)); add(J["lampOff"], stamp(), db(-9)); beat(J["lampOff"] + .25, J["hit"], 84, db(-9))
-train("hookRush", [.15, .35, .65, 1.3], -9, 330, 620); add(J["hit"] - 1.1, whoosh(1.1), db(-7)); add(J["hit"], boom(3.2, 40), db(0)); add(J["hit"], clank(.5), db(-6))
+train("hookRush", [.15, .35, .65, 1.3], -9, 330, 620); add(J["hit"] - 1.1, whoosh(1.1), db(-7)); add(J["hit"], boom(3.2, 40), db(-3)); add(J["hit"], clank(.5), db(-6))
 for i in range(3): add(T["hookRush"][0] + D("hookRush") * i / 3, click(2100), db(-14))
 # title and history
 add(T["title"][0] + .5, boom(2.6, 50), db(-10)); train("titleB", [.2, .5], -20)
@@ -87,7 +87,7 @@ add(J["free"], stamp(), db(-5)); add(J["free"], click(1200), db(-10)); add(J["fr
 train("station", [.1, .5], -15, 120, 300); train("dark", [.6, 1.1], -12, 310, 335); train("approach", [.7, .6], -16, 320, 330); train("inside", [.8, .8], -16, 325, 330, True); train("cab", [.7, .9], -15, 330, 345, True); train("clawNear", [.4, .9], -12, 335, 380)
 beat(T["inside"][0], T["cab"][0], 78, db(-13)); beat(T["cab"][0], T["impact"][0] + .3, 104, db(-9)); a, b = T["cab"][0], T["impact"][0] + .42; x = tv(b - a); q = x / x[-1]; r = np.sin(2 * np.pi * np.cumsum(170 + 330 * q ** 2) / SR) + .6 * np.sin(2 * np.pi * np.cumsum(256 + 500 * q ** 2) / SR); add(a, lp(r, 2400) * q ** 2.2, db(-20))
 # crash: hit, tearing metal, groan, then nothing before the water
-h = T["impact"][0] + .42; add(h, boom(3., 38), db(2)); add(h, clank(.42), db(-3)); add(h, clank(.8), db(-7), -.4); add(h + .09, clank(1.3), db(-10), .4); add(h, bp(nz(2.2), 1200, 7000) * np.exp(-tv(2.2) * 1.9) * (.6 + .4 * np.abs(lp(nz(2.2), 28, 2)) * 18), db(-9)); add(h + .5, groan(2.4, 88), db(-12)); add(T["tilt"][0] + .5, clank(.5), db(-10), .3); add(T["tilt"][0] + .4, groan(2.6, 62), db(-9)); add(T["fall"][0] + .1, groan(1.9, 48), db(-10)); add(T["fall"][0] + .5, whoosh(1.7), db(-5)); add(T["tilt"][0] + 1.5, clank(.7), db(-13), -.4)
+h = T["impact"][0] + .42; add(h, boom(3., 38), db(9)); add(h, clank(.42), db(4)); add(h, clank(.8), db(-7), -.4); add(h + .09, clank(1.3), db(-10), .4); add(h, bp(nz(2.2), 1200, 7000) * np.exp(-tv(2.2) * 1.9) * (.6 + .4 * np.abs(lp(nz(2.2), 28, 2)) * 18), db(-9)); add(h + .5, groan(2.4, 88), db(-12)); add(T["tilt"][0] + .5, clank(.5), db(-10), .3); add(T["tilt"][0] + .4, groan(2.6, 62), db(-9)); add(T["fall"][0] + .1, groan(1.9, 48), db(-10)); add(T["fall"][0] + .5, whoosh(1.7), db(-5)); add(T["tilt"][0] + 1.5, clank(.7), db(-13), -.4)
 # toll, rescue, investigation
 def bell(f=196.): x = tv(6.); return (np.sin(2 * np.pi * f * x) + .4 * np.sin(2 * np.pi * f * 2.003 * x) + .2 * np.sin(2 * np.pi * f * 2.99 * x)) * np.exp(-x * .8)
 add(at("toll", "sterben") - .2, bell(), db(-14)); add(at("toll", "47") - .1, bell(261.6), db(-18))
