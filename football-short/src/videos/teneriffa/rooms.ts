@@ -26,7 +26,7 @@ const engPanel = () => cnv(3072, 1900, (x, W, H) => { bare(x, W, H, "#737868"); 
 const overhead = () => cnv(1200, 1200, (x, W, H) => { bare(x, W, H, "#565b52"); for (let i = 0; i < 15; i++) for (let k = 0; k < 15; k++) { const px = 45 + i * 79, py = 45 + k * 79; if (r() < 0.12) { gauge(x, px, py, 30, 2); continue; } x.fillStyle = "#121415"; x.beginPath(); x.arc(px, py, 14, 0, 7); x.fill(); x.fillStyle = "#d5d9db"; x.fillRect(px - 4, py - 20, 8, 22); if (r() > 0.8) { x.fillStyle = ["#49e08a", "#ffb53a", "#e8eef4"][(i + k) % 3]; x.fillRect(px - 12, py + 18, 24, 10); } } });
 
 export type Person = ReturnType<typeof figure> & { mouth: THREE.Object3D; talk: (t: number, on: boolean) => void; aim: (a: "L" | "R", x: number, y: number, z: number) => void };
-const person = (o: Parameters<typeof figure>[0]): Person => {
+export const person = (o: Parameters<typeof figure>[0]): Person => {
   const p = figure(o), mouth = p.head.children.find((c) => Math.abs(c.position.y + 0.072) < 0.002)!, inv = new THREE.Quaternion(), q = new THREE.Vector3();
   // forehead visible, side parting, real hair volume instead of a smooth cap
   const hr = p.head.children[1] as THREE.Mesh, hm = (hr.material as THREE.Material); hr.rotation.x = -0.72; hr.scale.set(1.0, 0.98, 1.02); hr.position.set(0, 0.012, -0.006);

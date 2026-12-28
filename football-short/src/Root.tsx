@@ -18,6 +18,8 @@ import { UeberlingenShortThumb } from "./videos/ueberlingen/ShortThumb";
 import { VShotTest } from "./videos/eschede/Short3D";
 import { EsShotTest } from "./videos/eschede/ShotTest";
 import { Teneriffa, TENERIFFA_FRAMES } from "./videos/teneriffa/Teneriffa";
+import { Wuppertal, WUPPERTAL_FRAMES } from "./videos/wuppertal/Wuppertal";
+import { WuShotTest, SHOTS as WU_SHOTS } from "./videos/wuppertal/Rail3D";
 import { TeShotTest, SHOTS as TE_SHOTS } from "./videos/teneriffa/Field3D";
 import { Eschede, ESCHEDE_FRAMES } from "./videos/eschede/Eschede";
 import { Avatar as BrandAvatar, Banner as BrandBanner, Watermark as BrandWatermark, LathenThumb, BadAiblingThumb, UeberlingenThumb2 } from "./videos/lathen/Brand";
@@ -39,6 +41,9 @@ export const Root: React.FC = () => (
     <Composition id="UeberlingenThumb2" component={UeberlingenThumb2} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="EschedeThumb" component={EschedeThumb} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="EschedeThumbBare" component={EschedeThumb} defaultProps={{ bare: true }} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="Wuppertal4K" component={Wuppertal} durationInFrames={WUPPERTAL_FRAMES} fps={30} width={3840} height={2160} />
+    <Composition id="Wuppertal1080" component={Wuppertal} durationInFrames={WUPPERTAL_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="WuShots" component={WuShotTest} durationInFrames={WU_SHOTS.length * 2} fps={30} width={1920} height={1080} />
     <Composition id="Teneriffa4K" component={Teneriffa} durationInFrames={TENERIFFA_FRAMES} fps={30} width={3840} height={2160} />
     <Composition id="Teneriffa1080" component={Teneriffa} durationInFrames={TENERIFFA_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="TeShots" component={TeShotTest} durationInFrames={TE_SHOTS.length * 2} fps={30} width={1920} height={1080} />
