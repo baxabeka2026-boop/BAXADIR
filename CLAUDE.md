@@ -21,6 +21,9 @@ Foydalanuvchi bilan o'zbekcha gaplashing. Video ichidagi matn va ovoz - inglizch
 Foydalanuvchi (2026-12-19): teglar (YouTube tags, kanal keywords) har doim o'rtasiga vergul (,) qo'yib yoziladi:
 `Teg bir, Teg ikki, Teg uch` - qo'shtirnoq va bo'sh joy bilan ajratish emas. Kanal keywords ~500 belgi.
 
+Foydalanuvchi (2026-12-28): **video teglari har doim ~480 belgi** atrofida bo'lsin (470-485, vergul va bo'sh joylar bilan; YouTube chegarasi 500,
+bo'sh joyli teg uchun u qo'shtirnoqni ham sanaydi: `len(",".join(teglar)) + 2*bo'sh_joyli_teglar <= 500`). Uzunligini Python bilan sanab tekshiring.
+
 ## Video yuklash vaqti - HAR DOIM
 
 Foydalanuvchi (2026-12-19): videolarni har kuni yoki 2 kunda bir chiqaradi. **Har bir tayyor videoni topshirgandan keyin
