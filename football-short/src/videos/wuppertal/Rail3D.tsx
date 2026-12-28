@@ -19,7 +19,7 @@ const lazy = <T,>(f: () => T) => { let v: T | undefined; return () => (v ??= f()
 let CT: THREE.Texture | null = null; const cloudTex = () => (CT ??= tex(canvas(256, 256, (x) => { const im = x.createImageData(256, 256); for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const u = (i - 128) / 128, v = (j - 128) / 128, r = Math.hypot(u, v), a = Math.max(0, 1 - r) ** 1.4 * (0.35 + 1.1 * fbm(i / 42, j / 30, 4, 5)); const q = (j * 256 + i) * 4; im.data[q] = im.data[q + 1] = im.data[q + 2] = 255; im.data[q + 3] = 255 * c01(a); } x.putImageData(im, 0, 0); }), true, false));
 const holo = (c: string, k = 1) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(c) }, k: { value: k } }, vertexShader: `varying vec3 n,v; void main(){ vec4 p=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=normalize(-p.xyz); gl_Position=projectionMatrix*p; }`, fragmentShader: `varying vec3 n,v; uniform vec3 c; uniform float k; void main(){ float f=pow(1.-abs(dot(normalize(n),normalize(v))),1.6); gl_FragColor=vec4(c*(.10+f*1.1)*k,1.); }` });
 
-const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = ({ shot, t, d, cue = 0 }) => {
+const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number; portrait?: boolean }> = ({ shot, t, d, cue = 0, portrait }) => {
   const { scene, camera, gl } = useThree(); const advance = useThree((s) => s.advance); const f = useCurrentFrame(); const { fps } = useVideoConfig(); const gt = f / fps;
   const W = useMemo(() => {
     gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
@@ -127,17 +127,38 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = ({ s
   }
   // x-ray: transparent shell, glowing passengers; everything else restores the normal look
   if (shot === "xray" || W.root.userData.x) { const on = shot === "xray", T = W.train(); W.root.userData.x = on; T.sec.forEach((s) => { const q = s.g.children[0] as THREE.Group; [0, 1].forEach((i) => { const m = (q.children[i] as THREE.Mesh).material as THREE.MeshStandardMaterial, K = on ? ss(0.2, 1.0, t) : 0; m.transparent = on; m.opacity = 1 - 0.84 * K; m.depthWrite = !on; }); s.people.traverse((o) => { if (o instanceof THREE.Mesh) { const m = o.material as THREE.MeshStandardMaterial; m.emissive.set("#ff9a2a"); m.emissiveIntensity = on ? 0.75 * ss(cue - 0.2, cue + 0.5, t) : 0; } }); }); }
+  // ---------------------------------------------------------------- 9:16 cameras of the Short (same action, own framing)
+  if (portrait) { const X = () => W.train().g.position.x;
+    if (shot === "hookClaw") { const a = lerp(0.5, 0.92, e); look(V3(Math.sin(a) * 3.3, RY + lerp(0.25, 0.45, e), RZ + Math.cos(a) * 3.3), V3(0.05, RY - 0.4, RZ + 0.05), 48, 0.004); }
+    else if (shot === "oneLeft") look(V3(lerp(1.5, 1.2, e), RY + 0.05, RZ + lerp(5.7, 5.0, e)), V3(0, RY - 0.7, RZ), 50, 0.005);
+    else if (shot === "hookRush") look(V3(lerp(3.7, 3.1, e), RY - 0.5, RZ + lerp(1.2, 1.0, e)), V3(-3.2, RY - 1.35, RZ - 0.02), 58, lerp(0.004, 0.02, k));
+    else if (shot === "title") { const p = path(lerp(-300, -235, e)); look(V3(p.x - 14, lerp(64, 46, e), p.z + lerp(-22, -12, e)), V3(20, -4, 4), 56, 0.03); }
+    else if (shot === "station") look(V3(lerp(-84, -87, e), lerp(4.2, 5.0, e), lerp(6.4, 5.8, e)), V3(-114, 9.4, 1.6), 48, 0.02);
+    else if (shot === "hookNight") look(V3(lerp(-8.6, -7.0, e), lerp(7.8, 8.7, e), lerp(13.2, 12.2, e)), V3(0.1, RY - 1.35, 2.6), 48, 0.02);
+    else if (shot === "removing") { const x = lerp(9.6, 0.1, e); look(V3(x - 0.6, RY + 0.45, 6.5), V3(x + 0.05, RY - 0.62, RZ), 56, 0.006); W.ticks.forEach((q) => (q.position.y = RY + 0.5)); }
+    else if (shot === "hookHang") { W.work.intensity *= 0.4; look(V3(lerp(2.4, 2.1, e), RY - 1.0, RZ + lerp(3.2, 2.8, e)), V3(-0.05, RY - 0.44, RZ), 50, 0.004); }
+    else if (shot === "release") { const q = W.sig().g; q.position.set(2.0, onDeck, 4.25); q.rotation.y = 0.35; look(V3(lerp(4.3, 4.0, e), RY - 0.45, lerp(8.5, 8.1, e)), V3(2.5, RY - 0.95, 3.4), 50, 0.006); }
+    else if (shot === "dark") look(V3(-40.5, 7.4, lerp(4.4, 4.6, k)), V3(lerp(-78, -62, k) + 12, 9.0, 2), 44, 0.02);
+    else if (shot === "inside") look(V3(X() + lerp(10.15, 9.9, e), RY + BODY.y + 1.78, RZ + 0.3), V3(X() + 2.5, RY + BODY.y + 0.82, RZ - 0.1), 82, 0.008, 0.012 * Math.sin(gt * 1.3));
+    else if (shot === "clawNear") look(V3(lerp(11.5, 10.5, e), RY - 1.05, RZ + 1.0), V3(0, RY - 0.95, RZ + 0.12), lerp(23, 21, e), 0.004);
+    else if (shot === "impact") { const a = Math.max(0, t - 0.42); look(V3(lerp(3.9, 3.4, e), RY + 0.3, RZ + lerp(5.0, 4.4, e)), V3(-0.75, RY - 1.0, RZ), 62, a > 0 ? 0.09 * Math.exp(-a * 2.2) + 0.008 : 0.006); }
+    else if (shot === "tilt") look(V3(lerp(19.0, 19.6, e), lerp(5.0, 4.4, e), lerp(7.6, 7.9, e)), V3(-1.0, lerp(8.8, 7.8, e), 2.0), 54, 0.05);
+    else if (shot === "fall") look(V3(lerp(14.4, 14.0, e), 0.95, lerp(-6.8, -6.4, e)), V3(0.9, lerp(7.6, 5.2, Math.pow(k, 1.7)), 3.3), 70, 0.05);
+    else if (shot === "ripples") look(V3(lerp(-7, -6.4, e), lerp(2.8, 2.5, e), lerp(6.0, 5.6, e)), V3(5.5, -0.6, -1.0), 56, 0.008);
+    else if (shot === "clue2") look(V3(lerp(-0.45, 0.45, e), RY - 0.1, lerp(9.5, 9.1, e)), V3(0.02, RY - 0.85, 3.4), 56, 0.006);
+    else if (shot === "end1") { const a = lerp(-0.55, -0.2, e); W.pts[0].intensity *= 1.8; look(V3(Math.sin(a) * 3.7, RY - 0.45, RZ + Math.cos(a) * 3.7), V3(-0.05, RY - 0.36, RZ), 50, 0.003); }
+    [...W.ticks, ...W.qs, W.ring].forEach((q) => q.quaternion.copy(cam.quaternion)); }
   // ---------------------------------------------------------------- lights and camera
   [W.work, ...W.pts, W.rim].forEach((l) => (l.visible = l.intensity > 0.01)); const kd = W.key.position.clone(); W.key.position.copy(focus).addScaledVector(kd, 90); W.key.target.position.copy(focus); { const c = W.key.shadow.camera; c.left = c.bottom = -span; c.right = c.top = span; c.near = 20; c.far = 190; c.updateProjectionMatrix(); }
   if (lampsOn) w.lamps.children.forEach((s) => { const D = s.position.distanceTo(cam.position); (s as THREE.Sprite).material.opacity = 0.9 * c01((D - 5) / 8); });
   W.mist.forEach((s) => { if (s.visible) s.material.opacity = s.userData.o * c01((s.position.distanceTo(cam.position) - s.scale.x * 0.35) / 10); });
-  cam.near = near; cam.far = far; cam.aspect = 1920 / 1080; cam.setViewOffset(1920, 1080, 0, BAND, 1920, 1080 - 2 * BAND); cam.updateProjectionMatrix(); w.sky.position.copy(cam.position); cull(cam, focus, span, w.water.visible, 2.6 / (scene.fog as THREE.FogExp2).density);
+  cam.near = near; cam.far = far; if (portrait) { cam.aspect = 1080 / 1920; cam.clearViewOffset(); } else { cam.aspect = 1920 / 1080; cam.setViewOffset(1920, 1080, 0, BAND, 1920, 1080 - 2 * BAND); } cam.updateProjectionMatrix(); w.sky.position.copy(cam.position); cull(cam, focus, span, w.water.visible, 2.6 / (scene.fog as THREE.FogExp2).density);
   const drawn = useRef(0);
   useEffect(() => { const H = delayRender(`wuppertal ${f}`); const raf = requestAnimationFrame(() => { if (drawn.current++ < 1) advance(performance.now()); { const c = gl.getContext(), px = new Uint8Array(4); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, px); /* waits until the picture is really drawn */ } requestAnimationFrame(() => requestAnimationFrame(() => continueRender(H))); }); return () => { cancelAnimationFrame(raf); continueRender(H); }; }, [f, advance, gl]);
   return (<EffectComposer multisampling={4}><primitive object={post.clean} dispose={null} /><primitive object={post.bloom} dispose={null} /><primitive object={post.tone} dispose={null} /></EffectComposer>);
 };
-export const Rail3D: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = (p) => { const { width, height: H } = useVideoConfig(), sep = p.shot === "old1901" || p.shot === "elephant" || p.shot === "eleStand";
-  return (<div style={{ position: "absolute", left: 0, top: (BAND * width) / 1920, width, height: H - (2 * BAND * width) / 1920, filter: sep ? "sepia(0.72) contrast(1.08) brightness(0.98)" : undefined }}><ThreeCanvas width={width} height={H - (2 * BAND * width) / 1920} shadows camera={{ fov: 46, near: 0.25, far: 3200, position: [0, 0, 100] }} gl={{ antialias: false, toneMapping: THREE.NoToneMapping, outputColorSpace: THREE.SRGBColorSpace }}><Inner {...p} /></ThreeCanvas></div>); };
+export const Rail3D: React.FC<{ shot: Shot; t: number; d: number; cue?: number; portrait?: boolean }> = (p) => { const { width, height: H } = useVideoConfig(), band = p.portrait ? 0 : BAND, sep = p.shot === "old1901" || p.shot === "elephant" || p.shot === "eleStand";
+  return (<div style={{ position: "absolute", left: 0, top: (band * width) / 1920, width, height: H - (2 * band * width) / 1920, filter: sep ? "sepia(0.72) contrast(1.08) brightness(0.98)" : undefined }}><ThreeCanvas width={width} height={H - (2 * band * width) / 1920} shadows camera={{ fov: 46, near: 0.25, far: 3200, position: [0, 0, 100] }} gl={{ antialias: false, toneMapping: THREE.NoToneMapping, outputColorSpace: THREE.SRGBColorSpace }}><Inner {...p} /></ThreeCanvas></div>); };
 /** dev helper: frame 2i / 2i+1 = shot i early / late */
 const TD: Partial<Record<Shot, [number, number]>> = { elephant: [4.2, 1.1], gap26: [3.5, 1], hookHang: [1.4, 0.55], release: [2.3, 1.1], clue2: [9, 4.5], xray: [5.8, 2.6] };
 export const WuShotTest: React.FC = () => { const f = useCurrentFrame(), i = Math.floor(f / 2) % SHOTS.length, [d, c] = TD[SHOTS[i]] ?? [3.5, 1]; return <Rail3D shot={SHOTS[i]} t={d * [0.3, 0.9][f % 2]} d={d} cue={c} />; };

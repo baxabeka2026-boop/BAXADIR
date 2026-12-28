@@ -7,10 +7,10 @@ CH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
 OUT=${OUT:-$PWD/out/wuppertal/$COMP}; BUNDLE=${BUNDLE:-$PWD/out/wuppertal/bundle}; LOG=$OUT/render.log; mkdir -p $OUT/chunks $OUT/locks
 rmdir $OUT/locks/* 2>/dev/null
 [ -n "$REBUNDLE" -o ! -s $BUNDLE/index.html ] && npx remotion bundle src/index.ts --out-dir=$BUNDLE --log=error >> $LOG 2>&1
-TOTAL=$(npx tsx -e "import {TOTAL_FRAMES} from './src/videos/wuppertal/timeline.ts'; console.log(TOTAL_FRAMES)")
+TOTAL=${TOTAL:-$(npx tsx -e "import {TOTAL_FRAMES} from './src/videos/wuppertal/timeline.ts'; console.log(TOTAL_FRAMES)")}
 echo "start $(date +%T) total $TOTAL workers $WORKERS" >> $LOG
 worker() {
-  export REMOTION_TMP=$PWD/remotion-tmp/wu_w$1; export TEMP=$REMOTION_TMP TMP=$REMOTION_TMP TMPDIR=$REMOTION_TMP; mkdir -p $REMOTION_TMP
+  export REMOTION_TMP=$PWD/remotion-tmp/${TAG:-wu}_w$1; export TEMP=$REMOTION_TMP TMP=$REMOTION_TMP TMPDIR=$REMOTION_TMP; mkdir -p $REMOTION_TMP
   for ((a=0; a<TOTAL; a+=STEP)); do
     b=$((a+STEP-1)); [ $b -ge $TOTAL ] && b=$((TOTAL-1)); n=$(printf %05d $a); o=$OUT/chunks/c_$n.mp4
     [ -s "$o" ] && continue; mkdir $OUT/locks/$n 2>/dev/null || continue
