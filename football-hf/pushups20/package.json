@@ -1,0 +1,1 @@
+{ "name": "pushups20", "private": true, "scripts": { "music": "python3 tools/music.py" } }

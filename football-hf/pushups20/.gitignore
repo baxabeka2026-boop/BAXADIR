@@ -1,0 +1,6 @@
+out/
+.hyperframes/
+out_render.log
+node_modules/
+__pycache__/
+assets/mix.wav
