@@ -1,0 +1,12 @@
+{
+  "seconds": 10, "fps": 24, "width": 1920, "height": 1080, "samples": 20, "bpm": 120,
+  "text": { "hook": "5 PUSH-UPS?", "D": "DOWN", "L": "LEFT", "R": "RIGHT", "C": "CLAP!", "H": "HOLD IT!", "end1": "HOW MANY", "end2": "DID YOU DO?", "cta": "COMMENT!" },
+  "notes": [
+    { "t": 1.5, "k": "D", "n": 1 },
+    { "t": 2.5, "k": "L", "n": 2 },
+    { "t": 3.5, "k": "R", "n": 3 },
+    { "t": 4.5, "k": "D", "n": 4, "clap": 1 },
+    { "t": 5.5, "k": "D", "n": 5, "hold": 1.5 }
+  ],
+  "finish": 7.5
+}
