@@ -44,7 +44,7 @@ export const makeWater = () => { const w = new Reflector(new THREE.PlaneGeometry
     void main(){ vec2 p=vW.xz; float e=.09; float a=hh(p); vec2 g=vec2(hh(p+vec2(e,0.))-a,hh(p+vec2(0.,e))-a)/e; float d=distance(cameraPosition,vW);
       if(rip.z>0.){ vec2 q=p-rip.xy; float r=length(q),w=rip.z*2.6; g+=normalize(q+1e-4)*sin((r-w)*5.)*exp(-abs(r-w)*.55)*rip.w*exp(-rip.z*.5); }
       vec4 u=vU; float f=amp/(1.+d*.02); u.x+=g.x*f*u.w; vec3 r=vec3(0.); for(int i=0;i<5;i++){ vec4 q=u; q.y+=(g.y*f*2.2+(float(i)-2.)*.0075*(1.+a))*u.w; r+=texture2DProj(tDiffuse,q).rgb; } r/=5.;
-      vec3 v=normalize(cameraPosition-vW),nr=normalize(vec3(-g.x*.22,1.,-g.y*.22)); float F=mixK+(1.-mixK)*pow(1.-max(dot(v,nr),0.),4.); vec3 c=mix(deep*(.75+.5*a),r,clamp(F,0.,1.));
+      vec3 v=normalize(cameraPosition-vW),nr=normalize(vec3(-g.x*.22,1.,-g.y*.22)); float F=mixK+(1.-mixK)*pow(clamp(1.-dot(v,nr),0.,1.),4.); vec3 c=mix(deep*(.75+.5*a),r,clamp(F,0.,1.));
       c+=sun.w*vec3(1.,.93,.8)*pow(max(dot(reflect(-v,nr),normalize(sun.xyz)),0.),180.); float k=1.-exp(-fogD*fogD*d*d); gl_FragColor=vec4(mix(c,fogC,k),1.); }` } } as never) as unknown as THREE.Mesh; w.rotation.x = -Math.PI / 2; return w; };
 
 // ---------------------------------------------------------------- sky

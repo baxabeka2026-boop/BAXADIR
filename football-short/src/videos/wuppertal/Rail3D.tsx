@@ -5,7 +5,7 @@ import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from "re
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
-import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
+import { BlendFunction, BloomEffect, ShaderPass, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { canvas, c01, fbm, glow, glowMat, lerp, mat, rng, ss, tex, textPlane, V3 } from "./kit";
 import { BODY, makeBogie, makeClaw, makeNew, makeOld, makeTrain } from "./train";
 import { cull, ground, makeElephant, makeEngine, makeWorker, makeWorld, path, RY, RZ, WALL, Worker } from "./world";
@@ -45,7 +45,10 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = ({ s
     const sig = lazy(() => { const g = new THREE.Group(), p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.3, 12), mat("#20262a", 0.6, 0.4)), b = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.8, 0.26), mat("#101315", 0.7)); b.position.y = 1.4; g.add(p, b); const mk = (y: number, c: string) => { const m = new THREE.Mesh(new THREE.CircleGeometry(0.1, 24), glowMat(c, 1)); m.position.set(0, y, 0.135); const s = glow(c, 0.9, 0); s.position.set(0, y, 0.2); g.add(m, s); return { m, s }; }; const r = mk(1.58, "#ff2a1c"), gr = mk(1.22, "#3dff9a"); dyn.add(g); return { g, r, gr }; });
     return { root, dyn, w, train, old, old50, neu, claw, more, strutClaws, eleJ, eleS, engine, crew, boss, helpers, ghost, dim, zone, key, rim, hemi, work, pts, spk, drops, mist, ring, ticks, qs, candles, sig, eN: env("#16264a", "#3a4c70", "#0a0d12", 0.7), eD: env("#5d8fc8", "#d6e2ea", "#5d6352", 3), eO: env("#aeb9c4", "#d2d8dc", "#5b5f58", 0.6), eG: env("#4f74a8", "#f2c18e", "#4a4438", 4) };
   }, [gl]);
-  const post = useMemo(() => ({ bloom: new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.8, luminanceThreshold: 0.85, luminanceSmoothing: 0.3, mipmapBlur: true, radius: 0.72, levels: 6 }), tone: new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }) }), []);
+  // a single NaN/Inf pixel grows into a black rectangle in the mipmap bloom: replace such pixels by their valid neighbours first
+  const post = useMemo(() => ({ clean: new ShaderPass(new THREE.ShaderMaterial({ uniforms: { inputBuffer: { value: null } }, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: "varying vec2 vUv; void main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 1., 1.); }", fragmentShader: `uniform sampler2D inputBuffer; varying vec2 vUv;
+    bool ok(vec4 c){ return !(any(isnan(c)) || any(isinf(c))) && c.r >= 0. && c.g >= 0. && c.b >= 0. && c.r + c.g + c.b < 3e4; }
+    void main(){ vec4 c = texture2D(inputBuffer, vUv); if (!ok(c)) { vec2 px = 1. / vec2(textureSize(inputBuffer, 0)); vec4 a = vec4(0.); float n = 0.; for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) { vec4 q = texture2D(inputBuffer, vUv + vec2(i, j) * px); if (ok(q)) { a += q; n += 1.; } } c = n > 0. ? a / n : vec4(0., 0., 0., 1.); } gl_FragColor = vec4(min(c.rgb, vec3(60.)), 1.); }` }), "inputBuffer"), bloom: new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.8, luminanceThreshold: 0.85, luminanceSmoothing: 0.3, mipmapBlur: true, radius: 0.72, levels: 6 }), tone: new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }) }), []);
   useEffect(() => { scene.add(W.root); return () => { scene.remove(W.root); }; }, [scene, W]);
 
   const cam = camera as THREE.PerspectiveCamera, k = c01(t / Math.max(0.01, d)), e = ease(k), sh = Math.sin(gt * 7.1) * 0.6 + Math.sin(gt * 12.7) * 0.4, sv = Math.cos(gt * 8.3) * 0.6 + Math.sin(gt * 13.1) * 0.4; const w = W.w;
@@ -131,7 +134,7 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = ({ s
   cam.near = near; cam.far = far; cam.aspect = 1920 / 1080; cam.setViewOffset(1920, 1080, 0, BAND, 1920, 1080 - 2 * BAND); cam.updateProjectionMatrix(); w.sky.position.copy(cam.position); cull(cam, focus, span, w.water.visible, 2.6 / (scene.fog as THREE.FogExp2).density);
   const drawn = useRef(0);
   useEffect(() => { const H = delayRender(`wuppertal ${f}`); const raf = requestAnimationFrame(() => { if (drawn.current++ < 1) advance(performance.now()); { const c = gl.getContext(), px = new Uint8Array(4); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, px); /* waits until the picture is really drawn */ } requestAnimationFrame(() => requestAnimationFrame(() => continueRender(H))); }); return () => { cancelAnimationFrame(raf); continueRender(H); }; }, [f, advance, gl]);
-  return (<EffectComposer multisampling={4}><primitive object={post.bloom} dispose={null} /><primitive object={post.tone} dispose={null} /></EffectComposer>);
+  return (<EffectComposer multisampling={4}><primitive object={post.clean} dispose={null} /><primitive object={post.bloom} dispose={null} /><primitive object={post.tone} dispose={null} /></EffectComposer>);
 };
 export const Rail3D: React.FC<{ shot: Shot; t: number; d: number; cue?: number }> = (p) => { const { width, height: H } = useVideoConfig(), sep = p.shot === "old1901" || p.shot === "elephant" || p.shot === "eleStand";
   return (<div style={{ position: "absolute", left: 0, top: (BAND * width) / 1920, width, height: H - (2 * BAND * width) / 1920, filter: sep ? "sepia(0.72) contrast(1.08) brightness(0.98)" : undefined }}><ThreeCanvas width={width} height={H - (2 * BAND * width) / 1920} shadows camera={{ fov: 46, near: 0.25, far: 3200, position: [0, 0, 100] }} gl={{ antialias: false, toneMapping: THREE.NoToneMapping, outputColorSpace: THREE.SRGBColorSpace }}><Inner {...p} /></ThreeCanvas></div>); };
