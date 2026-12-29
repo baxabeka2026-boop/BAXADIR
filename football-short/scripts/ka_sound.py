@@ -1,6 +1,6 @@
 """Synthesised sound design for Kaprun 2000 (no samples): mountain wind, heater hum, funicular, crowd murmur, fire, hydraulic hiss, brake, power loss, dull blows, siren, helicopter,
 steel door, investigation bed, gavel, bell, camera shutter for the real photos. No screams. Reads out/kaprun/cuts.json + audio/voice.wav -> out/kaprun/mix.wav (48 kHz stereo). usage: python3 scripts/ka_sound.py"""
-import json, re, numpy as np
+import json, os, re, numpy as np
 from scipy.signal import butter, sosfilt, sosfiltfilt
 from scipy.io import wavfile
 SR = 48000; J = json.load(open("out/kaprun/cuts.json")); TOT = J["total"]; N = int((TOT + 0.2) * SR)
@@ -24,11 +24,12 @@ def at(seg, w, n=0): return [x["start"] for x in W if x["seg"] == seg and cl(x["
 
 
 
+MUSIC = int(os.environ.get("MUSIC", "0"))  # the owner wants no background music (2026-12-29): no notes, no drone, heartbeat only in the hook and in the second before
 # ---- drone bed with a level per scene
 t = np.arange(N) / SR; lvl = np.full(N, 0.4)
 for k, v in dict(blumenPhoto=.4, oldCar=.3, talPhoto=.25, platform2=.25, bergungPhoto=.5, wrackPhoto=.7, drachenPhoto=.5, torPhoto=.3, mauerPhoto=.2, bandPhoto=.2, sumPhoto=.4, callFire=.95, fistsB=.9, fists2=.9, adviceB=.7, advice2=.8, mountIn=.5, fleeB=.9, nothing=.45, sinceIn=.35, hornPhoto=.2, herbstPhoto=.2, skiPhoto=.2, ortPhoto=.2, timelapse=.2, tafelPhoto=.25, courtPhoto=.35, heilPhoto=.35, todayPhoto=.25, topPhoto=.5, hookHome=.6, hookCab=.8, hookPhoto=.7, hookHole=.9, hookTwelve=1, black0=0, title=.5, glacier=.25, through=.4, bahn=.25, compare=.25, cable=.3, winch=.4, bridge=.25, lineMap=.4, tube=.7, newCars=.3, cabNew=.45, platform=.2, boarding=.2, depart=.35, ends=.45, cabEmpty=.75, smoke20=.75, inSmoke=.8, ahead=.8, holePhoto=.9, ahead2=.9, swallow=1, black1=0, fireStart=.8, hose=1, fireGrow=1, brake=1, deep=.6, cabTop=.7, doors=.8, black=.6, fists=.95, window=.9, twelve=.95, advice=.8, chimney=.5, daylight=.45, free=.15, engine=.5, helis=.45, flee=.7, rope=.6, counter=.7, topDoor=.75, topSmoke=.7, toll=.35, how=.45, ruled=.6, word=.45, since=.25, closed=.35, memorial=.25, memIn=.2, memPhoto=.2, items=.6, ask=.8, end=.35).items():
     if k in T: lvl[int(T[k][0] * SR):int(T[k][1] * SR)] = v
-lvl = lp(lvl, 0.8, 2); dr = .5 * np.sin(2 * np.pi * 41.2 * t) + .32 * np.sin(2 * np.pi * 61.7 * t + .4 * np.sin(.3 * t)) + .16 * np.sin(2 * np.pi * 82.4 * t); pad = (dr + lp(hp(rng.standard_normal(N), 160), 800) * .2) * lvl; L += pad * db(-17); R += np.roll(pad, 260) * db(-17)
+lvl = lp(lvl, 0.8, 2); dr = MUSIC * .5 * np.sin(2 * np.pi * 41.2 * t) + MUSIC * .32 * np.sin(2 * np.pi * 61.7 * t + .4 * np.sin(.3 * t)) + MUSIC * .16 * np.sin(2 * np.pi * 82.4 * t); pad = (dr + lp(hp(rng.standard_normal(N), 160), 800) * .2) * lvl; L += pad * db(-17); R += np.roll(pad, 260) * db(-17)
 
 # ---- ambiences per cut
 def bed_(k, x, lev, a=.15, r=.15, wide=True):
@@ -63,6 +64,7 @@ def dull(): x = tv(.28); return np.sin(2 * np.pi * (120 - 60 * x) * x) * np.exp(
 # ---- hits, risers, whooshes, ticks
 def thump(): x = tv(.35); return np.sin(2 * np.pi * (55 - 25 * x) * x) * np.exp(-x * 14)
 def beat(a, b, bpm, g):
+    if not MUSIC and a > T["black1"][0]: return
     while a < b - .2: add(a, thump(), g); add(a + .24, thump(), g * .55); a += 60 / bpm
 def boom(d=2.5, f=46): x = tv(d); return np.sin(2 * np.pi * (f - 16 * x / d) * x) * np.exp(-x * 2.2) + lp(nz(d)[:len(x)], 300) * np.exp(-x * 6) * .6
 def whoosh(d=.9):
@@ -73,7 +75,7 @@ def click(f=1800): x = tv(.03); return bp(nz(.03), f * .6, f * 1.6) * np.exp(-x 
 def paper(): n = int(.35 * SR); return bp(rng.standard_normal(n), 800, 6000) * np.sin(np.pi * np.linspace(0, 1, n)) ** 2
 def stamp(): x = tv(.5); return np.sin(2 * np.pi * (90 - 40 * x) * x) * np.exp(-x * 16) + bp(nz(.5), 200, 2000) * np.exp(-x * 40) * .6
 def static(d, g=1.): n = int(d * SR); return bp(rng.standard_normal(n), 900, 3800) * (.55 + .45 * np.abs(lp(rng.standard_normal(n), 22, 2)) * 14) * env(n, .01, .03) * g
-def pluck(f, d=3.): x = tv(d); return sum(np.sin(2 * np.pi * f * h * x) * np.exp(-x * (1.2 + h * .8)) / h for h in (1, 2, 3, 4))
+def pluck(f, d=3.): x = tv(d); return x * 0 if not MUSIC else sum(np.sin(2 * np.pi * f * h * x) * np.exp(-x * (1.2 + h * .8)) / h for h in (1, 2, 3, 4))
 
 
 def shutter(): c = click(2600); o = np.zeros(int(.2 * SR)); o[:len(c)] += c * 1.4; j = int(.075 * SR); o[j:j + len(c)] += click(1500) * 1.1; return o
@@ -117,7 +119,7 @@ for w, g in (("Heiße", -15), ("zieht", -15)): d = 2.2; add(at("chimney", w) - .
 add(at("chimney", "Kamin"), stamp(), db(-8)); add(at("chimney", "Oberhalb"), boom(2., 44), db(-13)); add(at("chimney", "Unterhalb"), pluck(587.3, 2.6), db(-22))
 c = T["pass"][0] + .3
 while c < T["daylight"][1] - .4: add(c, hall(clank(1.6) * .35 + np.pad(dull(), (0, int(1.1 * SR) - int(.28 * SR)))[:int(1.1 * SR)], .8), db(-22), rng.uniform(-.3, .3)); c += .58
-beat(T["pass"][0], T["daylight"][0], 88, db(-12)); a, b = T["daylight"][0], T["free"][0] + .6; x = tv(b - a); q = x / x[-1]; add(a, sum(np.sin(2 * np.pi * f * x) for f in (293.7, 440., 587.3)) * q ** 1.6 * env(len(x), .3, .4), db(-27)); wind("daylight", -29)
+beat(T["pass"][0], T["daylight"][0], 88, db(-12)); a, b = T["daylight"][0], T["free"][0] + .6; x = tv(b - a); q = x / x[-1]; add(a, MUSIC * sum(np.sin(2 * np.pi * f * x) for f in (293.7, 440., 587.3)) * q ** 1.6 * env(len(x), .3, .4), db(-27)); wind("daylight", -29)
 for k, f in enumerate((587.3, 493.9, 440.)): add(T["free"][0] + .3 + k * .9, pluck(f, 4), db(-23))
 # rescue
 d = D("engine") + 1.2; x = tv(d); f = np.where((x % 1.5) < .75, 435., 580.); add(T["engine"][0] - .2, lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .5, 1500) * env(len(x), .4, 1.3), db(-27), -.3)

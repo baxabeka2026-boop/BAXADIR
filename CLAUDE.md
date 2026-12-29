@@ -63,7 +63,7 @@ Foydalanuvchi (2026-12-29): "Yanada ko'paytir haqiqiy rasmlarni, videolar bo'lsa
 - Kadrda "ECHTES FOTO" / "ECHTES VIDEO" yozuvi va muallif + litsenziya; tavsifda FOTOS bo'limi. Voqea kunidan bo'lmagan rasm sanasi bilan ko'rsatiladi, voqea kuni deb aytilmaydi.
 - Kod: `football-short/src/videos/kaprun/Photo.tsx`.
 
-## Fon musiqasi prompti - HAR DOIM
+## Fon musiqasi QO'YILMAYDI
 
-Foydalanuvchi (2026-12-29): shu va keyingi videolarga fon uchun musiqa prompti yozilsin, **qayg'uli** bo'lsin.
-Har bir yangi video matni bilan birga inglizcha musiqa promptini ham bering (instrumental, vokalsiz, barabansiz, hikoyachi ovoziga joy qoldiradigan). Asosi: `MUSIQA_PROMPTLAR.md`.
+Foydalanuvchi (2026-12-29): "Fonga musiqa kerak emas." Videolarga fon musiqasi (kuy, akkord, dron) qo'shilmaydi: faqat hikoyachi ovozi,
+tabiiy tovushlar va effektlar (shamol, poyezd, olov, zarba). So'rasa, tayyor Suno prompti `MUSIQA_PROMPTLAR.md` da.
