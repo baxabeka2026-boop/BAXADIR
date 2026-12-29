@@ -12,7 +12,18 @@ Eine Frage an dich: In welche Richtung wärst du gelaufen? Schreib es in die Kom
 
 Abonniere den Kanal, wenn du wissen willst, was in der Sekunde davor geschah.
 
-(Kapitel: video tayyor bo'lgach qo'shiladi)
+KAPITEL
+0:00 Ein Heizlüfter für die Wohnung
+0:24 Die Gletscherbahn Kaprun 2
+1:18 Samstag, 9:02 Uhr
+2:20 Das Feuer im leeren Führerstand
+3:29 Zwölf Menschen am Fenster
+3:48 Warum der Tunnel ein Kamin ist
+4:56 Der Gegenzug und die Bergstation
+5:33 Die Ermittlung: vier Spuren
+7:09 Das Urteil: 16 Freisprüche
+7:45 Was sich geändert hat
+8:28 Wohin wärst du gelaufen?
 
 FOTOS
 Gletscherbahn Kaprun 2, 2000: Adrian Pingstone, gemeinfrei
