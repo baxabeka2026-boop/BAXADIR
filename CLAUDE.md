@@ -44,11 +44,12 @@ Foydalanuvchi (2026-12-19): har bir thumbnail kanal uslubida (namuna: `football-
 ## Shorts uzunligi - HAR DOIM
 
 Foydalanuvchi (2026-12-25): Shorts 50 soniya - 1 daqiqa atrofida bo'lsin, lekin 1 daqiqaga yetmasin.
-"Die Sekunde Davor" Shorts: ovoz ~50-54 s (~115-122 so'z), oxiridagi 2 s thumbnail bilan 53-58 s. MP3 kelganda uzunligini tekshiring.
+"Die Sekunde Davor" Shorts: ovoz ~50-55 s (~115-124 so'z), jami 52-58 s (oxirida thumbnail yo'q). MP3 kelganda uzunligini tekshiring.
 
-## Video oxirida thumbnail - HAR DOIM
+## Video oxirida thumbnail QO'YILMAYDI - HAR DOIM
 
-Foydalanuvchi (2026-12-23): thumbnail rasmni o'zi yuboradi; **har bir video oxiriga o'sha rasm 2 soniyaga qo'yiladi**:
-- `football-short/scripts/add_thumb_end.sh video.mp4 thumb.png out.mp4` (oxiriga 2 s kadr + yumshoq past zarb).
-- Video topshirilganda thumbnail prompti ham birga yoziladi (9:16 va 16:9), foydalanuvchi rasmni yaratib yuboradi.
-- Rasm hali kelmagan bo'lsa, videoni rasmsiz bering va rasmni so'rang; kelgach qo'shib qayta yuboring.
+Foydalanuvchi (2026-12-29): "Thumbnail shart emas oxirida qo'yma, qolgan videolarda ham, esda saqla, eslat har bir videoda."
+(2026-12-23 dagi "oxiriga 2 soniya thumbnail" qoidasi bekor qilindi.)
+- Hech bir video yoki Shorts oxiriga thumbnail rasm qo'shilmaydi (`add_thumb_end.sh` ishlatilmaydi, `*_finish.sh` ga rasm berilmaydi).
+- **Har bir video topshirilganda bir qatorda eslating:** oxirida thumbnail yo'q, uni YouTube'da alohida yuklash kerak.
+- Thumbnail prompti (9:16 va 16:9) har bir video bilan birga yozilaveradi; rasm kelishini kutib videoni to'xtatib turmang.
