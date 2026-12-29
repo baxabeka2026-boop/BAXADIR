@@ -6,7 +6,7 @@ Kaprun 2000: Der Heizlüfter, der 155 Menschen das Leben kostete
 ## Tavsif
 11. November 2000, 9:02 Uhr. In der Talstation der Gletscherbahn Kaprun 2 steigen 161 Fahrgäste und ein Wagenbegleiter in einen Zug ohne Motor. Zwanzig Meter nach der Abfahrt steigt Rauch auf. Sechshundert Meter tief im Tunnel bleibt der Zug stehen. Nur zwölf Menschen aus diesem Zug überleben.
 
-Diese 3D-Rekonstruktion zeigt, was geschah, und folgt den Spuren der Ermittler: ein Heizlüfter für die Wohnung, Hydrauliköl unter hohem Druck, fehlende Rauchmelder und ein einziges Wort in den Papieren. An mehreren Stellen siehst du neben der Rekonstruktion echte Fotos der Bahn und der Gedenkstätte.
+Diese 3D-Rekonstruktion zeigt, was geschah, und folgt den Spuren der Ermittler: ein Heizlüfter für die Wohnung, Hydrauliköl unter hohem Druck, fehlende Rauchmelder und ein einziges Wort in den Papieren. An vielen Stellen siehst du direkt neben der Rekonstruktion echte Fotos: die Bahn, den Tunnel, den Gegenzug nach der Bergung und die Gedenkstätte.
 
 Eine Frage an dich: In welche Richtung wärst du gelaufen? Schreib es in die Kommentare.
 
@@ -30,8 +30,11 @@ Gletscherbahn Kaprun 2, 2000: Adrian Pingstone, gemeinfrei
 Zug in der Bergstation: Ap320, CC BY-SA 4.0 (bearbeitet: Gesicht unkenntlich gemacht)
 Gedenkstätte außen, 2007: Mrogier, CC BY 3.0 (Ausschnitt)
 Gedenkstätte innen, 2007: Mrogier, CC BY-SA 3.0 (Ausschnitt)
-Alle Fotos: Wikimedia Commons
-Lizenzen: https://creativecommons.org/licenses/by/3.0/ · https://creativecommons.org/licenses/by-sa/3.0/ · https://creativecommons.org/licenses/by-sa/4.0/
+Kitzsteinhorn, 2014 und 2015: Wald1siedel, CC BY-SA 3.0 (2014: Ausschnitt)
+Gedenktafel: pfatterüberalles (Flickr), CC BY 2.0 (Ausschnitt)
+Blumen an der Talstation: www.pruvodce.info
+Fotos mit CC-Lizenz und gemeinfreie Fotos: Wikimedia Commons und Flickr
+Lizenzen: https://creativecommons.org/licenses/by/2.0/ · https://creativecommons.org/licenses/by/3.0/ · https://creativecommons.org/licenses/by-sa/3.0/ · https://creativecommons.org/licenses/by-sa/4.0/
 
 Die 3D-Szenen sind eine vereinfachte Darstellung auf Grundlage öffentlich zugänglicher Berichte. Sie zeigen keine realen Personen.
 

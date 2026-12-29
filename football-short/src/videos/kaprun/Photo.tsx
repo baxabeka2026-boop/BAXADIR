@@ -11,11 +11,22 @@ export const PHOTOS = {
   horn: { src: "horn.jpg", bg: "horn_bg.jpg", ar: 1920 / 870, credit: "Wald1siedel, 2015 · CC BY-SA 3.0" },
   herbst: { src: "herbst.jpg", bg: "herbst_bg.jpg", ar: 1920 / 1000, credit: "Wald1siedel, 2014 · CC BY-SA 3.0 · Ausschnitt" },
   tafel: { src: "tafel.jpg", bg: "tafel_bg.jpg", ar: 1380 / 1520, credit: "pfatterüberalles · CC BY 2.0 · Ausschnitt" },
+  // sent by the channel owner; photographer only shown where the picture names one
+  blumen: { src: "user/blumen.jpg", bg: "user/blumen_bg.jpg", ar: 1920 / 1426, credit: "www.pruvodce.info" },
+  talstation: { src: "user/talstation.jpg", bg: "user/talstation_bg.jpg", ar: 1920 / 1632, credit: "" },
+  bergung: { src: "user/bergung.jpg", bg: "user/bergung_bg.jpg", ar: 1920 / 2164, credit: "" },
+  tor: { src: "user/tor.jpg", bg: "user/tor_bg.jpg", ar: 1920 / 1126, credit: "" },
+  altwagen: { src: "user/altwagen.jpg", bg: "user/altwagen_bg.jpg", ar: 1920 / 1258, credit: "" },
+  wrack: { src: "user/wrack.jpg", bg: "user/wrack_bg.jpg", ar: 1920 / 1090, credit: "" },
+  drachen: { src: "user/drachen.jpg", bg: "user/drachen_bg.jpg", ar: 1920 / 1268, credit: "" },
+  mauer: { src: "user/mauer.jpg", bg: "user/mauer_bg.jpg", ar: 1920 / 1068, credit: "" },
+  innen: { src: "user/innen.jpg", bg: "user/innen_bg.jpg", ar: 1920 / 1274, credit: "" },
+  band: { src: "user/band.jpg", bg: "user/band_bg.jpg", ar: 1920 / 1268, credit: "" },
 } as const;
 export type PhotoId = keyof typeof PHOTOS;
 const RED = "#e0251b";
 const Plate: React.FC<{ s?: string; c?: string }> = ({ s = "ECHTES FOTO", c = RED }) => <div style={{ display: "inline-block", fontFamily: MONO, fontWeight: 800, fontSize: 27, letterSpacing: "0.2em", color: "#fff", background: c, padding: "7px 10px 7px 20px", borderRadius: 5 }}>{s}</div>;
-const Credit: React.FC<{ s: string; style?: React.CSSProperties }> = ({ s, style }) => <div style={{ fontFamily: MONO, fontSize: 19, color: "#cbd3dc", letterSpacing: "0.03em", textShadow: "0 1px 6px rgba(0,0,0,0.9)", ...style }}>Foto: {s}</div>;
+const Credit: React.FC<{ s: string; style?: React.CSSProperties }> = ({ s, style }) => !s ? null : <div style={{ fontFamily: MONO, fontSize: 19, color: "#cbd3dc", letterSpacing: "0.03em", textShadow: "0 1px 6px rgba(0,0,0,0.9)", ...style }}>Foto: {s}</div>;
 const Flash: React.FC<{ t: number }> = ({ t }) => (t < 0.32 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: interpolate(t, [0, 0.05, 0.32], [0.85, 0.75, 0], cl) }} /> : null);
 const Print: React.FC<{ src: string; x: number; y: number; w: number; h: number; rot?: number; z: number; ox?: number; oy?: number; o?: number }> = ({ src, x, y, w, h, rot = 0, z, ox = 0.5, oy = 0.5, o = 1 }) => (
   <div style={{ position: "absolute", left: x - 14, top: y - 14, width: w + 28, height: h + 28, background: "#f3efe6", boxShadow: "0 26px 70px rgba(0,0,0,0.75)", transform: `rotate(${rot}deg)`, opacity: o }}><div style={{ position: "absolute", left: 14, top: 14, width: w, height: h, overflow: "hidden", background: "#111" }}><Img src={staticFile(`kaprun/${src}`)} style={{ width: w, height: h, objectFit: "cover", transform: `scale(${z})`, transformOrigin: `${ox * 100}% ${oy * 100}%` }} /></div></div>

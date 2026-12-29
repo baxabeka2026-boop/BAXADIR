@@ -62,3 +62,8 @@ Foydalanuvchi (2026-12-29): "Yanada ko'paytir haqiqiy rasmlarni, videolar bo'lsa
 - Faqat erkin litsenziya (public domain, CC0, CC BY, CC BY-SA) yoki foydalanuvchi o'zi sotib olgan/yuborgan fayl. Matbuot (APA, Getty, dpa) va YouTube videolari ruxsatsiz qo'yilmaydi (strike xavfi).
 - Kadrda "ECHTES FOTO" / "ECHTES VIDEO" yozuvi va muallif + litsenziya; tavsifda FOTOS bo'limi. Voqea kunidan bo'lmagan rasm sanasi bilan ko'rsatiladi, voqea kuni deb aytilmaydi.
 - Kod: `football-short/src/videos/kaprun/Photo.tsx`.
+
+## Fon musiqasi prompti - HAR DOIM
+
+Foydalanuvchi (2026-12-29): shu va keyingi videolarga fon uchun musiqa prompti yozilsin, **qayg'uli** bo'lsin.
+Har bir yangi video matni bilan birga inglizcha musiqa promptini ham bering (instrumental, vokalsiz, barabansiz, hikoyachi ovoziga joy qoldiradigan). Asosi: `MUSIQA_PROMPTLAR.md`.

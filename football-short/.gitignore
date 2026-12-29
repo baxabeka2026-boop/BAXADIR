@@ -3,3 +3,6 @@ remotion-tmp/
 out/
 audio/*.wav
 deliver/
+
+# photos sent by the channel owner (third-party rights): used in the film, not published in this public repository
+public/kaprun/user/
