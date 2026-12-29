@@ -53,3 +53,12 @@ Foydalanuvchi (2026-12-29): "Thumbnail shart emas oxirida qo'yma, qolgan videola
 - Hech bir video yoki Shorts oxiriga thumbnail rasm qo'shilmaydi (`add_thumb_end.sh` ishlatilmaydi, `*_finish.sh` ga rasm berilmaydi).
 - **Har bir video topshirilganda bir qatorda eslating:** oxirida thumbnail yo'q, uni YouTube'da alohida yuklash kerak.
 - Thumbnail prompti (9:16 va 16:9) har bir video bilan birga yozilaveradi; rasm kelishini kutib videoni to'xtatib turmang.
+
+## Haqiqiy rasm va videolar - HAR DOIM
+
+Foydalanuvchi (2026-12-29): "Yanada ko'paytir haqiqiy rasmlarni, videolar bo'lsa juda yaxshi, esda saqla endi hamma videolarda haqiqiy rasm va videolarni joylashni unutma."
+- Har bir yangi videoda (uzun va Shorts) voqeaga oid haqiqiy rasm va videolar bo'lsin, iloji boricha ko'p: 3D sahnadan keyin darhol o'sha joyning haqiqiy surati.
+- **Skript yozishdan oldin** qidiring: Wikimedia Commons (rasm + `filetype:video`), Wikipedia (de/en), Flickr CC, Internet Archive, davlat/tergov hisobotlari (public domain). Topilgan rasmlarga skriptda joy ajrating.
+- Faqat erkin litsenziya (public domain, CC0, CC BY, CC BY-SA) yoki foydalanuvchi o'zi sotib olgan/yuborgan fayl. Matbuot (APA, Getty, dpa) va YouTube videolari ruxsatsiz qo'yilmaydi (strike xavfi).
+- Kadrda "ECHTES FOTO" / "ECHTES VIDEO" yozuvi va muallif + litsenziya; tavsifda FOTOS bo'limi. Voqea kunidan bo'lmagan rasm sanasi bilan ko'rsatiladi, voqea kuni deb aytilmaydi.
+- Kod: `football-short/src/videos/kaprun/Photo.tsx`.

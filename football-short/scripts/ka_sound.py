@@ -26,7 +26,7 @@ def at(seg, w, n=0): return [x["start"] for x in W if x["seg"] == seg and cl(x["
 
 # ---- drone bed with a level per scene
 t = np.arange(N) / SR; lvl = np.full(N, 0.4)
-for k, v in dict(hookHome=.6, hookCab=.8, hookPhoto=.7, hookHole=.9, hookTwelve=1, black0=0, title=.5, glacier=.25, through=.4, bahn=.25, compare=.25, cable=.3, winch=.4, bridge=.25, lineMap=.4, tube=.7, newCars=.3, cabNew=.45, platform=.2, boarding=.2, depart=.35, ends=.45, cabEmpty=.75, smoke20=.75, inSmoke=.8, ahead=.8, holePhoto=.9, ahead2=.9, swallow=1, black1=0, fireStart=.8, hose=1, fireGrow=1, brake=1, deep=.6, cabTop=.7, doors=.8, black=.6, fists=.95, window=.9, twelve=.95, advice=.8, chimney=.5, daylight=.45, free=.15, engine=.5, helis=.45, flee=.7, rope=.6, counter=.7, topDoor=.75, topSmoke=.7, toll=.35, how=.45, ruled=.6, word=.45, since=.25, closed=.35, memorial=.25, memIn=.2, memPhoto=.2, items=.6, ask=.8, end=.35).items():
+for k, v in dict(callFire=.95, fistsB=.9, fists2=.9, adviceB=.7, advice2=.8, mountIn=.5, fleeB=.9, nothing=.45, sinceIn=.35, hornPhoto=.2, herbstPhoto=.2, skiPhoto=.2, ortPhoto=.2, timelapse=.2, tafelPhoto=.25, courtPhoto=.35, heilPhoto=.35, todayPhoto=.25, topPhoto=.5, hookHome=.6, hookCab=.8, hookPhoto=.7, hookHole=.9, hookTwelve=1, black0=0, title=.5, glacier=.25, through=.4, bahn=.25, compare=.25, cable=.3, winch=.4, bridge=.25, lineMap=.4, tube=.7, newCars=.3, cabNew=.45, platform=.2, boarding=.2, depart=.35, ends=.45, cabEmpty=.75, smoke20=.75, inSmoke=.8, ahead=.8, holePhoto=.9, ahead2=.9, swallow=1, black1=0, fireStart=.8, hose=1, fireGrow=1, brake=1, deep=.6, cabTop=.7, doors=.8, black=.6, fists=.95, window=.9, twelve=.95, advice=.8, chimney=.5, daylight=.45, free=.15, engine=.5, helis=.45, flee=.7, rope=.6, counter=.7, topDoor=.75, topSmoke=.7, toll=.35, how=.45, ruled=.6, word=.45, since=.25, closed=.35, memorial=.25, memIn=.2, memPhoto=.2, items=.6, ask=.8, end=.35).items():
     if k in T: lvl[int(T[k][0] * SR):int(T[k][1] * SR)] = v
 lvl = lp(lvl, 0.8, 2); dr = .5 * np.sin(2 * np.pi * 41.2 * t) + .32 * np.sin(2 * np.pi * 61.7 * t + .4 * np.sin(.3 * t)) + .16 * np.sin(2 * np.pi * 82.4 * t); pad = (dr + lp(hp(rng.standard_normal(N), 160), 800) * .2) * lvl; L += pad * db(-17); R += np.roll(pad, 260) * db(-17)
 
@@ -85,12 +85,13 @@ for k, lv in dict(title=-21, glacier=-19, through=-22, cable=-22, winch=-34, bri
 for k, lv in dict(hookHome=-21, hookCab=-22, cabNew=-25, cabEmpty=-19, oilLines=-26, cabAgain=-22, items=-25).items(): heater(k, lv)
 for k, g, lv, u in (("hookHole", [.6, 1.1, .5], -15, False), ("bahn", [.5, .7], -20, False), ("bridge", [.5, .6], -22, False), ("depart", [.05, .3, .8], -16, False), ("ends", [.7, .7], -19, False), ("smoke20", [.7, .8], -19, False), ("inSmoke", [.7, .8], -19, False), ("ahead", [.7, .8], -18, False), ("ahead2", [.8, 1.], -17, False), ("swallow", [.8, 1.1, 1.3, .8], -13, True), ("how", [.4, .4], -27, False), ("fireStart", [.6, .6], -20, True), ("hose", [.6, .6], -20, True), ("fireGrow", [.7, .7], -18, True), ("brake", [.9, .7, .1, 0], -14, True)): train(k, g, lv, u)
 for k, lv in dict(platform=-22, boarding=-20, inSmoke=-23).items(): crowd(k, lv)
-for k, g, lv in (("hookTwelve", [.6, 1.1], -14), ("fireStart", [.15, .7, 1.], -15), ("hose", [.8, 1.3], -13), ("fireGrow", [1., 1.5], -10), ("window", [.5, .7], -20), ("twelve", [.9, .5], -16), ("advice", [.5, .5], -21), ("pass", [.9, 1.2, .5], -14), ("ask", [1., .5, .2], -17), ("doors", [.1, .25], -24), ("callFire", [.7, .9], -14), ("flee", [.4, .1], -23)): fire(k, g, lv)
+for k, g, lv in (("hookTwelve", [.6, 1.1], -14), ("fireStart", [.15, .7, 1.], -15), ("hose", [.8, 1.3], -13), ("fireGrow", [1., 1.5], -10), ("window", [.5, .7], -20), ("twelve", [.9, .5], -16), ("advice", [.5, .5], -21), ("pass", [.9, 1.2, .5], -14), ("ask", [1., .5, .2], -17), ("doors", [.1, .25], -24), ("callFire", [.7, .9], -14), ("flee", [.4, .3], -21), ("fleeB", [.6, .1], -18)): fire(k, g, lv)
 # hook
 add(.02, boom(2.4, 42), db(-7)); add(.02, click(900), db(-6)); add(at("hook", "nicht"), stamp(), db(-6)); add(at("hook", "Trotzdem") - .9, whoosh(.9), db(-14)); beat(T["hookCab"][0], T["hookPhoto"][0], 76, db(-11))
 add(T["hookPhoto"][0], shutter(), db(-3)); add(T["hookPhoto"][0], boom(1.8, 48), db(-10)); add(T["hookHole"][0], boom(3., 38), db(-3)); beat(at("hook", "Nur"), T["black0"][0], 96, db(-9)); add(T["black0"][0] - 1.1, whoosh(1.1), db(-9))
 # photos: a shutter each time
-for k, g in (("newCars", -6), ("holePhoto", -6), ("memOut", -11), ("memPhoto", -11)): add(T[k][0], shutter(), db(g))
+for k, g in (("newCars", -6), ("holePhoto", -6), ("memOut", -11), ("memPhoto", -11), ("hornPhoto", -8), ("herbstPhoto", -11), ("skiPhoto", -11), ("courtPhoto", -9), ("heilPhoto", -9), ("todayPhoto", -10), ("topPhoto", -9), ("ortPhoto", -9), ("timelapse", -11)):
+    if k in T: add(T[k][0], shutter(), db(g))
 add(at("bahn", "die") - .05, shutter(), db(-6)); add(at("ahead", "schwarzes"), boom(2.2, 40), db(-7))
 # line and trains
 add(T["title"][0] + .4, boom(2.8, 46), db(-9)); add(at("glacier", "Er"), whoosh(1.4), db(-15)); add(at("glacier", "mitten"), boom(2., 44), db(-12)); add(at("bahn", "Stahlseil"), hall(clank(.45)), db(-20))
@@ -139,7 +140,7 @@ for k, f in enumerate((329.6, 293.7, 246.9, 220., 246.9, 220.)): add(e + .8 + k 
 def mute(a, b, f):
     i, j, k = int(a * SR), int(b * SR), int(f * SR)
     for ch in (L, R): ch[i:i + k] *= np.linspace(1, 0, k); ch[i + k:j] = 0
-mute(T["black0"][0], T["title"][0] - .02, .03); mute(T["black1"][0] + .1, T["fireStart"][0] - .02, .1); mute(T["flee"][1] - 1.1, T["rope"][0] - .05, .7)
+mute(T["black0"][0], T["title"][0] - .02, .03); mute(T["black1"][0] + .1, T["fireStart"][0] - .02, .1); mute(T["fleeB"][1] - 1.1, T["rope"][0] - .05, .7)
 k = int(2.2 * SR); L[-k:] *= np.linspace(1, 0, k); R[-k:] *= np.linspace(1, 0, k)
 
 import os
