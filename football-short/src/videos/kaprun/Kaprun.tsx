@@ -100,6 +100,7 @@ const CUTS: Cut[] = [
   // ---------------------------------------------------------------- today
   { id: "closed", from: segStart("memorial") - 0.3, xf: 0.5, el: (t, d) => s3("closed", t, d) },
   { id: "memorial", from: w("memorial", "Gegenüber"), xf: 0.4, el: (t, d) => <>{s3("memorial", t, d)}<Hud><Tag o={fo(t, 0.4, d, 0.3)} title="SEIT 2004" sub="Gedenkstätte Kaprun" color={BLU} right /></Hud></> },
+  { id: "memOut", from: w("memorial", "stilles"), el: (t, d) => <Hud><PhotoFull id="aussen" t={t} d={d} z0={1.02} z1={1.2} ox={0.58} oy={0.22} mark={{ x: 0.643, y: 0.084, rx: 58, ry: 40, at: 1.6 }} /></Hud> },
   { id: "memIn", from: w("memorial", "In"), xf: 0.35, el: (t, d) => <>{s3("memIn", t, d)}<Hud><Tag o={fo(t, at("memorial", "155") - w("memorial", "In") - 0.1, d, 0.3)} title="FENSTER" sub="155" /></Hud></> },
   { id: "memPhoto", from: at("memorial", "aus") - P, el: (t, d) => <Hud><PhotoCard id="gedenk" t={t} d={d} title="Ein Fenster für jeden Menschen" sub="Gedenkstätte Kaprun, 2007" ox={0.5} oy={0.6} /></Hud> },
   { id: "items", from: segStart("sum") - 0.3, xf: 0.5, el: (t, d) => { const b = segStart("sum") - 0.3, q = (x: string, n = 0) => at("sum", x, n) - b, e = at("sum", "Jedes") - b; return <>{s3("items", t, d)}<Hud><Tag o={fo(t, q("Ein"), e, 0.25)} title="1" sub="ein Gerät" /><Tag o={fo(t, q("Ein", 1), e, 0.25)} title="2" sub="ein wenig Öl" y={330} /><Tag o={fo(t, q("Ein", 2), e, 0.25)} title="3" sub="ein Wort" y={470} /></Hud></>; } },

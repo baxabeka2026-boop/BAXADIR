@@ -7,6 +7,7 @@ export const PHOTOS = {
   bahn: { src: "bahn.jpg", bg: "bahn_bg.jpg", ar: 1800 / 1344, credit: "Adrian Pingstone, 2000 · gemeinfrei" },
   bergstation: { src: "bergstation.jpg", bg: "bergstation_bg.jpg", ar: 1500 / 1386, credit: "Ap320 · CC BY-SA 4.0 · bearbeitet" },
   gedenk: { src: "gedenk_innen.jpg", bg: "gedenk_innen_bg.jpg", ar: 1920 / 1118, credit: "Mrogier, 2007 · CC BY-SA 3.0 · Ausschnitt" },
+  aussen: { src: "gedenk_aussen.jpg", bg: "gedenk_aussen_bg.jpg", ar: 1920 / 1440, credit: "Mrogier, 2007 · CC BY 3.0 · Ausschnitt" },
 } as const;
 export type PhotoId = keyof typeof PHOTOS;
 const RED = "#e0251b";
