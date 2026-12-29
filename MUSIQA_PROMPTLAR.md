@@ -3,6 +3,9 @@
 Suno / Udio / ElevenLabs Music uchun. Har doim **Instrumental** yoqilgan bo'lsin (ovoz, xor so'zlari yo'q).
 Musiqa hikoyachi ovozi ostida turadi: sokin, sekin, baland urg'ularsiz.
 
+## 0. ASOSIY: hamma videoga bitta prompt (Suno)
+Instrumental sad cinematic documentary underscore about a real tragedy. Slow 60 BPM, D minor. Felt piano, lonely solo cello, soft low strings, deep subtle drone, cold wide reverb. Starts quiet and uneasy, tension grows slowly in the middle, ends as a gentle grieving elegy. Minimal, restrained, even low volume, lots of space for a male narrator. No drums, no vocals, no choir, no sudden hits, not heroic, not uplifting.
+
 ## 1. Kaprun 2000 (uzun video, 8:52) - 3 qism
 
 ### 1-qism, 0:00-2:20 - tog', tong, xavotir
