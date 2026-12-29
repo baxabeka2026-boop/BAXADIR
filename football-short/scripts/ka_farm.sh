@@ -13,6 +13,7 @@ worker() {
   export REMOTION_TMP=$PWD/remotion-tmp/${TAG:-ka}_w$1; export TEMP=$REMOTION_TMP TMP=$REMOTION_TMP TMPDIR=$REMOTION_TMP; mkdir -p $REMOTION_TMP
   for ((a=0; a<TOTAL; a+=STEP)); do
     b=$((a+STEP-1)); [ $b -ge $TOTAL ] && b=$((TOTAL-1)); n=$(printf %05d $a); o=$OUT/chunks/c_$n.mp4
+    [ -n "$SKIP_A" ] && [ $a -ge $SKIP_A ] && [ $a -lt $SKIP_B ] && continue  # range whose voice has not arrived yet
     [ -s "$o" ] && continue; mkdir $OUT/locks/$n 2>/dev/null || continue
     for try in 1 2 3; do
       npx remotion render $BUNDLE $COMP "$OUT/chunks/t_$n.mp4" --frames=$a-$b --scale=${SCALE:-1} --codec=h264 --crf=$CRF --muted --browser-executable=$CH --gl=swangle --concurrency=1 --timeout=600000 --log=error >> $LOG 2>&1 \

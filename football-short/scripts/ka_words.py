@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kaprun: caption words with times -> src/videos/kaprun/words.json [{seg,text,start,end}].
   ka_words.py                      estimate (until the voice arrives)
-  ka_words.py --align islands.json [--until seg nextstart] aligned to the ASR islands [{text,start,end}] of the joined voice file (seconds)
+  ka_words.py --align islands.json [--hole seg:n seg2 a b] aligned to the ASR islands [{text,start,end}] of the joined voice file (seconds)
 Caption text differs from the spoken text only for numbers: {caption|spoken}."""
 import json, re, sys, difflib, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -80,8 +80,8 @@ if "--align" in sys.argv:
         if w["start"] is None:
             p = next((ws[i]["end"] for i in range(j - 1, -1, -1) if ws[i]["end"] is not None), 0.0); q = next((ws[i]["start"] for i in range(j + 1, len(ws)) if ws[i]["start"] is not None), p + 0.4); w["start"], w["end"] = p + 0.02, max(p + 0.1, q - 0.02)
     res = [{k: (round(w[k], 3) if k in ("start", "end") else w[k]) for k in ("seg", "text", "start", "end")} for w in ws]; print("words", len(ws), "without match", miss)
-    if "--until" in sys.argv:  # only the first part(s) are voiced: --until ahead 139.2 (segment, start of the next part); the rest stays an estimate
-        k = sys.argv.index("--until"); seg, nx = sys.argv[k + 1], float(sys.argv[k + 2]); order = [q[0] for q in SEG]; m = order.index(seg); rest = [e for e in est if order.index(e["seg"]) > m]; z = rest[0]["start"]
-        res = [r for r in res if order.index(r["seg"]) <= m] + [{**e, "start": round(nx + (e["start"] - z) * 1.025, 3), "end": round(nx + (e["end"] - z) * 1.025, 3)} for e in rest]
+    if "--hole" in sys.argv:  # --hole seg:n seg2 a b : words after the n-th of seg up to the end of seg2 are not voiced yet, squeeze their estimate into a..b
+        k = sys.argv.index("--hole"); seg, _, cnt = sys.argv[k + 1].partition(":"); g2 = sys.argv[k + 2]; a, b = map(float, sys.argv[k + 3:k + 5]); m = min(i for i, r in enumerate(res) if r["seg"] == seg) + int(cnt); n = max(i for i, r in enumerate(res) if r["seg"] == g2) + 1; z, y = est[m]["start"], est[n - 1]["end"]; f = (b - a) / (y - z)
+        res[m:n] = [{**e, "start": round(a + (e["start"] - z) * f, 3), "end": round(a + (e["end"] - z) * f, 3)} for e in est[m:n]]; print("hole", res[m]["text"], "...", res[n - 1]["text"], "scale", round(f, 3))
 else: res = est; print("estimate", len(res), "words", round(t * .8, 1), "s")
 json.dump(res, open(ROOT + "/src/videos/kaprun/words.json", "w"), ensure_ascii=False, separators=(",", ":"))
