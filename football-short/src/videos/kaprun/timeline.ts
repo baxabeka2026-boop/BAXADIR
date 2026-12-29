@@ -5,7 +5,7 @@ export const FPS = 30, LEAD = 0.35, TAIL = 7.5;
 export type SegId = "hook" | "title" | "glacier" | "bahn" | "line" | "cars" | "board" | "ends" | "smoke" | "ahead" | "fire" | "call" | "dark" | "fists" | "window" | "choice" | "chimney" | "pass" | "rescue" | "flee" | "counter" | "top" | "toll" | "how" | "s1" | "s2" | "s3" | "s4" | "court" | "heil" | "since" | "memorial" | "sum" | "ask" | "sub";
 const AWS = ALIGNED as { seg: SegId; text: string; start: number; end: number }[];
 /** silence added after a voice-file second (black holds) */
-export const GAPS: { after: number; add: number }[] = [];
+export const GAPS: { after: number; add: number }[] = [{ after: 15.2, add: 0.45 }, { after: 135.6, add: 0.8 }];
 export const v2t = (t: number) => LEAD + t + GAPS.filter((g) => t >= g.after).reduce((a, g) => a + g.add, 0);
 export const WORDS: (Word & { seg: SegId })[] = AWS.map((w) => ({ seg: w.seg, text: w.text, start: v2t(w.start), end: v2t(w.end) }));
 const clean = (s: string) => s.replace(/[^\p{L}\d-]/gu, "");

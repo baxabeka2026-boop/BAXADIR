@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kaprun: caption words with times -> src/videos/kaprun/words.json [{seg,text,start,end}].
   ka_words.py                      estimate (until the voice arrives)
-  ka_words.py --align islands.json aligned to the ASR islands [{text,start,end}] of the joined voice file (seconds)
+  ka_words.py --align islands.json [--until seg nextstart] aligned to the ASR islands [{text,start,end}] of the joined voice file (seconds)
 Caption text differs from the spoken text only for numbers: {caption|spoken}."""
 import json, re, sys, difflib, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -54,7 +54,12 @@ def norm(s): return re.sub(r"[^a-zäöüß]", "", s.lower())
 if "--check" in sys.argv:  # the spoken text must equal the script the user voices
     v = re.sub(r"\[[^\]]*\]|===", " ", open(ROOT + "/src/videos/kaprun/voice_de.txt").read()); a = norm(v); b = norm("".join(w.get("spoken", "") for w in W))
     print("same text" if a == b else [(a[i-20:i+30], b[i-20:i+30]) for i in [next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))]]); sys.exit()
-res = []
+res = []; est = []; t, prev = 0.3, None
+for w in W:
+    if prev and w["seg"] != prev: t += 0.75
+    prev = w["seg"]
+    if "pause" in w: t += w["pause"]; continue
+    d = 0.07 + 0.058 * len(norm(w["spoken"])); est.append({"seg": w["seg"], "text": w["text"], "start": round(t * .8, 3), "end": round((t + d) * .8, 3)}); t += d + 0.03 + (0.42 if re.search(r"[.!?:]$", w["spoken"]) else 0.16 if w["spoken"].endswith(",") else 0)
 if "--align" in sys.argv:
     isl = json.load(open(sys.argv[sys.argv.index("--align") + 1])); from num2words import num2words
     ac, at = [], []
@@ -75,12 +80,8 @@ if "--align" in sys.argv:
         if w["start"] is None:
             p = next((ws[i]["end"] for i in range(j - 1, -1, -1) if ws[i]["end"] is not None), 0.0); q = next((ws[i]["start"] for i in range(j + 1, len(ws)) if ws[i]["start"] is not None), p + 0.4); w["start"], w["end"] = p + 0.02, max(p + 0.1, q - 0.02)
     res = [{k: (round(w[k], 3) if k in ("start", "end") else w[k]) for k in ("seg", "text", "start", "end")} for w in ws]; print("words", len(ws), "without match", miss)
-else:
-    t, prev = 0.3, None
-    for w in W:
-        if prev and w["seg"] != prev: t += 0.75
-        prev = w["seg"]
-        if "pause" in w: t += w["pause"]; continue
-        d = 0.07 + 0.058 * len(norm(w["spoken"])); res.append({"seg": w["seg"], "text": w["text"], "start": round(t, 3), "end": round(t + d, 3)}); t += d + 0.03 + (0.42 if re.search(r"[.!?:]$", w["spoken"]) else 0.16 if w["spoken"].endswith(",") else 0)
-    [r.update(start=round(r["start"] * 0.8, 3), end=round(r["end"] * 0.8, 3)) for r in res]; t *= 0.8; print("estimate", len(res), "words", round(t, 1), "s")
+    if "--until" in sys.argv:  # only the first part(s) are voiced: --until ahead 139.2 (segment, start of the next part); the rest stays an estimate
+        k = sys.argv.index("--until"); seg, nx = sys.argv[k + 1], float(sys.argv[k + 2]); order = [q[0] for q in SEG]; m = order.index(seg); rest = [e for e in est if order.index(e["seg"]) > m]; z = rest[0]["start"]
+        res = [r for r in res if order.index(r["seg"]) <= m] + [{**e, "start": round(nx + (e["start"] - z) * 1.025, 3), "end": round(nx + (e["end"] - z) * 1.025, 3)} for e in rest]
+else: res = est; print("estimate", len(res), "words", round(t * .8, 1), "s")
 json.dump(res, open(ROOT + "/src/videos/kaprun/words.json", "w"), ensure_ascii=False, separators=(",", ":"))
