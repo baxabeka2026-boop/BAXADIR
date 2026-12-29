@@ -1,0 +1,21 @@
+// Kaprun thumbnails, 1280x720, channel style. A: the real photo (public domain) with the tunnel mouth marked. B: 3D fire with the real photo as a print.
+import React from "react";
+import { AbsoluteFill, Img, staticFile } from "remotion";
+import { BRAND, LogoMark } from "../lathen/Brand";
+import { Scene3D } from "./Scene3D";
+const FONT = '"Inter Display", Inter, sans-serif', MONO = '"JetBrains Mono", monospace';
+const Title: React.FC<{ a: string; b: string; plate: string }> = ({ a, b, plate }) => (<div style={{ position: "absolute", left: 54, top: 50, fontFamily: FONT, color: "#fff", textShadow: "0 6px 28px rgba(0,0,0,0.85)" }}><div style={{ fontSize: 118, fontWeight: 900, lineHeight: 0.95, letterSpacing: "0.005em", whiteSpace: "nowrap" }}>{a}<br />{b}</div><div style={{ display: "inline-block", marginTop: 24, background: BRAND.red, fontSize: 44, fontWeight: 800, padding: "8px 20px", letterSpacing: "0.03em", textShadow: "none" }}>{plate}</div></div>);
+const Foot: React.FC<{ right?: boolean }> = ({ right }) => <div style={{ position: "absolute", [right ? "right" : "left"]: 40, bottom: 34, display: "flex", alignItems: "center", gap: 14, fontFamily: MONO, fontWeight: 700, color: "#fff", fontSize: 25, letterSpacing: "0.22em", background: "rgba(5,8,13,0.72)", padding: "7px 14px 7px 12px", borderRadius: 8 }}><svg viewBox="-40 -40 80 80" width={42} height={42}><LogoMark size={38} /></svg>KAPRUN 2000</div>;
+const Defs = () => <defs><filter id="kg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>;
+const Real: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r }) => <div style={{ position: "absolute", left: x, top: y, transform: r ? `rotate(${r}deg)` : undefined, background: "#fff", color: "#b3160d", fontFamily: MONO, fontWeight: 800, fontSize: 25, letterSpacing: "0.1em", padding: "5px 12px", borderRadius: 5 }}>ECHTES FOTO</div>;
+export const KaprunThumbA: React.FC = () => (<AbsoluteFill style={{ background: "#000" }}>
+  <Img src={staticFile("kaprun/bahn.jpg")} style={{ position: "absolute", left: -30, top: -62, width: 1340, filter: "contrast(1.22) saturate(1.25) brightness(0.93)" }} />
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse 72% 78% at 18% 24%, rgba(3,6,12,0.86) 0%, rgba(3,6,12,0.6) 48%, rgba(3,6,12,0) 100%), linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0) 40%, rgba(0,0,0,0.3))" }} />
+  <svg viewBox="0 0 1280 720" width="1280" height="720" style={{ position: "absolute", inset: 0 }}><Defs /><ellipse cx={1138} cy={64} rx={88} ry={56} fill="none" stroke={BRAND.red} strokeWidth={12} filter="url(#kg)" /><path d="M800 300 Q 1000 330 1086 158" fill="none" stroke={BRAND.red} strokeWidth={14} strokeLinecap="round" /><path d="M1060 162 L 1096 128 L 1106 178 Z" fill={BRAND.red} stroke={BRAND.red} strokeWidth={6} strokeLinejoin="round" /></svg>
+  <Title a="NUR ZWÖLF" b="ENTKAMEN." plate="155 TOTE · 1 TUNNEL" /><Real x={1031} y={588} /><Foot right /></AbsoluteFill>);
+export const KaprunThumbB: React.FC = () => (<AbsoluteFill style={{ background: "#000" }}>
+  <div style={{ position: "absolute", left: 262, top: 0, width: 1280, height: 720, transform: "scale(1.37)", transformOrigin: "50% 50%" }}><Scene3D shot="pass" t={2.4} d={6} /></div>
+  <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(3,4,8,0.94) 0%, rgba(3,4,8,0.72) 40%, rgba(3,4,8,0) 62%)" }} />
+  <div style={{ position: "absolute", left: 58, top: 414, width: 372, height: 236, background: "#f3efe6", transform: "rotate(-3deg)", boxShadow: "0 16px 40px rgba(0,0,0,0.8)" }}><div style={{ position: "absolute", inset: 9, overflow: "hidden" }}><Img src={staticFile("kaprun/bahn.jpg")} style={{ position: "absolute", left: 0, top: -44, width: 354, filter: "contrast(1.18) saturate(1.2)" }} /></div></div><Real x={72} y={610} r={-3} />
+  <svg viewBox="0 0 1280 720" width="1280" height="720" style={{ position: "absolute", inset: 0 }}><Defs /><ellipse cx={1085} cy={390} rx={128} ry={222} fill="none" stroke={BRAND.red} strokeWidth={12} filter="url(#kg)" /></svg>
+  <Title a="NUR ZWÖLF" b="ENTKAMEN." plate="155 TOTE · KAPRUN" /><Foot right /></AbsoluteFill>);

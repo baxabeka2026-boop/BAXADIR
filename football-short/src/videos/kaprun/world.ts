@@ -77,6 +77,8 @@ export const makePortal = () => { const g = new THREE.Group(), co = mat("#8f8d86
   for (const x of [1.2, 2.6, 4.2, 6, 8, 10.5, 13.5, 17]) { const q = new THREE.Mesh(new THREE.CircleGeometry(1.93, 40), new THREE.MeshBasicMaterial({ color: "#020203", transparent: true, opacity: 0.34, depthWrite: false })); q.rotation.y = -Math.PI / 2; q.position.set(x, 1.25, 0); q.renderOrder = 2; g.add(q); }
   const ring = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.09, 12, 60), mat(BLUE, 0.5, 0.3)); ring.rotation.y = Math.PI / 2; ring.position.set(-0.12, 1.25, 0); g.add(w, T, e, ring); [w, T].forEach((m) => { m.castShadow = m.receiveShadow = true; });
   const gate = new THREE.Group(), gm = mat("#59636b", 0.5, 0.6); const pl = new THREE.Mesh(new THREE.CircleGeometry(1.95, 48), gm); gate.add(pl); for (let i = -3; i <= 3; i++) { const q = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2 * Math.sqrt(Math.max(0.1, 3.7 - (i * 0.5) ** 2)), 0.07), mat("#444d54", 0.5, 0.6)); q.position.set(i * 0.5, 0, 0.04); gate.add(q); } gate.rotation.y = -Math.PI / 2; gate.position.set(-0.05, 1.25, 0); gate.visible = false; g.add(gate);
+  // the concrete front stands upright, only the tube follows the slope
+  const v = new THREE.Group(); v.position.set(0, 1.25, 0); v.rotation.z = -TH; for (const m of [w, ring, gate]) { m.position.y -= 1.25; v.add(m); } g.add(v);
   const r = new THREE.Group(); r.add(g); r.position.copy(W3(PORT)); r.rotation.z = TH; return { g: r, gate }; };
 
 /** valley station: cream and blue building, stepped platform with blue railings (as in the 2000 photo) */
