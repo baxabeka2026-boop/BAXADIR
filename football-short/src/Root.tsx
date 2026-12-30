@@ -22,6 +22,8 @@ import { Teneriffa, TENERIFFA_FRAMES } from "./videos/teneriffa/Teneriffa";
 import { KaShotTest, SHOTS as KA_SHOTS } from "./videos/kaprun/Scene3D";
 import { Wuppertal, WUPPERTAL_FRAMES } from "./videos/wuppertal/Wuppertal";
 import { Kaprun, KAPRUN_FRAMES } from "./videos/kaprun/Kaprun";
+import { KaprunShort, KA_SHORT_FRAMES } from "./videos/kaprun/Short";
+import { KaprunShortThumb } from "./videos/kaprun/ShortThumb";
 import { KaprunThumbA, KaprunThumbB } from "./videos/kaprun/Thumb";
 import { WuShotTest, SHOTS as WU_SHOTS } from "./videos/wuppertal/Rail3D";
 import { TeShotTest, SHOTS as TE_SHOTS } from "./videos/teneriffa/Field3D";
@@ -50,6 +52,8 @@ export const Root: React.FC = () => (
     <Composition id="Wuppertal1080" component={Wuppertal} durationInFrames={WUPPERTAL_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Kaprun4K" component={Kaprun} durationInFrames={KAPRUN_FRAMES} fps={30} width={3840} height={2160} />
     <Composition id="Kaprun1080" component={Kaprun} durationInFrames={KAPRUN_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="KaprunShort" component={KaprunShort} durationInFrames={KA_SHORT_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="KaprunShortThumb" component={KaprunShortThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="KaprunThumbA" component={KaprunThumbA} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="KaprunThumbB" component={KaprunThumbB} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="KaShots" component={KaShotTest} durationInFrames={KA_SHOTS.length * 2} fps={30} width={1920} height={1080} />

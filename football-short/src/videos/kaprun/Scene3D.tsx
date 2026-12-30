@@ -150,8 +150,18 @@ const Inner: React.FC<{ shot: Shot; t: number; d: number; cue?: number; portrait
     case "match": { sky("day", 0.0011); trO(0, { em: 0.3, head: 0.2, red: 0.1 }); look(V3(-8.98, 16.95, 22.57), V3(46.11, 27.49, 1.26), 45.9, 0); focus = W3(24); span = 46; break; } // camera solved from the real photo (public/kaprun/bahn.jpg)
     case "end": { const O = sky("blue", 0.0008); O.portal.gate.visible = true; O.line.visible = false; look(W3(PORT - lerp(46, 38, e), lerp(3, 2.4, e), lerp(13, 11, e)), W3(PORT - 2, 4.5), 46, 0.02); focus = W3(PORT); span = 50; lampSet(0, W3(PORT - 4, 3, 2), 10, "#ffcf90", 20); break; }
   }
-  // ---------------------------------------------------------------- 9:16 framing for the Short comes later
-  void portrait;
+  // ---------------------------------------------------------------- 9:16 framing for the Short: same sets, other cameras
+  if (portrait) switch (shot) {
+    case "hookHome": { const a = lerp(0.5, 0.1, e); look(V3(Math.sin(a) * lerp(1.12, 0.84, e), lerp(0.4, 0.26, e), Math.cos(a) * lerp(1.12, 0.84, e)), V3(-0.02, lerp(0.1, 0.12, e), 0), 40, 0.002); break; }
+    case "hookCab": { const u = ease(k); look(V3(lerp(0.16, 0.62, u), lerp(1.38, 1.72, u), lerp(0.16, 0.3, u)), V3(-0.5, lerp(1.2, 1.3, u), 0), lerp(44, 56, u), 0.003); break; }
+    case "hookHole": { const s = lerp(PORT - 62, PORT - 20, k); look(W3(PORT - 98, lerp(4.4, 5.4, e), 6.2), W3(s + 8, 1.0), 25, 0.03); break; }
+    case "twelve": { lampSet(0, T3(-8, 2.2, -0.6), 34 * (0.88 + 0.12 * Math.sin(gt * 14)), "#ff7a34", 26); look(T3(lerp(-6.8, -5.9, e), 1.75, -0.75), T3(1.5, 0.72, 1.2), 46, 0.012); break; }
+    case "fireStart": look(V3(lerp(0.62, 0.44, e), lerp(1.62, 1.5, e), lerp(0.42, 0.26, e)), V3(-0.48, 1.27, 0), 48, 0.004); break;
+    case "window": look(T3(lerp(9.4, 8.8, e), 1.62, 1.5), T3(1.0, 1.0, 1.1), 48, 0.012); break;
+    case "flee": look(T3(lerp(9.5, 11.5, k), 1.7, -0.1), T3(-2, 1.0, 0.75), 48, 0.012); break;
+    case "advice": lampSet(2, T3(-0.9, 1.7, -0.9), 10, "#ff9a5a", 10); look(T3(lerp(-1.3, -1.05, e), 1.7, -0.7), T3(2.5, 1.3, 1.4), 56, 0.01); break;
+    case "ask": { const a = ease((t - cue) / 1.2), y = PI * a; look(T3(0, 1.6, 0.2), T3(-10 * Math.cos(y), 1.25, 0.1 - 10 * Math.sin(y) * 0.9), 60, 0.01); break; }
+  }
   // ---------------------------------------------------------------- lights and camera
   [W.spot, ...W.pts, W.fire.p, W.fire2.p, W.key].forEach((l) => (l.visible = l.intensity > 0.01)); const kd = W.key.position.clone(); if (kd.lengthSq() < 4) { W.key.position.copy(focus).addScaledVector(kd.normalize(), 160); W.key.target.position.copy(focus); const c = W.key.shadow.camera; c.left = c.bottom = -span; c.right = c.top = span; c.near = 10; c.far = 420; c.updateProjectionMatrix(); }
   if (W.smoke.g.visible) W.smoke.l.forEach((s) => { if (s.visible) { s.material.opacity = Math.min(1, s.userData.o * c01((s.position.distanceTo(cam.position) - s.scale.x * 0.28) / (s.scale.x * 0.9))); if (s.material.opacity < 0.004) s.visible = false; } });

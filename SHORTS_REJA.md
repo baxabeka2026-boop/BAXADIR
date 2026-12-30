@@ -7,6 +7,7 @@
 | (uzun video) Teneriffa 1977 | tayyor, thumbnail rasmi kutilyapti | yakshanba 27.12, 18:30 |
 | Bad Aibling 2016 | video tayyor (50 s), 9:16 thumbnail rasmi kutilyapti | dushanba 28.12, 20:00 |
 | Teneriffa 1977 | matn tayyor, ovoz kutilyapti | seshanba 29.12, 20:00 |
+| Kaprun 2000 | tayyor (57 s), ovoz uzun videodan yig'ilgan, oxirida thumbnail yo'q | payshanba 31.12, 18:30 (uzun videodan keyin) |
 | Lathen 2006 | uzun video ovozi kutilyapti, Shorts undan keyin | - |
 
 ## Teneriffa Shorts: ovoz matni
