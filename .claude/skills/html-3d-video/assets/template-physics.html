@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Physics duel</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: #cfe6f5; overflow: hidden; }
+  canvas { display: block; position: absolute; inset: 0; }
+  #ui { position: absolute; inset: 0; --u: min(1vw, 0.5625vh); font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #fff; }
+  #test { position: absolute; top: 9%; width: 100%; text-align: center; font-size: calc(var(--u) * 11); font-weight: 900; letter-spacing: -0.03em; text-shadow: 0 calc(var(--u) * .5) calc(var(--u) * 3) rgba(20,40,70,.55); }
+  .card { position: absolute; bottom: 17%; width: calc(var(--u) * 41); padding: calc(var(--u) * 2) 0 calc(var(--u) * 2.4); text-align: center; border-radius: calc(var(--u) * 3); background: rgba(18,28,48,.78); }
+  #ca { right: calc(50% + var(--u) * 3); border-bottom: calc(var(--u) * 1.2) solid var(--a); }
+  #cb { left: calc(50% + var(--u) * 3); border-bottom: calc(var(--u) * 1.2) solid var(--b); }
+  .n { font-size: calc(var(--u) * 4.2); font-weight: 700; opacity: .85; }
+  .v { font-size: calc(var(--u) * 8.6); font-weight: 900; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .s { font-size: calc(var(--u) * 3); font-weight: 600; opacity: .8; min-height: 1.3em; }
+  #slow { position: absolute; white-space: nowrap; top: 18%; left: 50%; transform: translateX(-50%); font-size: calc(var(--u) * 4.4); font-weight: 800; padding: calc(var(--u) * 1) calc(var(--u) * 3); border-radius: 99px; background: #fff; color: #16213a; }
+  @media (orientation: landscape) {
+    #ui { --u: 1vh; }
+    #test { top: 5%; left: 4%; width: auto; }
+    #slow { top: 20%; left: 4%; transform: none; }
+    .card { bottom: 7%; }
+    #ca { left: 4%; right: auto; }
+    #cb { right: 4%; left: auto; }
+  }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/jsm/" } }
+</script>
+</head>
+<body>
+<div id="ui">
+  <div id="test"></div><div id="slow"></div>
+  <div class="card" id="ca"><div class="n"></div><div class="v"></div><div class="s"></div></div>
+  <div class="card" id="cb"><div class="n"></div><div class="v"></div><div class="s"></div></div>
+  <div id="flash"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createSim, sprint, jump, swing, footCycle, timeWarp, toGeometry, f, G } from '/physics/physics.js';
+
+// ============================================================ EDIT HERE
+// Example values only. For a real comparison replace them with sourced data (see references/physics.md).
+const DUEL = {
+  A: { name: 'A', color: 0xff7a2f, run: { vmax: 11, tau: 1.0, stride: 2.6 }, jump: { height: 0.9 }, slap: { mass: 4, speed: 9 } },
+  B: { name: 'B', color: 0x14a7a0, run: { vmax: 9, tau: 0.7, stride: 2.2 }, jump: { height: 1.5 }, slap: { mass: 7, speed: 12 } },
+};
+const TARGET = { mass: 70, height: 1.75, friction: 0.6 };
+const TESTS = [ // video seconds
+  { id: 'run', title: 'RUN', from: 0, to: 4 },
+  { id: 'jump', title: 'JUMP', from: 4, to: 8 },
+  { id: 'slap', title: 'SLAP', from: 8, to: 13 },
+];
+// Video time inside each test -> physical time. Slow motion only changes the sampling, never the physics.
+const WARP = { run: timeWarp([[0, 1]]), jump: timeWarp([[0, 1], [1.15, 0.25], [2.5, 1]]), slap: timeWarp([[0, 1], [0.96, 0.08], [2.5, 1]]) };
+const T_HIT = 1.0;
+// ============================================================
+
+window.VIDEO = { duration: TESTS[TESTS.length - 1].to, fps: 30 };
+const W = innerWidth, H = innerHeight, portrait = H > W;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = (t, a, b) => { const k = clamp((t - a) / (b - a)); return k * k * (3 - 2 * k); };
+const hex = (c) => '#' + c.toString(16).padStart(6, '0');
+document.documentElement.style.setProperty('--a', hex(DUEL.A.color));
+document.documentElement.style.setProperty('--b', hex(DUEL.B.color));
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.88;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const SKY = new THREE.Color(0xbfe0f2);
+scene.background = SKY;
+scene.fog = new THREE.Fog(SKY, 26, 95);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 300);
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 9, bottom: -7, near: 1, far: 40 });
+sun.shadow.bias = -0.0003;
+sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
+
+// ---- ground: a clay track with a line every metre
+const mat = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5, ...o });
+const grass = new THREE.Mesh(new THREE.PlaneGeometry(260, 320), new THREE.MeshStandardMaterial({ color: 0x7fb45a, roughness: 1 }));
+grass.rotation.x = -Math.PI / 2; grass.position.y = -0.012; grass.receiveShadow = true;
+const track = new THREE.Mesh(new THREE.PlaneGeometry(7, 140), new THREE.MeshStandardMaterial({ color: 0xb04a2c, roughness: 0.95 }));
+track.rotation.x = -Math.PI / 2; track.position.set(0, 0, 50); track.receiveShadow = true;
+scene.add(grass, track);
+const lineMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 });
+const lines = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.008, 1), lineMat, 124);
+{ const m = new THREE.Matrix4(); let i = 0;
+  for (let z = -20; z <= 100; z++) lines.setMatrixAt(i++, m.makeScale(6.6, 1, z % 5 ? 0.03 : 0.09).setPosition(0, 0.004, z));
+  for (const x of [-3.3, 0, 3.3]) lines.setMatrixAt(i++, m.makeScale(0.06, 1, 140).setPosition(x, 0.004, 50)); }
+lines.receiveShadow = true;
+scene.add(lines);
+function label(text, h, color = '#ffffff') {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+  const g = c.getContext('2d'); g.font = '900 96px Inter, "Helvetica Neue", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = color; g.fillText(text, 128, 68);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return new THREE.Mesh(new THREE.PlaneGeometry(h * 2, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+}
+const floorMarks = new THREE.Group();
+for (let z = 1; z <= 8; z++) { const l = label(z + ' m', 0.42); l.rotation.x = -Math.PI / 2; l.position.set(0, 0.012, 0.24 - z); floorMarks.add(l); }
+scene.add(floorMarks);
+// low hedges give the run a sense of speed
+const hedge = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardMaterial({ color: 0x4f8f45, roughness: 1 }), 96);
+{ const m = new THREE.Matrix4(); for (let i = 0; i < 96; i++) { const s = 0.7 + ((i * 37) % 10) * 0.07; hedge.setMatrixAt(i, m.makeScale(s, s * 0.9, s).setPosition((i % 2 ? 1 : -1) * (5.4 + ((i * 53) % 7) * 0.12), 0.3, Math.floor(i / 2) * 2.4 - 16)); } }
+hedge.castShadow = hedge.receiveShadow = true;
+scene.add(hedge);
+
+// height ruler for the jump
+const ruler = new THREE.Group();
+{ const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.5, 0.05), mat(0xffffff)); post.position.y = 1.25; post.castShadow = true; ruler.add(post);
+  for (let i = 0; i <= 10; i++) { const big = i % 2 === 0; const t = new THREE.Mesh(new THREE.BoxGeometry(big ? 0.44 : 0.24, 0.025, 0.06), mat(0x1c2a44)); t.position.y = i * 0.25; ruler.add(t); if (big && i) { const l = label((i * 0.25).toFixed(1), 0.2, '#16213a'); l.position.set(0, i * 0.25 + 0.12, 0.06); ruler.add(l); } }
+  ruler.position.set(0, 0, 0); scene.add(ruler); }
+
+// ---------------------------------------------------------------- critter: placeholder animal, legs solved from foot targets
+const v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const L1 = 0.31, L2 = 0.31, HIP = 0.55;
+function critter(color) {
+  const root = new THREE.Group();
+  const skin = mat(color), dark = mat(new THREE.Color(color).multiplyScalar(0.55)), white = mat(0xffffff, { roughness: 0.25 }), black = mat(0x14161c, { roughness: 0.15 });
+  const add = (p, geo, m, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+  const ball = new THREE.SphereGeometry(1, 36, 26);
+  const body = new THREE.Group(); root.add(body);
+  const torso = add(body, new THREE.CapsuleGeometry(0.2, 0.44, 14, 30), skin); torso.rotation.x = Math.PI / 2;
+  add(body, ball, mat(new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.55)), 0, -0.055, 0, 0.165, 0.165, 0.33);
+  const head = new THREE.Group(); head.position.set(0, 0.24, 0.47); body.add(head);
+  add(head, ball, skin, 0, 0, 0, 0.2, 0.185, 0.2);
+  add(head, ball, mat(new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.55)), 0, -0.055, 0.15, 0.105, 0.08, 0.1);
+  add(head, ball, black, 0, -0.02, 0.245, 0.035, 0.026, 0.025);
+  for (const s of [-1, 1]) {
+    add(head, ball, white, s * 0.085, 0.05, 0.145, 0.055, 0.062, 0.045);
+    add(head, ball, black, s * 0.085, 0.05, 0.182, 0.028, 0.034, 0.018);
+    add(head, ball, skin, s * 0.13, 0.175, -0.02, 0.058, 0.085, 0.035).rotation.z = -s * 0.35;
+    add(head, ball, dark, s * 0.13, 0.175, 0.008, 0.034, 0.055, 0.02).rotation.z = -s * 0.35;
+  }
+  add(body, new THREE.CapsuleGeometry(0.07, 0.24, 8, 18), skin, 0, 0.14, 0.33).rotation.x = 0.75;
+  const tail = new THREE.Group(); tail.position.set(0, 0.06, -0.4); body.add(tail);
+  add(tail, new THREE.CapsuleGeometry(0.04, 0.38, 8, 16), skin, 0, 0, -0.2).rotation.x = Math.PI / 2;
+  add(tail, ball, dark, 0, 0, -0.42, 0.058, 0.058, 0.085);
+  const segGeo = (r0, r1, l) => new THREE.CylinderGeometry(r0, r1, l, 20);
+  const legs = [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([sx, sz]) => ({ // front left, front right, back left, back right
+    hip: v3(sx * 0.125, -0.06, sz * 0.27), front: sz > 0,
+    up: add(root, segGeo(0.078, 0.055, L1), skin), lo: add(root, segGeo(0.055, 0.045, L2), skin),
+    knee: add(root, ball, skin, 0, 0, 0, 0.057, 0.057, 0.057), joint: add(root, ball, skin, 0, 0, 0, 0.082, 0.082, 0.082),
+    paw: add(root, ball, dark, 0, 0, 0, 0.068, 0.05, 0.085) }));
+  const Y = v3(0, 1, 0), d = v3();
+  const between = (m, a, b) => { d.subVectors(b, a); m.position.copy(a).addScaledVector(d, 0.5); m.scale.y = d.length() / L1; m.quaternion.setFromUnitVectors(Y, d.normalize().negate()); };
+  function pose({ y = 0, pitch = 0, z = 0, feet, tailLift = 0.2, headPitch = 0, bend }) {
+    body.position.set(0, HIP + 0.06 + y, z); body.rotation.set(pitch, 0, 0); body.updateMatrix();
+    head.rotation.x = headPitch; tail.rotation.x = tailLift;
+    legs.forEach((l, i) => {
+      const hip = l.hip.clone().applyMatrix4(body.matrix);
+      const foot = feet[i].clone(); d.subVectors(foot, hip);
+      const D = Math.min(d.length(), (L1 + L2) * 0.999); foot.copy(hip).addScaledVector(d.normalize(), D);
+      const dir = d.clone(), a = (D * D + L1 * L1 - L2 * L2) / (2 * D), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+      const pole = (bend && bend[i]) || v3(0, 0, l.front ? -1 : 1); pole.addScaledVector(dir, -pole.dot(dir)).normalize();
+      const knee = hip.clone().addScaledVector(dir, a).addScaledVector(pole, h);
+      between(l.up, hip, knee); between(l.lo, knee, foot);
+      l.joint.position.copy(hip); l.knee.position.copy(knee); l.paw.position.copy(foot); l.paw.position.z += 0.02;
+    });
+  }
+  scene.add(root);
+  return { root, body, legs, pose };
+}
+const pets = { A: critter(DUEL.A.color), B: critter(DUEL.B.color) };
+const side = { A: -1, B: 1 };
+
+// ---------------------------------------------------------------- physics
+const runs = {}, jumps = {}, arms = {}, hits = {}, dummies = {};
+const PET = 1.25, ARM = 0.7, PAW_R = 0.09;
+const lane = 0.8;
+const sim = await createSim({ duration: WARP.slap.map(TESTS[2].to - TESTS[2].from) + 0.1 });
+sim.addFloor();
+for (const k of ['A', 'B']) {
+  runs[k] = sprint({ ...DUEL[k].run, start: 0.45 });
+  jumps[k] = jump({ ...DUEL[k].jump, t0: 0.75, push: 0.18 });
+  const x = side[k] * lane;
+  dummies[k] = sim.addDummy({ name: k, pos: [x, 0, 0], ...TARGET, holdUntil: T_HIT });
+  const y = 1.25;
+  hits[k] = sim.strike({ target: dummies[k].chest, t: T_HIT, ...DUEL[k].slap, dir: [0, 0, -1], point: [x, y, 0.145] });
+}
+sim.bake();
+for (const k of ['A', 'B']) {
+  arms[k] = swing({ radius: ARM, speed: DUEL[k].slap.speed, hit: T_HIT, back: 1.7, after: hits[k].limbAfter, settle: 0.12 });
+  const suit = mat(0xf4c430), dot = mat(0x20242e);
+  for (const b of dummies[k].all) {
+    b.mesh = new THREE.Mesh(toGeometry(THREE, b.shape), ['head', 'chest', 'thighL', 'thighR', 'foreL', 'foreR'].includes(b.part) ? suit : dot);
+    b.mesh.castShadow = b.mesh.receiveShadow = true;
+    scene.add(b.mesh);
+  }
+}
+window.PHYSICS = { sim, hits, runs, jumps, hash: sim.hash() };
+console.log('physics', JSON.stringify({ hash: sim.hash(), hits }));
+
+// impact sparks: each one is a plain projectile, so it needs no simulation
+const sparks = [];
+for (const k of ['A', 'B']) for (let i = 0; i < 22; i++) {
+  const a = i * 2.399, up = 0.6 + ((i * 7) % 11) / 9;
+  const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.028 + (i % 3) * 0.01, 0), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xffffff : 0xffd447, emissive: 0xffc933, emissiveIntensity: 0.6 }));
+  scene.add(m); sparks.push({ m, k, v: v3(Math.cos(a) * 1.7, up * 1.6, Math.sin(a) * 1.7 - 0.6) });
+}
+
+// ---------------------------------------------------------------- frame
+const $ = (id) => document.getElementById(id);
+const card = { A: $('ca').children, B: $('cb').children };
+const put = (k, v, s) => { card[k][0].textContent = DUEL[k].name; card[k][1].textContent = v; card[k][2].textContent = s; };
+let clock = 0; // video time, for the small camera drift that keeps holds alive
+const cam = (px, py, pz, lx, ly, lz, fov) => { camera.fov = fov; camera.position.set(px + Math.sin(clock * 0.9) * 0.22, py + Math.sin(clock * 1.3) * 0.06, pz); camera.lookAt(lx, ly, lz); camera.updateProjectionMatrix(); };
+
+const draw = {
+  run(s) {
+    let lead = 0, tail = Infinity;
+    for (const k of ['A', 'B']) {
+      const d = runs[k].x(s), v = runs[k].v(s), { stride } = DUEL[k].run, p = pets[k];
+      lead = Math.max(lead, d); tail = Math.min(tail, d);
+      p.root.position.set(side[k] * 0.95, 0, d); p.root.rotation.y = 0; p.root.scale.setScalar(PET);
+      const u = d / PET, st = stride / PET, w = smooth(v, 0, 2.5), beat = (u / st) * Math.PI * 2;
+      const feet = [0.0, 0.12, 0.5, 0.62].map((ph, i) => {
+        const c = footCycle(u, { stride: st, duty: 0.26, phase: ph, lift: 0.2 });
+        const hz = i < 2 ? 0.27 : -0.27;
+        return v3(i % 2 ? -0.125 : 0.125, 0.05 + c.lift * w, hz + c.along * w);
+      });
+      p.pose({ y: (-0.035 + Math.sin(beat * 2) * 0.02) * w, pitch: Math.sin(beat) * 0.09 * w, feet, tailLift: 0.25 + Math.cos(beat) * 0.25 * w });
+      put(k, `${Math.round(f.kmh(v))} km/h`, `${d.toFixed(1)} m`);
+    }
+    const mid = lerp(lead, tail, 0.45);
+    cam(portrait ? 3.1 : 4.4, 1.9, lead + (portrait ? 8.2 : 5.6), 0, portrait ? 0.55 : 0.75, mid, portrait ? 38 : 34);
+    return mid;
+  },
+  jump(s) {
+    for (const k of ['A', 'B']) {
+      const j = jumps[k].at(s), p = pets[k];
+      p.root.position.set(side[k] * 1.0, 0, 0); p.root.rotation.y = 0; p.root.scale.setScalar(PET);
+      const y = j.y / PET, air = Math.max(0, y);
+      const feet = [0, 1, 2, 3].map((i) => v3(i % 2 ? -0.125 : 0.125, 0.05 + air, (i < 2 ? 0.27 : -0.27) * (1 + 0.12 * smooth(air, 0, 0.25))));
+      p.pose({ y, feet, headPitch: clamp(-j.vy * 0.05, -0.25, 0.25), tailLift: 0.25 - clamp(j.vy, -4, 4) * 0.12 });
+      const best = s >= jumps[k].apex ? jumps[k].height : Math.max(0, j.y);
+      put(k, `${best.toFixed(2)} m`, s > jumps[k].takeoff ? `take-off ${jumps[k].speed.toFixed(1)} m/s` : 'ready');
+    }
+    cam(0.5, portrait ? 1.5 : 1.35, portrait ? 10.4 : 8.6, 0, portrait ? 1.15 : 1.3, 0, portrait ? 34 : 32);
+    return 0;
+  },
+  slap(s, local) {
+    sim.apply(s);
+    for (const k of ['A', 'B']) {
+      const p = pets[k], q = side[k], after = s - T_HIT;
+      const ang = arms[k].angle(s);
+      const shoulder = v3(q * (lane + ARM), 1.25, 0.145 + PAW_R);
+      const down = smooth(after, 0.45, 1.0); // back to four feet
+      const paw = v3(shoulder.x - q * Math.cos(ang) * ARM, 1.25, shoulder.z - Math.sin(ang) * ARM);
+      p.root.scale.setScalar(PET); p.root.rotation.y = (-q * Math.PI) / 2;
+      const pitch = lerp(-1.02, 0, down), bz = lerp(-0.12, 0, down), by = lerp(0.19, 0, down);
+      // place the root so the striking shoulder is exactly where the swing needs it
+      p.root.position.set(q * (lane + ARM + 0.1 * PET + 0.45 * down), 0, shoulder.z - 0.125 * PET); // steps back when it lands
+      p.root.updateMatrixWorld();
+      const L = p.root.worldToLocal(paw.clone());
+      const striker = k === 'A' ? 1 : 0; // the front leg on the camera side
+      const feet = [0, 1, 2, 3].map((i) => {
+        const x = i % 2 ? -0.125 : 0.125;
+        if (i > 1) return v3(x, 0.05, lerp(-0.2, -0.27, down));
+        const rest = v3(x, 0.05, 0.27);
+        return (i === striker ? L.clone() : v3(x, 0.74, 0.1)).lerp(rest, down);
+      });
+      const bend = []; bend[striker] = v3(0, -1, -0.3).lerp(v3(0, 0, -1), down);
+      p.pose({ y: by, z: bz, pitch, feet, bend, headPitch: 0.75 * (1 - down), tailLift: 0.7 - down * 0.4 });
+      const st = sim.com(dummies[k].all, s), moved = Math.abs(st.pos[2] - sim.com(dummies[k].all, 0).pos[2]);
+      if (after < 0) put(k, `${arms[k].tipSpeed(s).toFixed(1)} m/s`, 'paw speed');
+      else if (local < 2.9) put(k, `${hits[k].impulse.toFixed(0)} N·s`, `paw ${DUEL[k].slap.speed} m/s · ${DUEL[k].slap.mass} kg`);
+      else put(k, `${hits[k].impulse.toFixed(0)} N·s`, `body moved ${moved.toFixed(1)} m`);
+    }
+    const z = smooth(local, 0.3, 1.5), out = smooth(local, 2.3, 3.6);
+    if (portrait) cam(lerp(1.4, 0, out), lerp(2.6, 1.9, z) + out * 3.4, lerp(14.4, 12.4, z) + out * 1.2, 0, lerp(0.75, 0.45, out), -0.6 * out, 34);
+    else cam(lerp(2.2, 0, out), lerp(2.2, 1.7, z) + out * 2.6, lerp(8.8, 7.2, z) + out * 0.8, 0, lerp(0.95, 0.7, out), -0.4 * out, 34);
+    return 0;
+  },
+};
+
+function update(t) {
+  const T = TESTS.find((q) => t < q.to) || TESTS[TESTS.length - 1];
+  const local = t - T.from, s = WARP[T.id].map(local), rate = WARP[T.id].rate(local);
+  const slapping = T.id === 'slap';
+  clock = t;
+  for (const k of ['A', 'B']) for (const b of dummies[k].all) b.mesh.visible = slapping;
+  ruler.visible = T.id === 'jump';
+  floorMarks.visible = slapping;
+  for (const p of sparks) {
+    const q = s - T_HIT, h = hits[p.k];
+    p.m.visible = slapping && q > 0 && q < 0.6;
+    if (p.m.visible) { p.m.position.set(h.point[0] + p.v.x * q, h.point[1] + p.v.y * q - 0.5 * G * q * q, h.point[2] + p.v.z * q); p.m.visible = p.m.position.y > 0.02; p.m.rotation.set(q * 9, q * 7, 0); p.m.scale.setScalar(1 - q / 0.6); }
+  }
+  const focus = draw[T.id](s, local);
+  sun.position.set(5, 11, focus + 7); sun.target.position.set(0, 0, focus);
+  $('test').textContent = T.title;
+  $('test').style.transformOrigin = portrait ? 'center' : 'left center';
+  $('test').style.transform = `scale(${1 + 0.35 * (1 - smooth(local, 0, 0.25))})`;
+  $('slow').style.display = rate < 1 ? 'block' : 'none';
+  $('slow').textContent = `SLOW MOTION ${+(1 / rate).toFixed(1)}×`;
+  $('flash').style.opacity = T.from > 0 ? 0.85 * (1 - smooth(local, 0, 0.16)) : 0;
+}
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+window.renderFrame = async (t) => { update(t); renderer.render(scene, camera); await nextFrame(); };
+await window.renderFrame(0);
+window.__ready = true;
+</script>
+</body>
+</html>
