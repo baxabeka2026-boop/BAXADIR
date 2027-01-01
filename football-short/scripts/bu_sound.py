@@ -156,5 +156,7 @@ sr, v = wavfile.read("out/bahn/audio/voice.wav"); assert sr == SR; v = v.astype(
 out = np.zeros(N); src = 0.; vt = J["lead"]; G = [(g["after"], g["add"]) for g in J["gaps"]]
 for i, c in enumerate([g[0] for g in G] + [len(v) / SR]):
     ch = v[int(src * SR):int(c * SR)]; j = int(vt * SR); ch = ch[: max(0, N - j)]; out[j:j + len(ch)] += ch; vt += c - src + (G[i][1] if i < len(G) else 0); src = c
-vr = np.sqrt(np.mean(out[np.abs(out) > .01] ** 2)); e = np.sqrt(lp(out ** 2, 8, 2).clip(0)); e /= e.max(); duck = np.clip(sosfiltfilt(butter(2, 3, "low", fs=SR, output="sos"), 1 - .8 * np.clip(e * 5, 0, 1)), .17, 1); bd = np.stack([L, R], 1); bd = np.tanh(bd / np.abs(bd).max() * 2.4) / 2.4
-bd *= vr / np.sqrt(np.mean(bd ** 2)) * db(float(os.environ.get("BED", "-6.5"))); mix = bd * duck[:, None] + out[:, None]; mix /= np.abs(mix).max() / .9; wavfile.write("out/bahn/mix.wav", SR, (mix * 32767).astype(np.int16)); print("mix.wav", round(N / SR, 2), "s; NaN", np.isnan(mix).any())
+vr = np.sqrt(np.mean(out[np.abs(out) > .01] ** 2)); e = np.sqrt(lp(out ** 2, 8, 2).clip(0)); e /= e.max(); duck = np.clip(sosfiltfilt(butter(2, 3, "low", fs=SR, output="sos"), 1 - .92 * np.clip(e * 9, 0, 1)), .075, 1); bd = np.stack([L, R], 1); bd = np.tanh(bd / np.abs(bd).max() * 2.4) / 2.4
+bd *= vr / np.sqrt(np.mean(bd ** 2)) * db(float(os.environ.get("BED", "-6.5"))); mix = bd * duck[:, None] + out[:, None]; pk = np.abs(mix).max() / .9; mix /= pk
+if os.environ.get("STEMS"): np.savez("out/bahn/stems.npz", v=(out / pk)[::4].astype(np.float32), b=(bd * duck[:, None] / pk).mean(1)[::4].astype(np.float32))
+wavfile.write("out/bahn/mix.wav", SR, (mix * 32767).astype(np.int16)); print("mix.wav", round(N / SR, 2), "s; NaN", np.isnan(mix).any())
