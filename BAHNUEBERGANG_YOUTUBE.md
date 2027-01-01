@@ -27,14 +27,14 @@ KAPITEL
 3:26 Warum der Zug trotzdem kommt
 3:59 4 Fehler, die Leben kosten
 4:33 Raus oder Gas?
-4:49 Die geschlossene Schranke
-5:28 Wenn das Auto nicht mehr fährt
-5:44 Wohin laufen?
-6:11 Der Anruf
-6:27 Dieselben 26 Sekunden, richtig gemacht
-7:06 Zurück nach Mönchengladbach
-7:28 3 Regeln
-8:08 Hättest du Gas gegeben?
+4:46 Die geschlossene Schranke
+5:21 Wenn das Auto nicht mehr fährt
+5:34 Wohin laufen?
+5:57 Der Anruf
+6:11 Dieselben 26 Sekunden, richtig gemacht
+6:41 Zurück nach Mönchengladbach
+7:02 3 Regeln
+7:40 Hättest du Gas gegeben?
 
 QUELLEN
 BEU Jahresbericht 2025 · Deutsche Bahn „sicher drüber“ · ADAC · ÖBB Infrastruktur, Folder Eisenbahnkreuzungen 2023 · Blick / Kantonspolizei Zürich · Operation Lifesaver (oli.org) · NCDOT · polizei.news · Berliner Sonntagsblatt
