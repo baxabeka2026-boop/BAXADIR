@@ -6,3 +6,5 @@ deliver/
 
 # photos sent by the channel owner (third-party rights): used in the film, not published in this public repository
 public/kaprun/user/
+# frame sequence extracted from public/bahn/unterhaun.webm by scripts/bu_footage.sh
+public/bahn/uh/
