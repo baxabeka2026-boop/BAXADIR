@@ -84,3 +84,19 @@ Oxirgi savol: motor ishlayapti, oldingda yopiq shlagbaum. Gaz bergan bo'larmidin
 | Clp 20180629 5796 Hp Rüdnitz Bü.jpg (2018) | muallifi sahifadan olinadi, CC BY-SA 4.0 | signal |
 | Bundesarchiv Bild 102-12020 (eski avariya) | Bundesarchiv, CC BY-SA 3.0 de | "ilgari ko'proq edi" |
 | Last Clear Chance (1959, Union Pacific, Prelinger arxivi) | public domain deb ko'rsatilgan | xatolar qismi |
+
+## Qo'shimcha rasmlar (Flickr, erkin litsenziya)
+
+| Nima | Muallif, litsenziya | Eslatma |
+|---|---|---|
+| Crash-test, Star (North Carolina), 30.05.2018 | NCDOTcommunications, CC BY 2.0 | Ataylab qilingan sinov, mashinada qo'g'irchoqlar, poyezd 40 km/h |
+| Erndtebrück, 31.01.2017 | Andreas Trojak, CC BY 2.0 | Haqiqiy avariya, haydovchi og'ir jarohatlangan. Kadrda sanasi bilan |
+| ICE kabinasi 2011, tez yordam 2013, ICE 2009 | Christian Allinger, CC BY 2.0 | Oberau |
+| Mönchengladbach Hbf 2014 | Chris Yunker, CC BY 2.0 | Voqea kuni emas |
+| Golm 2012 | onnola, CC BY-SA 2.0 | Voqea kuni emas |
+| Kesishma va shlagbaumlar | Thomas Kohler, Torsten Maue, Ralf Sternberg, frauelster, CC BY 2.0 | |
+| Regionalbahn kechasi 2008 | calvinbasti, CC BY 2.0 | Ramziy rasm |
+| Intercity, yomg'ir, tun, yorug'lik izi, qish | kaffeeeinstein, Marlon Freiberger, TraumTeufel666, 089Stefan, liebeslakritze, CC BY-SA 2.0 | |
+| ICE 3 haydovchisi, yo'l belgisi | Stefan Woidig, Dorit Mundt, CC0 | |
+
+Crash-test manbalari: [Progressive Railroading](https://www.progressiverailroading.com/safety/news/NCDOT-stages-train-car-crash-to-demonstrate-safety-concerns--54807), [NCDOT](https://www.ncdot.gov/news/press-releases/Pages/2018/This-Week-at-NCDOT-Train-Crash-Simulation-and-Julius-Chambers-Highway-Dedication.aspx)

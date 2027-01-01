@@ -8,7 +8,7 @@ const AWS = ALIGNED as { seg: SegId; text: string; start: number; end: number }[
 const HOLD: Partial<Record<SegId, number>> = { hook: 2.5, clock: 0.8, crash: 1.2, half: 0.35, mine: 0.5, replay: 0.9 };
 export const GAPS = (Object.entries(HOLD) as [SegId, number][]).map(([s, add]) => { const i = AWS.map((w) => w.seg).lastIndexOf(s); return { after: i + 1 < AWS.length ? (AWS[i].end + AWS[i + 1].start) / 2 : AWS[i].end + 0.1, add }; });
 export const v2t = (t: number) => LEAD + t + GAPS.filter((g) => t >= g.after).reduce((a, g) => a + g.add, 0);
-export const WORDS: (Word & { seg: SegId })[] = AWS.map((w) => ({ seg: w.seg, text: w.text, start: v2t(w.start), end: v2t(w.end) }));
+export const WORDS: (Word & { seg: SegId })[] = AWS.map((w) => ({ seg: w.seg, text: w.seg === "stats" && w.text === "1993" ? "1993:\u200b" : w.text, start: v2t(w.start), end: v2t(w.end) }));
 const clean = (s: string) => s.replace(/[^\p{L}\d-]/gu, "");
 /** absolute start of the nth word in a segment that begins with w */
 export const at = (seg: SegId, w: string, nth = 0) => { const l = WORDS.filter((x) => x.seg === seg && clean(x.text).startsWith(w)); if (!l[nth]) throw new Error(`word ${w} (${nth}) not in ${seg}`); return l[nth].start; };

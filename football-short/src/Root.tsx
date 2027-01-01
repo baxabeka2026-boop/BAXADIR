@@ -1,3 +1,4 @@
+import { BahnThumb } from "./videos/bahnuebergang/Thumb";
 import { Bahn, BAHN_FRAMES } from "./videos/bahnuebergang/Bahn";
 import { BuShotTest, SHOTS as BU_SHOTS } from "./videos/bahnuebergang/Scene3D";
 import React from "react";
@@ -58,6 +59,7 @@ export const Root: React.FC = () => (
     <Composition id="KaprunShortThumb" component={KaprunShortThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="KaprunThumbA" component={KaprunThumbA} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="KaprunThumbB" component={KaprunThumbB} durationInFrames={1} fps={30} width={1280} height={720} />
+    <Composition id="BahnThumb" component={BahnThumb} durationInFrames={1} fps={30} width={1280} height={720} />
     <Composition id="Bahn1080" component={Bahn} durationInFrames={BAHN_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="Bahn4K" component={Bahn} durationInFrames={BAHN_FRAMES} fps={30} width={3840} height={2160} />
     <Composition id="BuShots" component={BuShotTest} durationInFrames={BU_SHOTS.length * 2} fps={30} width={1920} height={1080} />
